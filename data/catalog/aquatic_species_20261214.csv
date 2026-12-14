@@ -1,0 +1,7 @@
+target_group,family,taxid,species,habitat,stage,qualification,source,url
+Amphipoda,Gammaridae,52639,Gammarus lacustris,Freshwater,Stage unspecified,Cold lakes and streams among other habitats. No salinity measured here.,E-Fauna BC,https://linnet.geog.ubc.ca/efauna/Atlas/Atlas.aspx?noTransfer=1&sciname=Gammarus+lacustris
+Decapoda,Nephropidae,59757,Metanephrops mozambicus,Marine,Stage unspecified,Deep marine habitat. Depth of individual records unknown.,Marine Lobsters of the World,https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27934
+Decapoda,Palinuridae,150434,Panulirus polyphagus,Marine,Stage unspecified,Marine spiny lobster. No local habitat inferred.,Marine Lobsters of the World,https://marine-lobsters.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=27997
+Decapoda,Porcellanidae,84662,Petrolisthes armatus,Mixed,Stage unspecified,Marine intertidal and estuarine populations. Local salinity unknown.,Amazon estuary population study,https://www.sciencedirect.com/science/article/pii/S2352485523001299
+Decapoda,Palaemonidae,79674,Macrobrachium rosenbergii,Mixed,Brackish larvae and freshwater growth after metamorphosis,Habitat changes during development. Culture history unknown.,FAO freshwater prawn manual,https://www.fao.org/4/y4100e/y4100e03.htm
+Diptera,Culicidae,7160,Aedes albopictus,Mixed,Aquatic immatures and flying adults,Freshwater development with experimental evidence of brackish tolerance. Field salinity unknown.,PMID 38238765,https://pubmed.ncbi.nlm.nih.gov/38238765/

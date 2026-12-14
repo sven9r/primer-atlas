@@ -1,0 +1,21 @@
+{
+  "geography": {
+    "bytes": 211421,
+    "path": "geography.csv.gz",
+    "rows": 12860,
+    "sha256": "8ae0e1a792acf01dbe96dbf2ab0f20409de02fbdf926b3fe76811acddc7674c2"
+  },
+  "ledger_sha256": "85a01b155632f7c454e82973c5ad70a3b41fb0cf7aa0c6bd8ebdd60ee2f1a4f1",
+  "marker_id": "COI",
+  "records_sha256": "15c4f7876b97ecf2e637531d42879707bc17fbf5c9d90159d3663169bb499ecc",
+  "release_version": "20261119-coi-family-inventory-qa",
+  "resolution_counts": {
+    "coordinates": 3280,
+    "country": 2697,
+    "locality": 2430,
+    "unresolved": 4453
+  },
+  "schema_version": "1.0.0",
+  "source_archive_count": 168,
+  "source_type": "Release-archived NCBI Nucleotide GenBank XML source features"
+}

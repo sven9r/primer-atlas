@@ -1,0 +1,7 @@
+"region","order","pair_id","pair_label","n_specimens","n_localities","n_pair_scorable","n_localities_scorable","pair_scorable_fraction","median_pair_penalty","p90_pair_penalty","terminal_3_fraction_scorable","n_families","n_families_scorable","equal_family_locality_scorable_fraction","equal_family_locality_mean_penalty","equal_family_locality_terminal_3_fraction"
+"Finland","Lepidoptera","BF1_BR1","BF1 + BR1",82,62,82,62,1,0,32.0400000000002,0.024390243902439,4,4,1,9.2828125,0.0208333333333333
+"Finland","Lepidoptera","FWH2","fwh2",82,62,82,62,1,0,127.35,0.109756097560976,4,4,1,32.6425,0.09375
+"Finland","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n",82,62,81,61,0.98780487804878,82.15,246.25,0,4,4,0.989583333333333,121.193146135266,0
+"Madagascar","Lepidoptera","BF1_BR1","BF1 + BR1",96,14,59,14,0.614583333333333,0,254.7,0.11864406779661,4,4,0.917016806722689,56.204480406746,0.197730654761905
+"Madagascar","Lepidoptera","FWH2","fwh2",96,14,60,14,0.625,45.15,155.078,0.0833333333333333,4,4,0.919117647058823,64.1671639384921,0.09375
+"Madagascar","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n",96,14,96,14,1,82.15,131.225,0,4,4,1,87.0319535626751,0

@@ -1,0 +1,2231 @@
+"group","order","family","family_taxid","verified","with_origin","with_coordinates","distinct_pairs","origin_labels","matched","matched_with_origin","matched_with_coordinates","matched_distinct_pairs","matched_labels","proposed"
+"Acari","Holothyrida","Allothyridae",65652,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Holothyrida","Holothyridae",296211,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Holothyrida","Neothyridae",297306,1,1,0,0,"Panama",0,0,0,0,"",0
+"Acari","Ixodida","Argasidae",6936,2,2,0,0,"China | USA",0,0,0,0,"",0
+"Acari","Ixodida","Ixodidae",6939,198,173,15,15,"Algeria | Bangladesh | Belize | Bulgaria | Canada | China | Colombia | Croatia | Czechia | Denmark | Egypt | Estonia | Finland | France | Germany | Greece | Hungary | India | Indonesia | Iran | Iraq | Ireland | Israel | Italy | Japan | Kazakhstan | Kenya | Malaysia | Moldova | Mongolia | Morocco | Myanmar | Netherlands | Pakistan | Slovakia | South Africa | South Korea | Spain | Sweden | Tanzania | Thailand | Tunisia | Turkey | USA | United Kingdom",0,0,0,0,"",0
+"Acari","Ixodida","Nuttalliellidae",297309,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Aenicteguidae",296265,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Ameroseiidae",704095,0,0,0,0,"",7,7,7,7,"Canada",0
+"Acari","Mesostigmata","Antennophoridae",122025,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Arctacaridae",281667,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Mesostigmata","Ascidae",91336,4,4,4,4,"Canada | USA",0,0,0,0,"",0
+"Acari","Mesostigmata","Asternoseiidae",122024,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Blattisociidae",1251892,1,1,1,1,"Canada",3,3,3,3,"Canada | USA",0
+"Acari","Mesostigmata","Celaenopsidae",296270,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Cercomegistidae",176287,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Cillibidae",1712409,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Costacaridae",296271,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Davacaridae",296247,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Deraiophoridae",334651,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Dermanyssidae",34639,1,1,0,0,"Japan",1,1,1,1,"Canada",0
+"Acari","Mesostigmata","Diarthrophallidae",345244,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Digamasellidae",704100,6,6,6,6,"Canada",0,0,0,0,"",0
+"Acari","Mesostigmata","Dinychidae",334649,1,1,1,1,"Canada",10,10,10,8,"Canada",0
+"Acari","Mesostigmata","Diplogyniidae",296276,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Discourellidae",334652,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Discozerconidae",281637,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Dithinozerconidae",2431260,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Mesostigmata","Epicriidae",296236,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Mesostigmata","Euzerconidae",281673,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Eviphididae",704094,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Fedrizziidae",296278,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Haemogamasidae",704097,2,2,2,2,"Russia",1,1,1,1,"Canada",0
+"Acari","Mesostigmata","Halarachnidae",2212828,1,1,0,0,"Chile",0,0,0,0,"",0
+"Acari","Mesostigmata","Halolaelapidae",2242021,0,0,0,0,"",7,7,7,6,"Canada",0
+"Acari","Mesostigmata","Heterozerconidae",122028,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Hirstionyssidae",2902836,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Hoplomegistidae",296277,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Ichthyostomatogasteridae",122026,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Ixodorhynchidae",2715663,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Klinckowstroemiidae",296279,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Laelapidae",48831,20,14,10,9,"Atlantic Ocean | Australia | Canada | Russia | USA",0,0,0,0,"",0
+"Acari","Mesostigmata","Laelaptonyssidae",704106,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Leptolaelapidae",1723297,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Macrochelidae",99224,1,1,1,1,"Israel",9,9,9,8,"Canada | USA",0
+"Acari","Mesostigmata","Macrodinychidae",122016,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Macronyssidae",224534,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Mesostigmata","Megacelaenopsidae",296273,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Megisthanidae",48836,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Meinertulidae",296275,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Melicharidae",1251902,1,1,1,1,"Canada",11,11,11,8,"Argentina | Canada",0
+"Acari","Mesostigmata","Messoracaridae",296266,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Metagynuridae",334653,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Microgyniidae",281627,0,0,0,0,"",6,6,6,5,"Canada",0
+"Acari","Mesostigmata","Nenteriidae",122019,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Neotenogyniidae",296269,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Nothogynidae",281628,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Ologamasidae",91337,2,2,2,2,"Canada",4,4,4,2,"Canada | USA",0
+"Acari","Mesostigmata","Oplitidae",334654,0,0,0,0,"",1,1,1,1,"USA",0
+"Acari","Mesostigmata","Otopheidomenidae",99217,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Pachylaelapidae",704109,0,0,0,0,"",8,8,8,6,"Canada",0
+"Acari","Mesostigmata","Paramegistidae",296219,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Parasitidae",99213,9,9,8,8,"Canada | Russia",0,0,0,0,"",0
+"Acari","Mesostigmata","Paratennulidae",122013,0,0,0,0,"",1,1,1,1,"USA",0
+"Acari","Mesostigmata","Parholaspididae",704110,0,0,0,0,"",5,5,5,3,"Canada",0
+"Acari","Mesostigmata","Philodanidae",296281,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Phymatodiscidae",3701472,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Physalozerconidae",296267,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Phytoseiidae",34636,41,36,31,27,"Canada | Georgia | Iran | Israel | Maldives | Russia | Tajikistan | Viet Nam",0,0,0,0,"",0
+"Acari","Mesostigmata","Podocinidae",704096,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Polyaspididae",296227,1,1,1,1,"USA",1,1,1,1,"Argentina",0
+"Acari","Mesostigmata","Promegistidae",296280,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Protodinychidae",334647,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Ptochacaridae",296268,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Pyrosejidae",296249,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Raillietiidae",704111,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Rhinonyssidae",87166,1,1,0,0,"Spain",0,0,0,0,"",0
+"Acari","Mesostigmata","Rhodacaridae",704112,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Mesostigmata","Saltiseiidae",150400,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Schizogyniidae",296272,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Seiodidae",296248,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Sejidae",118546,0,0,0,0,"",6,6,6,5,"Canada",0
+"Acari","Mesostigmata","Spelaeorhynchidae",704113,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Spinturnicidae",99230,1,1,0,0,"Canada",0,0,0,0,"",0
+"Acari","Mesostigmata","Trachytidae",334644,0,0,0,0,"",2,2,2,2,"Canada",0
+"Acari","Mesostigmata","Trachyuropodidae",118557,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Trematuridae",122020,0,0,0,0,"",2,2,2,1,"Canada",0
+"Acari","Mesostigmata","Trigonuropodidae",122021,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Triplogyniidae",296274,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Uroactiniidae",122022,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Urodinychidae",281634,1,1,0,0,"USA",2,2,2,2,"Canada",0
+"Acari","Mesostigmata","Uropodellidae",281663,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Uropodidae",281631,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Mesostigmata","Varroidae",109261,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Mesostigmata","Veigaiidae",99235,0,0,0,0,"",4,4,4,3,"Canada",0
+"Acari","Mesostigmata","Zerconidae",118550,3,3,3,3,"Canada | USA",0,0,0,0,"",0
+"Acari","Opilioacarida","Opilioacaridae",91341,0,0,0,0,"",1,1,1,1,"Mexico",0
+"Acari","Sarcoptiformes","Acaridae",41442,176,174,7,6,"Belgium | Brazil | Canada | China | Costa Rica | Czech Republic | Germany | Italy | Japan | Netherlands | Russia | Singapore | Spain | USA | United Kingdom",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Acaronychidae",334640,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Achipteriidae",229765,7,7,7,6,"Canada | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Adelphacaridae",386851,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Aeroglyphidae",223452,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Algophagidae",223460,1,1,0,0,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Alicorhagiidae",66548,7,7,7,4,"Canada | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Alloptidae",387942,2,2,2,2,"Russia | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Alycidae",708317,6,6,6,6,"Mexico | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ameridae",229817,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Amerobelbidae",229818,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ameronothridae",369801,1,1,1,1,"Canada",7,7,7,7,"Canada",0
+"Acari","Sarcoptiformes","Analgidae",387939,1,1,0,0,"Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Anderemaeidae",2666820,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Aphelacaridae",386852,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Apionacaridae",387946,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Arborichthoniidae",2748935,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Arceremaeidae",1797526,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Archeonothridae",334641,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Aribatidae",3145221,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ascouracaridae",474111,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Astegistidae",229808,1,0,0,0,"",6,6,6,4,"Canada",0
+"Acari","Sarcoptiformes","Atopochthoniidae",334633,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Atopomelidae",474012,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Autognetidae",229797,0,0,0,0,"",2,2,2,2,"Canada",0
+"Acari","Sarcoptiformes","Avenzoariidae",83164,10,10,9,6,"Norway | Panama | Russia | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Banksinomidae",229784,1,1,1,1,"Canada",4,4,4,4,"Canada",0
+"Acari","Sarcoptiformes","Basilobelbidae",3898179,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Bimichaeliidae",386816,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Brachychthoniidae",1111450,2,2,2,1,"USA",8,8,8,6,"Canada",0
+"Acari","Sarcoptiformes","Caleremaeidae",229800,0,0,0,0,"",3,3,3,3,"Canada",0
+"Acari","Sarcoptiformes","Camisiidae",128013,13,12,9,5,"Canada | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Canestriniidae",223469,1,1,1,1,"Italy",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Carabodidae",229787,3,2,2,2,"Mexico | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Carpoglyphidae",223457,1,1,1,1,"United Kingdom",1,1,1,1,"Canada",0
+"Acari","Sarcoptiformes","Cepheidae",229813,2,2,2,2,"Canada",7,7,7,6,"Canada",0
+"Acari","Sarcoptiformes","Ceratokalummidae",2666829,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ceratoppiidae",503581,3,3,3,3,"Canada",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ceratozetidae",229841,19,19,19,17,"Canada | Finland | Norway | Russia",0,0,0,0,"",1
+"Acari","Sarcoptiformes","Chaetodactylidae",223455,1,1,0,0,"USA",1,1,1,1,"Canada",0
+"Acari","Sarcoptiformes","Chamobatidae",198259,3,2,2,2,"Canada | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Charassobatidae",885429,1,1,1,1,"Mexico",8,8,8,4,"Canada",0
+"Acari","Sarcoptiformes","Chetochelacaridae",223467,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Cheylabididae",474104,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Chirodiscidae",474011,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Chirorhynchobiidae",474013,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Chortoglyphidae",66562,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Collohmanniidae",66565,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Cosmochthoniidae",503175,1,1,1,1,"Mexico",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Crotoniidae",334602,1,1,1,1,"Canada",6,6,6,4,"Canada",0
+"Acari","Sarcoptiformes","Crypturoptidae",474108,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ctenacaridae",386850,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ctenobelbidae",229819,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Cymbaeremaeidae",503167,1,1,1,1,"Austria",1,1,1,1,"USA",0
+"Acari","Sarcoptiformes","Damaeidae",229775,34,34,32,17,"Czech Republic | Georgia | Russia | Slovakia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Damaeolidae",229820,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Dampfiellidae",1797466,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Dendroeremaeidae",2666830,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Dermationidae",387944,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Dermoglyphidae",387948,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Drymobatidae",2953940,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Echimyopodidae",41303,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Elliptochthoniidae",3469288,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Eniochthoniidae",229760,1,1,1,1,"USA",3,3,3,3,"Canada",0
+"Acari","Sarcoptiformes","Epidermoptidae",387945,4,4,4,3,"Kazakhstan | Mexico | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Epilohmanniidae",503585,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Eremaeidae",503610,2,2,2,2,"Canada",7,7,7,7,"Canada",0
+"Acari","Sarcoptiformes","Eremaeozetidae",503600,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Eremellidae",2242019,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Sarcoptiformes","Eremobelbidae",229821,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Sarcoptiformes","Eremulidae",229822,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Sarcoptiformes","Euglycyphagidae",223450,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Eulohmanniidae",229755,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Euphthiracaridae",229745,1,1,1,1,"USA",7,7,7,6,"Canada",0
+"Acari","Sarcoptiformes","Eustathiidae",83151,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Eutegaeidae",412849,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Euzetidae",66569,0,0,0,0,"",3,3,3,3,"Canada",0
+"Acari","Sarcoptiformes","Falculiferidae",474107,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Fortuyniidae",1323727,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Freyanidae",112011,1,1,1,1,"Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Gabuciniidae",474106,1,1,1,1,"Mexico",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Galagalgidae",474007,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Galumnellidae",3478634,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Galumnidae",229772,1,0,0,0,"",9,9,9,9,"Canada | USA",0
+"Acari","Sarcoptiformes","Gastronyssidae",474014,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Gaudiellidae",223449,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Gaudoglyphidae",387947,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Gehypochthoniidae",66572,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Glycacaridae",223448,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Glycyphagidae",83156,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Grandjeanicidae",386817,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Guanolichidae",223465,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Gustaviidae",229805,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Sarcoptiformes","Gymnodamaeidae",708417,3,2,2,1,"Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Haplochthoniidae",528219,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Haplozetidae",229852,6,6,6,3,"Canada | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Hemileiidae",1427668,0,0,0,0,"",3,3,3,3,"Canada",0
+"Acari","Sarcoptiformes","Hemisarcoptidae",223461,3,3,3,3,"Canada | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Hermanniellidae",334613,0,0,0,0,"",2,2,2,2,"Canada",0
+"Acari","Sarcoptiformes","Hermanniidae",229871,0,0,0,0,"",5,5,5,2,"Canada",0
+"Acari","Sarcoptiformes","Heterobelbidae",1797474,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Heterochthoniidae",2748936,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Heterocoptidae",223470,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Heteropsoridae",223479,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Histiostomatidae",66576,3,3,3,3,"Canada | Mexico | Virgin Islands",0,0,0,0,"",1
+"Acari","Sarcoptiformes","Humerobatidae",229842,0,0,0,0,"",1,1,1,1,"Australia",0
+"Acari","Sarcoptiformes","Hungarobelbidae",229823,3,3,3,3,"Czech Republic | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Hyadesiidae",223456,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Hydrozetidae",229837,1,1,1,1,"Russia",6,6,6,3,"Canada",0
+"Acari","Sarcoptiformes","Hypochthoniidae",66579,2,2,2,2,"Belgium | USA",3,3,3,3,"Canada",0
+"Acari","Sarcoptiformes","Hypoderatidae",474247,1,1,0,0,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Kiwilichidae",474113,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Knemidokoptidae",387953,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Kodiakellidae",229804,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Kramerellidae",474114,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Kytoditidae",387954,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Lamellareidae",229854,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Laminosioptidae",387952,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Lardoglyphidae",223446,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Lemurnyssidae",474015,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Liacaridae",66608,1,1,1,1,"Russia",7,7,7,4,"Canada",0
+"Acari","Sarcoptiformes","Licneremaeidae",2886680,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Licnodamaeidae",2703638,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Liebstadiidae",1427579,2,2,2,2,"Russia",6,6,6,6,"Canada",0
+"Acari","Sarcoptiformes","Limnozetidae",229838,1,1,1,1,"Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Liodidae",66587,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Listrophoridae",261183,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Lobalgidae",474183,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Lohmanniidae",66590,2,2,1,1,"Mexico | Spain",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Lophonotacaridae",223468,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Lyrifissellidae",2938888,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Acari","Sarcoptiformes","Malaconothridae",229875,1,1,0,0,"Russia",2,2,2,2,"Canada",0
+"Acari","Sarcoptiformes","Maudheimiidae",3465431,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Megeremaeidae",1688399,0,0,0,0,"",3,3,3,2,"Canada",0
+"Acari","Sarcoptiformes","Mesoplophoridae",334592,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Metrioppiidae",229809,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Micreremidae",2421438,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Micropsammidae",386819,3,3,3,2,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Microtegeidae",1797506,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Microzetidae",2905859,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Mochlozetidae",229857,1,1,0,0,"Canada",3,3,3,3,"Canada",0
+"Acari","Sarcoptiformes","Mycobatidae",229843,3,3,3,3,"Canada",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Myocoptidae",474008,1,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Nanhermanniidae",66594,1,1,1,1,"Mexico",3,3,3,3,"Canada",0
+"Acari","Sarcoptiformes","Nanohystricidae",2748937,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Nanorchestidae",386820,4,4,4,3,"Puerto Rico | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Nehypochthoniidae",66597,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Nematalycidae",1712492,4,4,4,3,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Neoliodidae",885434,0,0,0,0,"",6,6,6,5,"Canada | USA",0
+"Acari","Sarcoptiformes","Neotrichozetidae",2978576,0,0,0,0,"",2,2,2,2,"Australia",0
+"Acari","Sarcoptiformes","Niphocepheidae",885430,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Nothridae",66600,5,5,5,5,"Canada | Russia | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ochrolichidae",474105,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Oconnoriidae",474096,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Oehserchestidae",386821,2,2,2,2,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Oppiidae",229795,1,1,1,1,"Russia",8,8,8,8,"Canada | USA",0
+"Acari","Sarcoptiformes","Oribatellidae",198295,1,1,1,1,"Canada",7,7,7,6,"Canada",0
+"Acari","Sarcoptiformes","Oribatulidae",1427652,8,8,8,8,"Canada | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Oribellidae",1979948,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Oribotritiidae",229750,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Sarcoptiformes","Oripodidae",229859,1,1,1,1,"Canada",9,9,9,6,"Argentina | Canada",0
+"Acari","Sarcoptiformes","Otocepheidae",334629,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Pachygnathidae",1725033,0,0,0,0,"",5,5,5,4,"Canada",0
+"Acari","Sarcoptiformes","Palaeacaridae",334626,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Parakalummidae",229773,2,1,1,1,"Canada",8,8,8,7,"Canada",0
+"Acari","Sarcoptiformes","Parhypochthoniidae",229751,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Passalozetidae",1253824,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Pedetropodidae",223451,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Pediculochelidae",1712502,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Pedrocortesellidae",2938892,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Peloppiidae",229806,0,0,0,0,"",7,7,7,5,"Canada",0
+"Acari","Sarcoptiformes","Perlohmanniidae",503616,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Phenopelopidae",198279,2,2,2,2,"Canada | Russia",7,7,7,6,"Canada",0
+"Acari","Sarcoptiformes","Pheroliodidae",1797508,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Phthiracaridae",66604,3,3,3,3,"Canada | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Phyllochthoniidae",334634,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Plasmobatidae",1797524,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Plateremaeidae",3898178,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Platyameridae",3898180,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Pneumocoptidae",474016,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Podopterotegaeidae",3123297,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Proctophyllodidae",289413,135,135,128,38,"Kazakhstan | Mexico | Russia | Spain | Tanzania | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Proteonematalycidae",2051836,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Protoplophoridae",1131808,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Psoralgidae",387949,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Psoroptidae",83910,3,3,0,0,"China | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Psoroptoididae",387941,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Pterochthoniidae",334635,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Pterolichidae",474098,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Pteronyssidae",474229,37,37,35,12,"Madagascar | Mexico | Russia | Tanzania | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ptiloxenidae",474097,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Ptyssalgidae",387950,5,5,5,4,"Mexico",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Punctoribatidae",1686804,1,1,1,1,"Canada",3,3,3,3,"Canada",0
+"Acari","Sarcoptiformes","Pyroglyphidae",6952,39,39,37,13,"China | Cuba | France | Malawi | Mexico | Pakistan | Singapore | Spain | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Quadroppiidae",1250773,2,2,2,2,"Canada | Russia",2,2,2,2,"Canada",0
+"Acari","Sarcoptiformes","Rectijanuidae",474110,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Rhynchoribatidae",1797511,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Rhyncoptidae",474009,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Rosensteiniidae",223453,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Sapracaridae",223444,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Sarcoptidae",52281,6,6,0,0,"Peru",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Scheloribatidae",229860,5,4,4,3,"Canada",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Scutoverticidae",504891,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Sarcoptiformes","Selenoribatidae",768141,3,3,2,2,"Brazil | Taiwan",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Sphaerochthoniidae",1131809,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Steganacaridae",173043,0,0,0,0,"",3,3,3,2,"Canada",0
+"Acari","Sarcoptiformes","Suctobelbidae",229796,2,2,2,2,"Russia",7,7,7,7,"Canada",0
+"Acari","Sarcoptiformes","Suidasiidae",223447,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Synichotritiidae",2248326,0,0,0,0,"",6,6,6,2,"Canada",0
+"Acari","Sarcoptiformes","Syringobiidae",474112,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Tectocepheidae",198300,5,5,5,5,"Canada | Russia",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Tegoribatidae",229770,1,1,1,1,"Canada",4,4,4,4,"Canada",0
+"Acari","Sarcoptiformes","Tenuialidae",229803,2,2,2,2,"Canada",5,5,5,4,"Canada",0
+"Acari","Sarcoptiformes","Terpnacaridae",122108,3,3,3,3,"Canada | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Tetracondylidae",1797509,15,15,0,0,"Austria | Croatia | Poland | Thailand",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Thoracosathesidae",474109,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Thyrisomidae",229801,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Thysanocercidae",387943,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Trhypochthoniidae",66553,10,10,9,6,"Canada | Russia | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Trichthoniidae",2748938,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Trouessartiidae",296192,11,11,9,6,"Costa Rica | Peru | Russia | Spain | Tanzania | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Turbinoptidae",387951,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Unduloribatidae",700052,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Winterschmidtiidae",223520,3,3,3,3,"USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Xenillidae",229807,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Xolalgidae",387940,8,8,7,6,"Canada | Kazakhstan | Mexico | Peru | Russia | USA",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Zetomimidae",229844,0,0,0,0,"",6,6,6,4,"Canada",0
+"Acari","Sarcoptiformes","Zetomotrichidae",229862,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Sarcoptiformes","Zetorchestidae",885426,1,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Acalyptonotidae",2703671,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Acarophenacidae",2909893,1,1,0,0,"Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Achaemenothrombiidae",3069435,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Adamystidae",94789,2,2,2,2,"Brazil | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Allochaetophoridae",386825,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Allotanaupodidae",3069432,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Anisitsiellidae",1760781,1,1,1,1,"Turkey",3,3,3,2,"Iran | Turkey",0
+"Acari","Trombidiformes","Anystidae",92248,7,7,7,7,"Canada | Oman | Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Apheviderulicidae",297018,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Arenohydracaridae",1712407,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Arrenuridae",1072388,6,6,6,6,"Canada | Mexico | Serbia",0,0,0,0,"",0
+"Acari","Trombidiformes","Astacocrotonidae",322630,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Athienemanniidae",2662682,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Aturidae",322632,1,1,1,1,"Bosnia and Herzegovina",5,5,5,4,"Australia | Canada | France | India",0
+"Acari","Trombidiformes","Axonopsidae",322633,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Barbutiidae",2051826,1,1,0,0,"Cuba",0,0,0,0,"",0
+"Acari","Trombidiformes","Bdellidae",94829,10,9,9,9,"Canada | Russia | Tajikistan | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Bogatiidae",296195,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Caeculidae",94804,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Caligonellidae",2051827,4,4,4,2,"Russia | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Calyptostomatidae",92089,0,0,0,0,"",3,3,3,3,"Canada",0
+"Acari","Trombidiformes","Camerobiidae",2051834,1,1,1,1,"USA",1,1,1,1,"Canada",0
+"Acari","Trombidiformes","Caraboacaridae",2051831,1,1,1,1,"Iran",0,0,0,0,"",0
+"Acari","Trombidiformes","Cheyletidae",296201,4,4,4,4,"Kazakhstan | Mexico | Tanzania | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Chyzeriidae",1635254,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Cocceupodidae",2696928,1,1,1,1,"USA",6,6,6,6,"Canada",0
+"Acari","Trombidiformes","Cryptognathidae",1712501,3,3,3,3,"Russia | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Cunaxidae",386840,2,2,2,2,"Canada | USA",7,7,7,6,"Canada",0
+"Acari","Trombidiformes","Dasythyreidae",2796237,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Demodicidae",188543,1,1,1,1,"Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Diptilomiopidae",1336387,3,2,2,2,"China | Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Ereynetidae",1251929,3,3,3,3,"Canada | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Eriophyidae",70320,30,24,16,15,"Brazil | Canada | China | Italy | Kazakhstan | Poland | Russia | South Africa | USA | Viet Nam",0,0,0,0,"",0
+"Acari","Trombidiformes","Eriorhynchidae",94820,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Erythracaridae",2457292,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Erythraeidae",92103,18,18,17,13,"Australia | Brazil | Canada | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Eupalopsellidae",2331948,2,2,2,2,"Canada | Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Eupodidae",393868,10,9,9,8,"Canada",0,0,0,0,"",1
+"Acari","Trombidiformes","Eutrombidiidae",1635255,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Trombidiformes","Eylaidae",257709,2,2,2,2,"Canada | Mexico",7,7,7,5,"Canada",0
+"Acari","Trombidiformes","Feltriidae",322634,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Ferradasiidae",322635,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Frontipodopsidae",3126129,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Gretacaridae",322631,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Halacaridae",94797,12,4,3,3,"Australia | Brazil | Japan",0,0,0,0,"",0
+"Acari","Trombidiformes","Harpirhynchidae",2051832,4,4,4,2,"Kazakhstan | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Homocaligidae",2051833,1,1,0,0,"Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Hungarohydracaridae",768125,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Hydrachnidae",768126,1,1,1,1,"Canada",2,2,2,2,"Australia | Canada",0
+"Acari","Trombidiformes","Hydrodromidae",94809,0,0,0,0,"",10,10,9,8,"Australia | Canada | France | Iran | Mexico | Portugal",0
+"Acari","Trombidiformes","Hydrovolziidae",1633871,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Hydryphantidae",708419,0,0,0,0,"",10,10,10,10,"Australia | Canada | India | Italy | Serbia | Turkey",0
+"Acari","Trombidiformes","Hygrobatidae",257020,3,3,3,3,"Italy | Macedonia | Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Iolinidae",1723364,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Johnstonianidae",92070,0,0,0,0,"",10,10,10,10,"Canada",0
+"Acari","Trombidiformes","Krendowskiidae",1882494,0,0,0,0,"",3,3,3,2,"Mexico",0
+"Acari","Trombidiformes","Labidostommatidae",66583,2,2,1,1,"Chile | Romania",0,0,0,0,"",0
+"Acari","Trombidiformes","Laversiidae",2161631,0,0,0,0,"",1,1,1,1,"Canada",0
+"Acari","Trombidiformes","Lebertiidae",257712,4,4,4,4,"Canada | Norway",0,0,0,0,"",0
+"Acari","Trombidiformes","Leeuwenhoekiidae",2909926,1,1,1,1,"Brazil",0,0,0,0,"",0
+"Acari","Trombidiformes","Limnesiidae",322636,2,2,2,2,"Canada",11,11,11,8,"Canada | Mexico",0
+"Acari","Trombidiformes","Limnocharidae",297017,0,0,0,0,"",2,2,2,2,"Australia | Mexico",0
+"Acari","Trombidiformes","Linotetranidae",386826,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Lordalychidae",386818,2,2,2,2,"Mexico | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Microdispidae",1688375,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Microtrombidiidae",708415,0,0,0,0,"",12,12,12,9,"Argentina | Canada",0
+"Acari","Trombidiformes","Mideidae",1760808,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Mideopsidae",1046910,2,2,2,2,"Mexico",11,11,11,9,"Canada | France | Mexico | Serbia | Turkey",0
+"Acari","Trombidiformes","Momoniidae",3064819,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Myobiidae",1046726,4,4,4,4,"Peru | Tanzania | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Neoacaridae",1760780,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Neopygmephoridae",3233782,1,1,1,1,"Brazil",0,0,0,0,"",0
+"Acari","Trombidiformes","Neothrombiidae",2051835,1,1,1,1,"Iran",0,0,0,0,"",0
+"Acari","Trombidiformes","Omartacaridae",322637,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Ophioptidae",1980509,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Oxidae",1350215,0,0,0,0,"",10,10,10,9,"Australia | Canada | Macedonia | Portugal",0
+"Acari","Trombidiformes","Paratydeidae",386832,3,2,2,2,"Russia | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Penthaleidae",296205,4,4,2,2,"Canada | Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Penthalodidae",360066,2,2,2,2,"Antarctica | Canada",8,8,8,6,"Canada",0
+"Acari","Trombidiformes","Pezidae",2912368,0,0,0,0,"",1,1,1,1,"Australia",0
+"Acari","Trombidiformes","Phytoptidae",1221082,5,5,5,5,"Estonia | Israel | Russia",0,0,0,0,"",0
+"Acari","Trombidiformes","Piersigiidae",297019,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Pionidae",322638,1,1,1,1,"Canada",11,11,11,9,"Australia | Canada | France | Iran | Mexico",0
+"Acari","Trombidiformes","Podapolipidae",146708,1,1,1,1,"Japan",0,0,0,0,"",0
+"Acari","Trombidiformes","Podothrombiidae",2596791,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Pontarachnidae",322639,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Pseudocheylidae",386837,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Pterygosomatidae",94812,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Pyemotidae",6948,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Pygmephoridae",1253854,3,3,3,3,"Iran",0,0,0,0,"",0
+"Acari","Trombidiformes","Raphignathidae",1712507,1,1,1,1,"USA",1,1,1,1,"Canada",0
+"Acari","Trombidiformes","Rhagidiidae",94823,3,3,3,3,"Canada | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Rhynchohydracaridae",2851901,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Rutripalpidae",2993424,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Scutacaridae",1251898,6,6,6,6,"Canada | Iran",0,0,0,0,"",1
+"Acari","Trombidiformes","Siteroptidae",1251894,0,0,0,0,"",2,2,2,2,"Canada",0
+"Acari","Trombidiformes","Smarididae",92250,0,0,0,0,"",4,4,4,3,"Canada",0
+"Acari","Trombidiformes","Sperchontidae",257716,2,2,1,1,"Italy | USA",10,10,10,10,"Canada | France | Greece | India | Iran | Italy | Macedonia | Montenegro | Portugal",0
+"Acari","Trombidiformes","Sphaerolichidae",386822,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Stigmaeidae",768124,20,20,20,16,"Canada | Russia | Tajikistan | Turkey | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Stygothrombiidae",1633873,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Syringophilidae",708308,3,3,3,2,"Mexico | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Tarsocheylidae",2051824,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Tarsonemidae",133229,2,2,1,1,"Japan | USA",7,7,7,6,"Canada",0
+"Acari","Trombidiformes","Teneriffiidae",94816,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Tenuipalpidae",50007,6,5,3,3,"Brazil | Kazakhstan | South Africa | United Arab Emirates",0,0,0,0,"",0
+"Acari","Trombidiformes","Tetranychidae",32262,22,12,11,7,"Australia | Brazil | Canada | Kazakhstan | Russia | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Teutoniidae",1046929,0,0,0,0,"",1,1,1,1,"Turkey",0
+"Acari","Trombidiformes","Thermacaridae",1905122,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Torrenticolidae",257719,1,1,1,1,"Montenegro",10,10,10,8,"France | India | Italy | Portugal | Serbia | Turkey",0
+"Acari","Trombidiformes","Triophtydeidae",2461247,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Trochometridiidae",2051822,1,1,1,1,"USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Trombellidae",3069424,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Trombiculidae",92251,69,66,3,3,"Brazil | Canada | Japan | Malaysia | Mexico | Saudi Arabia | Thailand",0,0,0,0,"",0
+"Acari","Trombidiformes","Trombidiidae",83144,1,1,0,0,"Poland",9,9,9,6,"Canada | USA",0
+"Acari","Trombidiformes","Tuckerellidae",386827,0,0,0,0,"",0,0,0,0,"",0
+"Acari","Trombidiformes","Tydeidae",708320,5,3,2,2,"Canada | USA",0,0,0,0,"",0
+"Acari","Trombidiformes","Unionicolidae",322640,0,0,0,0,"",8,8,8,8,"Australia | Canada | Mexico",0
+"Acari","Trombidiformes","Wettinidae",2161632,0,0,0,0,"",2,2,2,2,"Canada | Macedonia",0
+"Amphipoda","Amphipoda","Acanthogammaridae",315608,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Acanthonotozomatidae",371496,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Acanthonotozomellidae",1732324,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Acidostomatidae",1732359,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Adeliellidae",3466648,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Alicellidae",1315964,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Allocrangonyctidae",1041812,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Amaryllididae",1732360,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Amathillopsidae",1732325,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Ampeliscidae",317518,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Amphilochidae",371476,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Ampithoidae",134540,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Anisogammaridae",315609,0,0,0,0,"",2,2,0,0,"China",0
+"Amphipoda","Amphipoda","Aoridae",134544,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Archaeoscinidae",472116,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Arcitalitridae",3241647,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Argissidae",1732326,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Aristiidae",1732361,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Artesiidae",1732315,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Atylidae",371482,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Baikalogammaridae",315681,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Bateidae",1732327,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Bathyporeiidae",3019983,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Biancolinidae",1735365,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Bogidiellidae",556223,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Bolttsiidae",1732328,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Bougisidae",472065,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Brachyscelidae",472032,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Brevitalitridae",3057159,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Calliopiidae",371433,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Caprellidae",244427,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Caprogammaridae",672052,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Carangoliopsidae",1732320,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cebocaridae",1732362,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Ceinidae",1732382,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cheidae",1732329,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cheirocratidae",1732312,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cheluridae",1336363,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Chevaliidae",3900727,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Chillagoeidae",2984107,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Chiltoniidae",578848,128,76,0,0,"Australia",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Colomastigidae",371485,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Condukiidae",1732330,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Conicostomatidae",2707674,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Corophiidae",371451,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Crangonyctidae",111552,3,3,3,2,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cressidae",1732323,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Crymostygidae",910397,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Curiotalitridae",3030476,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cyamidae",335535,92,74,0,0,"Argentina | Australia | Canada | Japan | Norway | South Africa | USA",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cyclocaridae",1732363,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cyllopodidae",472044,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cyphocarididae",472046,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cyproideidae",1732331,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Cystisomatidae",472049,1,1,0,0,"USA",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Dairellidae",472066,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Dexaminidae",1352100,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Didymocheliidae",1732332,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Dikwidae",1732333,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Dogielinotidae",932764,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Dulichiidae",1441600,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Dussartiellidae",1732306,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Endevouridae",1732364,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Eoniphargidae",353632,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Eophliantidae",1732383,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Epimeriidae",176909,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Eriopisidae",2607388,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Eulimnogammaridae",315662,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Eurytheneidae",1732365,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Eusiridae",181110,0,0,0,0,"",1,1,1,1,"Atlantic Ocean",0
+"Amphipoda","Amphipoda","Exoedicerotidae",1732334,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Gammarellidae",315703,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Gammaridae",36939,190,188,6,6,"Canada | China | Kazakhstan | Kyrgyzstan | Mongolia | Nepal | Norway | Russia | Slovenia | Tajikistan | Turkmenistan",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Hadziidae",190435,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Haustoriidae",317507,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Hirondelleidae",1732366,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Hornelliidae",1732313,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Hyalellidae",199477,61,0,0,0,"",3,3,3,3,"Canada",0
+"Amphipoda","Amphipoda","Hyalidae",199478,0,0,0,0,"",1,1,1,1,"Canada",0
+"Amphipoda","Amphipoda","Hyperiidae",294118,0,0,0,0,"",6,6,0,0,"Pacific Ocean",0
+"Amphipoda","Amphipoda","Hyperiopsidae",1732335,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Iciliidae",2692379,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Ipanemidae",1732336,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Iphigenellidae",3433689,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Iphimediidae",178010,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Isaeidae",371473,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Ischyroceridae",371444,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Iulopididae",472062,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Izinkalidae",1732367,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Kairosidae",1732321,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Kamakidae",1732300,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Kergueleniidae",1732368,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Kergueleniolidae",1732307,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Lafystiidae",1732337,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Lanceolidae",472068,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Laphystiopsidae",1732338,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Lepechinellidae",1732339,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Lepidepecreellidae",1732369,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Lestrigonidae",472071,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Leucothoidae",371467,0,0,0,0,"",6,0,0,0,"",0
+"Amphipoda","Amphipoda","Liljeborgiidae",317514,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Luciobliviidae",353630,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Lycaeidae",472074,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Lycaeopsidae",2692357,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Lysianassidae",134545,3,0,0,0,"",6,6,6,2,"Atlantic Ocean",0
+"Amphipoda","Amphipoda","Macrohectopidae",315682,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Maeridae",1394511,0,0,0,0,"",1,1,0,0,"Australia",0
+"Amphipoda","Amphipoda","Makawidae",3038241,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Maxillipiidae",1732340,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Megaluropidae",190430,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Melitidae",190426,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Melphidippidae",371419,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Mesogammaridae",353631,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Metacrangonyctidae",510300,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Microphasmatidae",472106,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Microprotopidae",1732322,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Micruropodidae",315599,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Mimonecteolidae",2877694,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Mimonectidae",472115,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Mirabestiidae",3697103,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Miramarassidae",1732341,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Najnidae",1732384,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Nihotungidae",1732342,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Niphargidae",111559,0,0,0,0,"",3,3,3,3,"Bulgaria | Ukraine",0
+"Amphipoda","Amphipoda","Ochlesidae",1732343,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Odiidae",3896013,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Oedicerotidae",181113,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Ommatogammaridae",3687691,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Opisidae",1732370,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Otagiidae",2692377,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Oxycephalidae",472039,2,2,0,0,"USA",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pachynidae",1732371,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pachyschesidae",315696,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pagetinidae",1732344,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pakynidae",2707704,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pallaseidae",315689,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Paracalliopiidae",359161,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Paracrangonyctidae",2900029,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Paragammaropsidae",3834655,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Paraleptamphopidae",2735390,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Paramelitidae",354340,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Paramphithoidae",2692380,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Paraphronimidae",472045,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Parargissidae",2692372,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Parascelidae",6825,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pardaliscidae",1732345,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Perthiidae",354334,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Phliantidae",1732310,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Photidae",1732295,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Phoxocephalidae",317541,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Phoxocephalopsidae",1732346,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Phreatogammaridae",371492,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Phronimidae",314081,1,1,0,0,"USA",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Phrosinidae",371518,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Platyischnopidae",1732347,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Platyscelidae",472196,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pleustidae",371489,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Plioplateidae",1732385,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Podoceridae",371457,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Podoprionidae",1732372,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Podosiridae",1732348,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pontogammaridae",315623,0,0,0,0,"",2,2,1,1,"Kazakhstan | Russia",0
+"Amphipoda","Amphipoda","Pontogeneiidae",1109126,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pontoporeiidae",315604,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Priscillinidae",1732378,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Priscomilitaridae",1853563,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pronoidae",371523,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Proscinidae",472118,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Protorchestiidae",3030464,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pseudamphilochidae",1732349,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pseudocrangonyctidae",910398,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Pseudoniphargidae",1732308,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Regaliidae",2692381,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Salentinellidae",371493,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Sanchoidae",1806167,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Scinidae",472031,1,1,0,0,"USA",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Scopelocheiridae",1417819,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Sebidae",1732350,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Seborgiidae",2692361,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Sensonatoridae",2815558,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Sicafodiidae",1732351,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Sinurothoidae",2692378,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Sophrosynidae",1732373,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Stegocephalidae",317534,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Stenothoidae",317521,1,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Stilipedidae",1732352,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Synopiidae",371479,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Talitridae",92169,0,0,0,0,"",1,1,0,0,"China",0
+"Amphipoda","Amphipoda","Temnophliantidae",1732386,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Thoriellidae",1732374,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Thurstonellidae",1732353,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Trischizostomatidae",1732375,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Tryphanidae",472033,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Tryphosidae",2268721,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Typhlogammaridae",1522937,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Unciolidae",1818090,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Uristidae",398846,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Urohaustoriidae",1732354,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Urothoidae",317544,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Valettidae",2692373,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Valettiopsidae",1603257,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Vemanidae",2692374,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Vibiliidae",371508,0,0,0,0,"",6,6,0,0,"Pacific Ocean",0
+"Amphipoda","Amphipoda","Vicmusiidae",1732356,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Vitjazianidae",1732357,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Wandinidae",1732376,0,0,0,0,"",0,0,0,0,"",0
+"Amphipoda","Amphipoda","Zobrachoidae",1732358,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Actinopodidae",230228,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Agelenidae",6906,16,14,2,2,"Bulgaria | New Zealand | USA",0,0,0,0,"",0
+"Araneae","Araneae","Amaurobiidae",107460,15,0,0,0,"",5,5,5,5,"Canada | Germany",0
+"Araneae","Araneae","Ammoxenidae",243497,0,0,0,0,"",2,2,0,0,"South Africa",0
+"Araneae","Araneae","Amphinectidae",388963,0,0,0,0,"",6,6,0,0,"Chile | New Zealand",0
+"Araneae","Araneae","Anamidae",2775228,7,7,0,0,"Australia",1,1,0,0,"Australia",0
+"Araneae","Araneae","Anapidae",233276,0,0,0,0,"",2,2,0,0,"Australia | Chile",0
+"Araneae","Araneae","Antrodiaetidae",224614,0,0,0,0,"",4,4,1,1,"Canada | USA",0
+"Araneae","Araneae","Anyphaenidae",243500,0,0,0,0,"",10,10,9,8,"Argentina | Canada | Chile | United Kingdom",0
+"Araneae","Araneae","Araneidae",6913,126,28,5,4,"Australia | Brazil | India | Japan | New Zealand | Puerto Rico | South Africa",0,0,0,0,"",0
+"Araneae","Araneae","Archaeidae",336678,26,0,0,0,"",1,1,0,0,"Australia",0
+"Araneae","Araneae","Arkyidae",2080971,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Atypidae",88328,1,0,0,0,"",3,3,1,1,"Denmark | Germany | USA",0
+"Araneae","Araneae","Austrochilidae",88322,0,0,0,0,"",5,5,0,0,"Australia | Chile",0
+"Araneae","Araneae","Barychelidae",230230,1,1,0,0,"Cuba",1,1,0,0,"Australia",0
+"Araneae","Araneae","Bemmeridae",3435280,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Caponiidae",1112062,0,0,0,0,"",1,1,0,0,"South Africa",0
+"Araneae","Araneae","Cheiracanthiidae",2736621,15,0,0,0,"",5,5,3,3,"Argentina | Canada | Germany | South Africa",0
+"Araneae","Araneae","Cithaeronidae",243496,0,0,0,0,"",1,1,0,0,"Gambia",0
+"Araneae","Araneae","Clubionidae",210000,1,0,0,0,"",8,8,5,5,"Canada | Democratic Republic of the Congo | Dominican Republic | Germany | Singapore | United Kingdom",0
+"Araneae","Araneae","Corinnidae",243491,4,0,0,0,"",10,10,4,4,"Argentina | Canada | Democratic Republic of the Congo | Germany | Madagascar | Singapore | Thailand",0
+"Araneae","Araneae","Cryptothelidae",332901,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Ctenidae",6916,1,1,0,0,"Guinea",6,6,0,0,"French Guiana | Madagascar | Myanmar",0
+"Araneae","Araneae","Ctenizidae",88329,0,0,0,0,"",2,2,0,0,"Mexico | USA",0
+"Araneae","Araneae","Cyatholipidae",233272,0,0,0,0,"",6,6,0,0,"Australia | New Zealand | Tanzania",0
+"Araneae","Araneae","Cybaeidae",134569,0,0,0,0,"",7,7,7,7,"Canada | Germany",0
+"Araneae","Araneae","Cycloctenidae",332902,0,0,0,0,"",2,2,0,0,"New Zealand",0
+"Araneae","Araneae","Cyrtaucheniidae",32265,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Deinopidae",93707,3,0,0,0,"",5,5,0,0,"Dominican Republic | Gambia | South Africa | USA",0
+"Araneae","Araneae","Desidae",134570,3,3,3,3,"New Zealand | Pacific Ocean",0,0,0,0,"",0
+"Araneae","Araneae","Dictynidae",134565,3,3,0,0,"Belgium",10,10,9,9,"Canada | Finland | Germany | Kazakhstan | United Kingdom",0
+"Araneae","Araneae","Diguetidae",38405,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Dipluridae",88327,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Dolomedidae",3467243,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Drymusidae",571546,0,0,0,0,"",1,1,0,0,"South Africa",0
+"Araneae","Araneae","Dysderidae",75055,24,24,0,0,"France | Italy | Spain | Turkey",3,3,1,1,"Germany | Italy | Portugal",1
+"Araneae","Araneae","Eresidae",175333,1,1,0,0,"Morocco",3,3,2,2,"Gambia | Germany | Romania",0
+"Araneae","Araneae","Euagridae",3435282,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Euctenizidae",1283840,0,0,0,0,"",6,4,0,0,"Mexico | USA",0
+"Araneae","Araneae","Filistatidae",94010,0,0,0,0,"",3,3,0,0,"Argentina | Italy",0
+"Araneae","Araneae","Gallieniellidae",243493,0,0,0,0,"",1,1,0,0,"Madagascar",0
+"Araneae","Araneae","Gnaphosidae",243498,2,0,0,0,"",9,9,7,7,"Argentina | Canada | Germany",0
+"Araneae","Araneae","Gradungulidae",88321,0,0,0,0,"",4,4,0,0,"Australia | New Zealand",0
+"Araneae","Araneae","Hahniidae",134567,0,0,0,0,"",6,6,5,4,"Canada | Chile | Germany",0
+"Araneae","Araneae","Heptathelidae",88334,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Hersiliidae",175335,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Hexathelidae",6901,0,0,0,0,"",4,4,0,0,"Australia | Chile",0
+"Araneae","Araneae","Homalonychidae",320451,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Huttoniidae",336671,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Hypochilidae",88320,5,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Idiopidae",196121,0,0,0,0,"",3,2,0,0,"Australia | South Africa",0
+"Araneae","Araneae","Lamponidae",243494,0,0,0,0,"",1,1,0,0,"New Zealand",0
+"Araneae","Araneae","Leptonetidae",1002506,0,0,0,0,"",1,1,0,0,"Spain",0
+"Araneae","Araneae","Linyphiidae",81835,7,7,6,2,"Puerto Rico",0,0,0,0,"",0
+"Araneae","Araneae","Liocranidae",243492,0,0,0,0,"",6,6,4,4,"Canada | Germany | Madagascar | Thailand",0
+"Araneae","Araneae","Liphistiidae",62149,18,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Lycosidae",74973,31,0,0,0,"",9,9,8,8,"Canada | Germany | USA | United Kingdom",0
+"Araneae","Araneae","Macrobunidae",3716357,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Macrothelidae",2822726,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Malkaridae",336670,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Mecicobothriidae",230231,0,0,0,0,"",1,1,0,0,"USA",0
+"Araneae","Araneae","Mecysmaucheniidae",336679,0,0,0,0,"",1,1,0,0,"Chile",0
+"Araneae","Araneae","Melloinidae",3479221,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Micropholcommatidae",489205,0,0,0,0,"",1,1,0,0,"Australia",0
+"Araneae","Araneae","Microstigmatidae",230232,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Migidae",230227,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Mimetidae",336669,0,0,0,0,"",6,6,5,5,"Australia | Canada | Germany",0
+"Araneae","Araneae","Miturgidae",332903,1,0,0,0,"",5,5,0,0,"Argentina | Australia | Mexico",0
+"Araneae","Araneae","Myrmecicultoridae",2614041,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Mysmenidae",233275,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Nemesiidae",105691,8,0,0,0,"",2,2,0,0,"Australia",0
+"Araneae","Araneae","Neolanidae",134566,0,0,0,0,"",1,1,0,0,"New Zealand",0
+"Araneae","Araneae","Nephilidae",450948,46,38,0,0,"Australia | Cambodia | China | India | Indonesia | Laos | Malaysia | Mauritius | Mayotte | Singapore | Sri Lanka | Taiwan | Viet Nam",3,3,1,1,"Argentina | Thailand",0
+"Araneae","Araneae","Nesticidae",44401,39,39,0,0,"Japan",3,3,1,1,"Canada | USA",0
+"Araneae","Araneae","Nicodamidae",332900,0,0,0,0,"",2,2,0,0,"Australia | New Zealand",0
+"Araneae","Araneae","Ochyroceratidae",1958830,255,2,0,0,"Puerto Rico",1,1,0,0,"Argentina",0
+"Araneae","Araneae","Oecobiidae",175334,0,0,0,0,"",2,2,0,0,"Portugal | South Africa",0
+"Araneae","Araneae","Oonopidae",1498386,0,0,0,0,"",1,1,1,1,"Germany",0
+"Araneae","Araneae","Orsolobidae",1498387,0,0,0,0,"",2,2,0,0,"New Zealand | South Africa",0
+"Araneae","Araneae","Oxyopidae",93704,0,0,0,0,"",2,2,0,0,"French Guiana | South Africa",0
+"Araneae","Araneae","Palpimanidae",336672,0,0,0,0,"",4,4,0,0,"Chile | Guinea-Bissau | South Africa | Spain",0
+"Araneae","Araneae","Pararchaeidae",336677,0,0,0,0,"",1,1,0,0,"Australia",0
+"Araneae","Araneae","Paratropididae",230229,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Penestomidae",700678,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Periegopidae",440351,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Philodromidae",243501,2,0,0,0,"",9,9,8,8,"Canada | Germany | United Kingdom | Uzbekistan",0
+"Araneae","Araneae","Pholcidae",6930,216,1,1,1,"India",0,0,0,0,"",0
+"Araneae","Araneae","Phrurolithidae",1958831,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Physoglenidae",2080959,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Phyxelididae",700636,0,0,0,0,"",5,5,0,0,"Madagascar | South Africa | Tanzania",0
+"Araneae","Araneae","Pimoidae",233283,1,0,0,0,"",5,5,3,3,"Canada | China",0
+"Araneae","Araneae","Pisauridae",93700,0,0,0,0,"",5,5,3,3,"Argentina | Canada | Madagascar | USA | United Kingdom",0
+"Araneae","Araneae","Plectreuridae",37848,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Prodidomidae",243499,1,0,0,0,"",3,3,0,0,"Argentina | South Africa | USA",0
+"Araneae","Araneae","Psechridae",93689,0,0,0,0,"",2,2,0,0,"China | Malaysia",0
+"Araneae","Araneae","Pycnothelidae",3435288,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Salticidae",94017,16,15,1,1,"Australia | Indonesia | Puerto Rico",0,0,0,0,"",0
+"Araneae","Araneae","Scytodidae",575963,5,2,2,1,"Puerto Rico",0,0,0,0,"",0
+"Araneae","Araneae","Segestriidae",42208,1,0,0,0,"",1,1,1,1,"Germany",0
+"Araneae","Araneae","Selenopidae",243502,2,0,0,0,"",3,3,0,0,"Argentina | Mexico | South Africa",0
+"Araneae","Araneae","Senoculidae",1525925,0,0,0,0,"",1,1,0,0,"Argentina",0
+"Araneae","Araneae","Sicariidae",6919,3,2,2,2,"Chile",0,0,0,0,"",0
+"Araneae","Araneae","Sparassidae",152923,1,0,0,0,"",7,7,3,3,"Argentina | Dominican Republic | Germany | Uzbekistan",0
+"Araneae","Araneae","Stenochilidae",1263284,0,0,0,0,"",2,2,0,0,"Myanmar | Thailand",0
+"Araneae","Araneae","Stiphidiidae",388973,0,0,0,0,"",6,6,0,0,"Australia | New Zealand",0
+"Araneae","Araneae","Symphytognathidae",233277,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Synaphridae",1881887,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Synotaxidae",233273,1,0,0,0,"",6,6,0,0,"Australia | Chile | New Zealand",0
+"Araneae","Araneae","Telemidae",571552,0,0,0,0,"",2,2,1,1,"Canada | USA",0
+"Araneae","Araneae","Tetrablemmidae",1958881,2,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Tetragnathidae",27394,1,1,0,0,"Puerto Rico",10,10,7,7,"Australia | Canada | Dominican Republic | Germany",0
+"Araneae","Araneae","Theraphosidae",6895,2,1,0,0,"Brazil",3,2,0,0,"South Africa | USA",0
+"Araneae","Araneae","Theridiidae",34643,40,23,12,4,"China | Madagascar | Puerto Rico",0,0,0,0,"",2
+"Araneae","Araneae","Theridiosomatidae",233274,0,0,0,0,"",6,6,6,4,"Canada | Germany | United Kingdom",0
+"Araneae","Araneae","Thomisidae",94016,32,32,32,31,"India | Thailand",0,0,0,0,"",0
+"Araneae","Araneae","Titanoecidae",286122,0,0,0,0,"",4,4,1,1,"Argentina | Germany | Kazakhstan | Myanmar",0
+"Araneae","Araneae","Toxopidae",3122603,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Trachelidae",1907115,0,0,0,0,"",4,4,1,1,"Germany | Madagascar | Malaysia",0
+"Araneae","Araneae","Trachycosmidae",3367794,0,0,0,0,"",0,0,0,0,"",0
+"Araneae","Araneae","Trechaleidae",546906,0,0,0,0,"",1,1,0,0,"Argentina",0
+"Araneae","Araneae","Trochanteriidae",243495,0,0,0,0,"",1,1,0,0,"South Africa",0
+"Araneae","Araneae","Trogloraptoridae",1504926,0,0,0,0,"",2,2,0,0,"USA",0
+"Araneae","Araneae","Udubidae",2511328,0,0,0,0,"",4,4,0,0,"Madagascar",0
+"Araneae","Araneae","Uloboridae",93708,1,0,0,0,"",6,6,3,3,"Canada | Gambia | Germany | New Zealand | USA",0
+"Araneae","Araneae","Viridasiidae",1956943,0,0,0,0,"",1,1,0,0,"Madagascar",0
+"Araneae","Araneae","Zodariidae",320584,30,3,0,0,"Australia | Israel | Madagascar",6,6,1,1,"Argentina | Australia | Germany | South Africa | USA",0
+"Araneae","Araneae","Zoridae",243503,1,0,0,0,"",5,5,3,3,"Belgium | Germany | New Zealand",0
+"Araneae","Araneae","Zoropsidae",1112569,0,0,0,0,"",6,6,0,0,"Argentina | Australia | Costa Rica | South Africa | USA",0
+"Blattodea","Blattodea","Anaplectidae",2163898,0,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Blaberidae",6979,15,0,0,0,"",3,3,3,1,"Argentina",0
+"Blattodea","Blattodea","Blattellidae",3046527,54,50,0,0,"Australia | Brazil | China | Germany | India | Indonesia | Iran | Korea | Morocco | Netherlands | Puerto Rico | Russia | Singapore | USA | Ukraine",2,1,1,1,"Canada",0
+"Blattodea","Blattodea","Blattidae",6974,13,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Corydiidae",30007,3,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Cryptocercidae",36982,3,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Ectobiidae",1049651,12,10,0,0,"Spain",8,8,8,1,"Argentina",0
+"Blattodea","Blattodea","Hodotermitidae",70920,2,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Kalotermitidae",46562,0,0,0,0,"",6,6,6,4,"Panama",0
+"Blattodea","Blattodea","Lamproblattidae",1080998,1,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Mastotermitidae",37434,1,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Nocticolidae",85826,0,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Nyctiboridae",3046528,0,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Pseudophyllodromiidae",3046452,2,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Rhinotermitidae",36985,5,0,0,0,"",6,4,4,3,"Panama | USA",0
+"Blattodea","Blattodea","Serritermitidae",119664,0,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Stylotermitidae",1945553,0,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Termitidae",46569,19,7,0,0,"India | Pakistan",7,7,7,5,"Argentina | Panama",0
+"Blattodea","Blattodea","Termopsidae",7501,1,0,0,0,"",0,0,0,0,"",0
+"Blattodea","Blattodea","Tryonicidae",1560744,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Acanthocnemidae",186091,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Aderidae",219441,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Agapythidae",1605722,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Agyrtidae",66531,0,0,0,0,"",2,2,2,2,"Canada",0
+"Coleoptera","Coleoptera","Alexiidae",196995,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Amphizoidae",107773,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Anamorphidae",2939017,0,0,0,0,"",2,2,2,1,"Argentina",0
+"Coleoptera","Coleoptera","Anischiidae",445460,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Anthicidae",219442,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Anthribidae",110015,0,0,0,0,"",5,5,5,4,"Canada",0
+"Coleoptera","Coleoptera","Archeocrypticidae",219426,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Artematopodidae",195313,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Aspidytidae",183863,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Attelabidae",122737,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Coleoptera","Coleoptera","Belidae",122753,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Belohinidae",614208,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Biphyllidae",196969,1,0,0,0,"",2,2,2,1,"Argentina",0
+"Coleoptera","Coleoptera","Boganiidae",196979,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Bolboceratidae",110049,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Boridae",295956,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Bostrichidae",92690,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Bothrideridae",196993,2,0,0,0,"",1,0,0,0,"",0
+"Coleoptera","Coleoptera","Brachyceridae",1049078,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Brachypsectridae",195311,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Brentidae",122754,5,5,1,1,"Austria | Japan | Morocco",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Buprestidae",50527,1,1,1,1,"Chile",8,8,8,7,"Argentina | Canada | Martinique",0
+"Coleoptera","Coleoptera","Byrrhidae",174914,0,0,0,0,"",3,3,3,3,"Canada",0
+"Coleoptera","Coleoptera","Byturidae",153015,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Callirhipidae",186986,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Cantharidae",41097,0,0,0,0,"",7,7,7,5,"Canada",0
+"Coleoptera","Coleoptera","Carabidae",41073,134,22,14,13,"Azerbaijan | Bosnia and Herzegovina | Bulgaria | Canada | Croatia | Mexico | Morocco | Peru | USA",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Caridae",1125798,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Cavognathidae",196988,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Cebrionidae",1581409,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Cephaloidae",433159,0,0,0,0,"",6,6,6,5,"Canada",0
+"Coleoptera","Coleoptera","Cerambycidae",34667,154,149,25,4,"Argentina | Australia | Brazil | Chile | China | Colombia | Cote d'Ivoire | Cuba | Fiji | Haiti | Hungary | India | Indonesia | Japan | Laos | Madagascar | Malaysia | Mauritius | Mexico | New Caledonia | New Zealand | Pakistan | Papua New Guinea | Philippines | Solomon Islands | Thailand | USA | Vanuatu | Zimbabwe",0,0,0,0,"",2
+"Coleoptera","Coleoptera","Cerasommatidiidae",3026514,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Cerophytidae",195306,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Cerylonidae",196994,1,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Chaetosomatidae",2571939,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Chalcodryidae",219435,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Chelonariidae",186987,0,0,0,0,"",3,3,3,1,"Argentina",0
+"Coleoptera","Coleoptera","Chrysomelidae",27439,12,1,0,0,"USA",11,11,8,7,"Argentina | Canada | Dominican Republic | Finland | Viet Nam",0
+"Coleoptera","Coleoptera","Ciidae",219428,0,0,0,0,"",2,2,2,2,"Canada",0
+"Coleoptera","Coleoptera","Clambidae",63910,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Cleridae",186087,1,1,0,0,"Australia",9,9,9,6,"Canada",0
+"Coleoptera","Coleoptera","Cneoglossidae",186988,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Coccinellidae",7080,8,8,0,0,"Belarus | Chile | Finland | France | Portugal | USA",11,11,9,8,"Bangladesh | Canada | India | Mexico | Philippines | United Kingdom",1
+"Coleoptera","Coleoptera","Corylophidae",196998,1,0,0,0,"",7,7,7,6,"Canada",0
+"Coleoptera","Coleoptera","Crowsoniellidae",110039,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Cryptophagidae",196989,0,0,0,0,"",8,8,8,5,"Canada",0
+"Coleoptera","Coleoptera","Cucujidae",41110,0,0,0,0,"",5,5,5,3,"Canada",0
+"Coleoptera","Coleoptera","Cupedidae",50548,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Curculionidae",7042,61,60,3,2,"American Samoa | Australia | China | Dominican Republic | France | India | Indonesia | Madagascar | Malawi | Papua New Guinea | Philippines | South Africa | Sri Lanka | Taiwan | Tanzania | USA | Uganda | Viet Nam",0,0,0,0,"",1
+"Coleoptera","Coleoptera","Cyclaxyridae",295929,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Dascillidae",110058,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Decliniidae",110056,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Dermestidae",41094,4,4,0,0,"Bangladesh | Costa Rica | Puerto Rico | USA",4,4,4,4,"Canada",0
+"Coleoptera","Coleoptera","Derodontidae",174905,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Diphyllostomatidae",110047,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Discolomatidae",196996,1,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Dryopidae",186976,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Dytiscidae",50515,1,1,0,0,"Australia",7,7,7,6,"Canada",0
+"Coleoptera","Coleoptera","Elateridae",30009,0,0,0,0,"",9,9,9,8,"Canada | Poland | Switzerland",0
+"Coleoptera","Coleoptera","Elmidae",186980,153,153,151,80,"Japan",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Endecatomidae",186077,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Endomychidae",196997,1,0,0,0,"",3,3,3,3,"Canada",0
+"Coleoptera","Coleoptera","Epimetopidae",290654,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Erirhinidae",2878387,0,0,0,0,"",5,5,5,4,"Canada",0
+"Coleoptera","Coleoptera","Erotylidae",196992,2,0,0,0,"",6,6,5,5,"Canada | Georgia | Iran | Russia",0
+"Coleoptera","Coleoptera","Eucinetidae",110057,0,0,0,0,"",4,4,4,3,"Canada",0
+"Coleoptera","Coleoptera","Eucnemidae",195229,0,0,0,0,"",6,6,6,5,"Canada",0
+"Coleoptera","Coleoptera","Eulichadidae",186985,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Georissidae",290634,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Geotrupidae",110052,0,0,0,0,"",2,2,2,2,"Canada",0
+"Coleoptera","Coleoptera","Glaphyridae",110051,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Glaresidae",110045,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Gyrinidae",107778,0,0,0,0,"",6,6,6,4,"Canada",0
+"Coleoptera","Coleoptera","Haliplidae",107851,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Helophoridae",154134,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Helotidae",196980,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Heteroceridae",186979,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Histeridae",110043,0,0,0,0,"",6,6,6,6,"Canada | Ecuador | Mexico | Panama | Peru",0
+"Coleoptera","Coleoptera","Hobartiidae",196987,1,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Hybosoridae",110053,0,0,0,0,"",6,6,6,6,"Belize | Chile | Ecuador | Tanzania | USA",0
+"Coleoptera","Coleoptera","Hydraenidae",110044,1,1,0,0,"France",2,2,2,2,"Canada",0
+"Coleoptera","Coleoptera","Hydrochidae",154137,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Hydrophilidae",41102,0,0,0,0,"",6,6,6,6,"Canada",0
+"Coleoptera","Coleoptera","Hydroscaphidae",63908,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Hygrobiidae",107878,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Iberobaeniidae",1857315,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Ithyceridae",122756,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Jacobsoniidae",186079,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Jurasaidae",2707054,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Kateretidae",295809,0,0,0,0,"",2,2,2,2,"Canada",0
+"Coleoptera","Coleoptera","Laemophloeidae",196984,0,0,0,0,"",3,3,3,3,"Canada",0
+"Coleoptera","Coleoptera","Lamingtoniidae",196990,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Lampyridae",7049,1,1,1,1,"India",7,7,7,4,"Canada",0
+"Coleoptera","Coleoptera","Latridiidae",196999,2,0,0,0,"",8,8,8,7,"Canada",0
+"Coleoptera","Coleoptera","Leiodidae",66535,1,0,0,0,"",8,8,8,7,"Canada",0
+"Coleoptera","Coleoptera","Lepiceridae",110034,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Limnichidae",186978,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Lophocateridae",2571920,1,1,0,0,"Australia",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Lucanidae",41105,24,22,0,0,"China | Japan",2,2,2,2,"Canada",10
+"Coleoptera","Coleoptera","Lutrochidae",186977,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Lycidae",71195,0,0,0,0,"",7,7,7,5,"Canada",0
+"Coleoptera","Coleoptera","Lymexylidae",295945,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Mauroniscidae",1104670,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Melandryidae",219420,0,0,0,0,"",9,9,9,5,"Canada",0
+"Coleoptera","Coleoptera","Meloidae",34672,0,0,0,0,"",6,6,6,4,"Canada",0
+"Coleoptera","Coleoptera","Melyridae",186093,1,0,0,0,"",8,8,8,4,"Canada",0
+"Coleoptera","Coleoptera","Meruidae",535379,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Metaxinidae",1718915,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Micromalthidae",110040,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Monommidae",432754,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Monotomidae",196978,0,0,0,0,"",5,5,5,5,"Canada",0
+"Coleoptera","Coleoptera","Mordellidae",219430,0,0,0,0,"",9,9,9,6,"Canada | Italy",0
+"Coleoptera","Coleoptera","Mycetaeidae",2939021,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Mycetophagidae",219427,0,0,0,0,"",2,2,2,2,"Canada",0
+"Coleoptera","Coleoptera","Mycteridae",219443,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Coleoptera","Coleoptera","Myraboliidae",1605791,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Nemonychidae",27443,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Nitidulidae",116151,8,2,0,0,"France",8,8,8,5,"Canada",0
+"Coleoptera","Coleoptera","Nosodendridae",186078,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Noteridae",63901,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Ochodaeidae",110055,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Oedemeridae",116144,0,0,0,0,"",2,2,2,2,"Canada",0
+"Coleoptera","Coleoptera","Omalisidae",195261,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Omethidae",333885,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Ommatidae",110038,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Orsodacnidae",131683,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Passalidae",110046,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Passandridae",196983,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Peltidae",2571919,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Perimylopidae",219434,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Phalacridae",196986,2,0,0,0,"",5,5,5,5,"Canada",0
+"Coleoptera","Coleoptera","Phengodidae",94777,0,0,0,0,"",2,2,2,1,"Argentina",0
+"Coleoptera","Coleoptera","Phloeostichidae",196981,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Phloiophilidae",186088,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Phycosecidae",186092,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Plastoceridae",195317,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Pleocomidae",110050,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Podabrocephalidae",1605794,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Priasilphidae",1702276,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Prionoceridae",365805,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Promecheilidae",1272939,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Propalticidae",196985,1,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Prostomidae",219437,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Protelmidae",2211258,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Protocucujidae",196974,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Protopeltidae",2571918,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Psephenidae",186983,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Pterogeniidae",219425,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Ptiliidae",75545,1,1,1,1,"Australia",6,6,6,5,"Canada",0
+"Coleoptera","Coleoptera","Ptilodactylidae",186984,0,0,0,0,"",7,7,7,2,"Canada",0
+"Coleoptera","Coleoptera","Ptinidae",441274,1,1,0,0,"China",8,8,8,6,"Canada",0
+"Coleoptera","Coleoptera","Pyrochroidae",55098,0,0,0,0,"",3,3,3,3,"Canada",0
+"Coleoptera","Coleoptera","Pythidae",295957,0,0,0,0,"",2,2,2,2,"Canada",0
+"Coleoptera","Coleoptera","Rentoniidae",2571912,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Rhadalidae",2571938,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Rhagophthalmidae",71489,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Rhinorhipidae",195314,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Rhipiceridae",110059,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Ripiphoridae",50533,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Salpingidae",295958,5,5,5,5,"Canada | Russia | USA",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Scarabaeidae",7055,52,52,0,0,"Bolivia | Brazil | China | Colombia | Costa Rica | Ecuador | France | French Guiana | Greece | Guatemala | Guinea-Bissau | Honduras | India | Madagascar | Mexico | Nicaragua | Panama | USA",7,7,7,7,"Canada | Sri Lanka",2
+"Coleoptera","Coleoptera","Schizopodidae",1580803,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Scirtidae",110010,42,0,0,0,"",7,7,7,5,"Canada",0
+"Coleoptera","Coleoptera","Scraptiidae",219440,0,0,0,0,"",8,8,8,7,"Canada",0
+"Coleoptera","Coleoptera","Silphidae",57514,0,0,0,0,"",6,6,6,6,"Canada",0
+"Coleoptera","Coleoptera","Silvanidae",196982,1,0,0,0,"",3,3,3,3,"Canada",0
+"Coleoptera","Coleoptera","Smicripidae",196977,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Spercheidae",290639,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Sphaeritidae",110041,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Sphaeriusidae",110033,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Sphindidae",196975,3,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Staphylinidae",29026,3,3,0,0,"Portugal | South Korea",11,11,10,9,"Austria | Canada | Costa Rica | Poland",0
+"Coleoptera","Coleoptera","Stenotrachelidae",219439,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Synchroidae",219438,0,0,0,0,"",2,2,2,1,"Canada",0
+"Coleoptera","Coleoptera","Synteliidae",110042,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Telegeusidae",195318,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Tenebrionidae",7065,228,226,139,74,"Argentina | Chile | China | Peru",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Tetratomidae",219429,0,0,0,0,"",4,4,4,2,"Canada",0
+"Coleoptera","Coleoptera","Thanerocleridae",2571940,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Throscidae",195305,0,0,0,0,"",7,7,7,4,"Canada",0
+"Coleoptera","Coleoptera","Thymalidae",2571931,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Torridincolidae",110035,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Trachelostenidae",219436,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Trachypachidae",60838,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Trictenotomidae",432918,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Trogidae",110048,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Trogossitidae",186089,0,0,0,0,"",1,1,1,1,"Canada",0
+"Coleoptera","Coleoptera","Ulodidae",219433,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Vesperidae",584324,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Zeugophoridae",131726,0,0,0,0,"",0,0,0,0,"",0
+"Coleoptera","Coleoptera","Zopheridae",219432,1,1,0,0,"Morocco",3,3,3,3,"Argentina | Canada",0
+"Collembola","Entomobryomorpha","Actaletidae",79717,12,12,0,0,"Panama",0,0,0,0,"",0
+"Collembola","Entomobryomorpha","Coenaletidae",79718,0,0,0,0,"",0,0,0,0,"",0
+"Collembola","Entomobryomorpha","Entomobryidae",48704,277,270,217,75,"Argentina | Brazil | Canada | China | Estonia | France | French Polynesia | Panama | Portugal | Puerto Rico | South Korea | Spain | Thailand | USA",0,0,0,0,"",8
+"Collembola","Entomobryomorpha","Isotomidae",36141,87,65,30,27,"Antarctica | Australia | Canada | Denmark | France | India | Italy | Montenegro | Namibia | Panama | Russia | USA | Ukraine | Vanuatu",0,0,0,0,"",2
+"Collembola","Entomobryomorpha","Oncopoduridae",79715,0,0,0,0,"",0,0,0,0,"",0
+"Collembola","Entomobryomorpha","Orchesellidae",2768097,4,4,4,3,"Canada",0,0,0,0,"",0
+"Collembola","Entomobryomorpha","Paronellidae",33336,1,1,1,1,"Peru",3,3,3,1,"Argentina",0
+"Collembola","Entomobryomorpha","Protentomobryidae",79720,0,0,0,0,"",0,0,0,0,"",0
+"Collembola","Entomobryomorpha","Tomoceridae",79716,9,7,6,6,"Canada | China | France",0,0,0,0,"",0
+"Collembola","Neelipleona","Neelidae",79709,1,1,0,0,"France",1,1,1,1,"Canada",0
+"Collembola","Poduromorpha","Brachystomellidae",79713,1,0,0,0,"",4,4,4,3,"Canada",0
+"Collembola","Poduromorpha","Hypogastruridae",30002,31,30,25,24,"Antarctica | Canada | China | Italy | New Zealand | Norway | Russia",0,0,0,0,"",0
+"Collembola","Poduromorpha","Neanuridae",36138,11,10,7,7,"Australia | Canada | France | Italy | Japan | New Zealand",0,0,0,0,"",0
+"Collembola","Poduromorpha","Odontellidae",79712,1,1,1,1,"Canada",6,6,6,6,"Canada",1
+"Collembola","Poduromorpha","Onychiuridae",48715,5,3,2,2,"Canada | Poland",0,0,0,0,"",0
+"Collembola","Poduromorpha","Poduridae",50587,0,0,0,0,"",0,0,0,0,"",0
+"Collembola","Poduromorpha","Tullbergiidae",676060,2,2,2,2,"Antarctica",0,0,0,0,"",0
+"Collembola","Symphypleona","Arrhopalitidae",2041976,1,1,1,1,"Canada",7,7,7,5,"Canada",0
+"Collembola","Symphypleona","Bourletiellidae",187607,17,17,17,15,"Canada",0,0,0,0,"",1
+"Collembola","Symphypleona","Dicyrtomidae",79710,2,2,2,2,"Canada",7,7,7,7,"Canada",0
+"Collembola","Symphypleona","Katiannidae",187603,4,4,3,2,"Argentina | Australia | France",0,0,0,0,"",2
+"Collembola","Symphypleona","Mackenziellidae",79711,0,0,0,0,"",0,0,0,0,"",0
+"Collembola","Symphypleona","Sminthuridae",39131,5,5,5,5,"Canada",0,0,0,0,"",0
+"Collembola","Symphypleona","Sminthurididae",187696,2,2,2,2,"Canada",3,3,3,2,"Canada",0
+"Collembola","Symphypleona","Spinothecidae",187606,0,0,0,0,"",0,0,0,0,"",0
+"Collembola","Symphypleona","Sturmiidae",187604,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Acanthephyridae",2581047,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Acidopsidae",1450291,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Aeglidae",172745,1,1,1,1,"Brazil",5,5,5,5,"Brazil",0
+"Decapoda","Decapoda","Aethridae",405177,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Agostocarididae",576288,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Albuneidae",177214,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Alpheidae",29966,3,2,0,0,"China",6,6,6,5,"Jordan | Portugal | United Kingdom",0
+"Decapoda","Decapoda","Alvinocarididae",1094902,2,2,2,1,"Japan",0,0,0,0,"",0
+"Decapoda","Decapoda","Anacalliacidae",2734713,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Anchialocarididae",3242938,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Anchistioididae",390965,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Aphanodactylidae",2171411,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Aristeidae",111524,0,0,0,0,"",1,1,1,1,"Italy",0
+"Decapoda","Decapoda","Astacidae",6713,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Atelecyclidae",291371,0,0,0,0,"",1,1,1,1,"United Kingdom",0
+"Decapoda","Decapoda","Atyidae",96235,6,6,0,0,"Croatia | Slovenia | Thailand",6,6,0,0,"Greece | Morocco",0
+"Decapoda","Decapoda","Axianassidae",576705,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Axiidae",397928,50,50,0,0,"Australia | China | France | French Polynesia | Guadeloupe | Guam | Indian Ocean | Indonesia | Japan | Madagascar | Mayotte | Mozambique | New Caledonia | New Zealand | Pacific Ocean | Panama | Papua New Guinea | Philippines | Saint Martin | Solomon Islands | Taiwan | Vanuatu | Viet Nam",0,0,0,0,"",0
+"Decapoda","Decapoda","Barbouriidae",903867,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Bathypalaemonellidae",576289,1,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Belliidae",1550691,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Benthesicymidae",111525,1,1,0,0,"USA",0,0,0,0,"",0
+"Decapoda","Decapoda","Blepharipodidae",1679971,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Bresiliidae",71619,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Brusiniidae",2784605,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Bythograeidae",118379,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Calappidae",6797,0,0,0,0,"",1,1,1,1,"Portugal",0
+"Decapoda","Decapoda","Callianassidae",177236,5,5,0,0,"Australia | China | New Zealand",0,0,0,0,"",0
+"Decapoda","Decapoda","Callianideidae",464331,5,5,0,0,"China | Papua New Guinea | Saudi Arabia | Venezuela",0,0,0,0,"",0
+"Decapoda","Decapoda","Callianopsidae",2734714,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Callichiridae",2734715,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Cambaridae",6725,66,2,0,0,"USA",4,4,4,4,"Canada | Poland",0
+"Decapoda","Decapoda","Camptandriidae",156508,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Campylonotidae",1155054,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Cancridae",6753,0,0,0,0,"",2,2,2,2,"Portugal | United Kingdom",0
+"Decapoda","Decapoda","Carcinidae",1343471,0,0,0,0,"",4,4,4,4,"Canada | Italy | Norway | United Kingdom",0
+"Decapoda","Decapoda","Carpiliidae",205344,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Chasmocarcinidae",576852,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Cheiragonidae",557281,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Chirostylidae",177222,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Coenobitidae",177219,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Conleyidae",3069674,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Corystidae",331393,0,0,0,0,"",1,1,1,1,"United Kingdom",0
+"Decapoda","Decapoda","Crangonidae",98081,0,0,0,0,"",6,6,6,6,"Italy | Pacific Ocean | Portugal | United Kingdom",0
+"Decapoda","Decapoda","Crossotonotidae",1293061,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Cryptochiridae",563103,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Ctenochelidae",464347,0,0,0,0,"",1,1,1,1,"Mexico",0
+"Decapoda","Decapoda","Cymonomidae",405160,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Dacryopilumnidae",864889,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Dairidae",405171,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Dairoididae",864890,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Deckeniidae",3391265,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Desmocarididae",576290,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Diogenidae",6749,17,17,0,0,"Bulgaria | Croatia | France | Greece | Italy | Spain",6,6,3,2,"Australia | French Polynesia | Italy",0
+"Decapoda","Decapoda","Disciadidae",576243,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Domeciidae",652085,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Dorippidae",255308,0,0,0,0,"",2,2,2,2,"Italy | Pacific Ocean",0
+"Decapoda","Decapoda","Dotillidae",156512,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Dromiidae",6784,0,0,0,0,"",1,1,1,1,"Portugal",0
+"Decapoda","Decapoda","Dynomenidae",116708,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Enoplometopidae",288644,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Epialtidae",516942,0,0,0,0,"",2,2,2,2,"Italy",0
+"Decapoda","Decapoda","Eriphiidae",108326,0,0,0,0,"",2,2,2,2,"Portugal",0
+"Decapoda","Decapoda","Ethusidae",547252,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Eucalliacidae",2734716,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Eugonatonotidae",390968,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Eumunididae",2763405,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Euryplacidae",576849,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Euryrhynchidae",576244,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Galatheacarididae",798225,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Galatheidae",136690,0,0,0,0,"",7,7,7,7,"Australia | Jordan | United Kingdom",0
+"Decapoda","Decapoda","Galenidae",3420476,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Gecarcinidae",6764,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Gecarcinucidae",168676,1,1,0,0,"Bangladesh",0,0,0,0,"",0
+"Decapoda","Decapoda","Geryonidae",6775,12,0,0,0,"",1,1,1,1,"Malta",0
+"Decapoda","Decapoda","Glypheidae",288652,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Glyphocrangonidae",516940,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Glyptograpsidae",151183,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Goneplacidae",486104,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Grapsidae",39556,0,0,0,0,"",2,2,2,2,"Portugal",0
+"Decapoda","Decapoda","Hapalogastridae",1933401,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Heteroziidae",3118102,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Hexapodidae",2486940,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Hippidae",41004,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Hippolytidae",98089,2,2,0,0,"China | USA",6,6,6,5,"Australia | Canada | Jordan | Norway | United Kingdom",1
+"Decapoda","Decapoda","Homolidae",116712,0,0,0,0,"",1,1,1,1,"Portugal",0
+"Decapoda","Decapoda","Homolodromiidae",116710,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Hymenodoridae",3083158,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Hymenosomatidae",367859,1,1,0,0,"South Africa",0,0,0,0,"",0
+"Decapoda","Decapoda","Hypothalassiidae",652083,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Inachidae",516941,0,0,0,0,"",6,6,6,6,"Portugal | United Kingdom",0
+"Decapoda","Decapoda","Inachoididae",1416613,0,0,0,0,"",1,1,0,0,"Portugal",0
+"Decapoda","Decapoda","Iphiculidae",2929743,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Kiwaidae",496063,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Laomediidae",177243,1,1,0,0,"China",1,1,0,0,"Portugal",0
+"Decapoda","Decapoda","Latreilliidae",116713,0,0,0,0,"",1,1,1,1,"Portugal",0
+"Decapoda","Decapoda","Leucosiidae",6800,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Linnaeoxanthidae",1450205,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Lipkiidae",2483300,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Lithodidae",6739,0,0,0,0,"",1,1,1,1,"Ireland",0
+"Decapoda","Decapoda","Lomidae",177232,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Luciferidae",111523,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Lyreididae",3413818,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Macromaxillocarididae",1986580,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Macrophthalmidae",1293059,2,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Majidae",6805,0,0,0,0,"",6,6,4,4,"Ireland | Norway | Pacific Ocean | Spain | United Kingdom",0
+"Decapoda","Decapoda","Mathildellidae",1550697,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Matutidae",761932,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Menippidae",864893,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Micheleidae",464336,6,6,0,0,"Australia | Guadeloupe | New Caledonia",0,0,0,0,"",0
+"Decapoda","Decapoda","Mictyridae",78093,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Mithracidae",553065,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Munididae",1124584,0,0,0,0,"",6,6,6,5,"Australia | Italy | Portugal",0
+"Decapoda","Decapoda","Munidopsidae",2653955,0,0,0,0,"",4,4,4,2,"Pacific Ocean",0
+"Decapoda","Decapoda","Nematocarcinidae",98094,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Nephropidae",6704,15,13,0,0,"Australia | France | Indonesia | Japan | Madagascar | Philippines | Taiwan",5,5,5,3,"Portugal | United Kingdom",0
+"Decapoda","Decapoda","Ocypodidae",6770,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Ogyrididae",576916,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Oplophoridae",100891,3,3,0,0,"USA",6,6,6,6,"Pacific Ocean | Portugal | United Kingdom",0
+"Decapoda","Decapoda","Oregoniidae",553066,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Orithyiidae",260257,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Ovalipidae",2559385,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Oziidae",689451,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Paguridae",6745,0,0,0,0,"",8,8,8,3,"Canada | Curacao | Norway",0
+"Decapoda","Decapoda","Palaemonidae",6695,84,83,0,0,"Bangladesh",10,10,8,6,"India | Jordan | Mexico | Portugal | United Kingdom",0
+"Decapoda","Decapoda","Palicidae",84651,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Palinuridae",6731,85,85,0,0,"India | United Arab Emirates",1,1,1,1,"Portugal",0
+"Decapoda","Decapoda","Pandalidae",6701,11,11,0,0,"Guadeloupe | Madagascar | Palau | Solomon Islands | Taiwan",6,6,6,5,"Ireland | Italy | Portugal | United Kingdom",0
+"Decapoda","Decapoda","Panopeidae",108099,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Paracalliacidae",2734717,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Parapaguridae",541045,1,0,0,0,"",1,1,1,1,"Pacific Ocean",0
+"Decapoda","Decapoda","Parastacidae",37850,35,35,0,0,"China",5,0,0,0,"",0
+"Decapoda","Decapoda","Parathelphusidae",331407,1,1,0,0,"Bangladesh",2,2,0,0,"India",0
+"Decapoda","Decapoda","Parthenopidae",6809,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pasiphaeidae",98097,1,1,0,0,"USA",4,4,4,4,"Portugal | United Kingdom",0
+"Decapoda","Decapoda","Penaeidae",6685,216,1,0,0,"Malaysia",6,6,5,4,"India | Portugal",0
+"Decapoda","Decapoda","Physetocarididae",3061938,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pilumnidae",483405,0,0,0,0,"",1,1,1,1,"United Kingdom",0
+"Decapoda","Decapoda","Pilumnoididae",598733,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pinnotheridae",84654,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pirimelidae",557276,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pisidae",397938,0,0,0,0,"",1,1,1,1,"Portugal",0
+"Decapoda","Decapoda","Plagusiidae",106817,0,0,0,0,"",3,3,3,2,"Australia | Portugal",0
+"Decapoda","Decapoda","Platythelphusidae",304466,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Platyxanthidae",598726,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Polybiidae",1343473,0,0,0,0,"",6,6,6,6,"Ireland | Italy | United Kingdom",0
+"Decapoda","Decapoda","Polychelidae",125909,0,0,0,0,"",1,1,1,1,"Portugal",0
+"Decapoda","Decapoda","Pomatochelidae",288661,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Porcellanidae",84660,0,0,0,0,"",4,4,4,1,"United Kingdom",0
+"Decapoda","Decapoda","Portunidae",6757,22,10,2,1,"China | Thailand | Tunisia",0,0,0,0,"",0
+"Decapoda","Decapoda","Potamidae",160428,3,3,0,0,"China | Iran",0,0,0,0,"",0
+"Decapoda","Decapoda","Potamonautidae",166512,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Poupiniidae",116714,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Probeebeidae",2996746,0,0,0,0,"",2,2,2,2,"Pacific Ocean",0
+"Decapoda","Decapoda","Procarididae",6709,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Processidae",342620,0,0,0,0,"",2,2,2,1,"Portugal",0
+"Decapoda","Decapoda","Progeryonidae",3069673,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Prosopidae",637526,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Psalidopodidae",576245,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pseudochelidae",3448555,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pseudorhombilidae",576848,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pseudothelphusidae",84649,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pseudoziidae",864892,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Pylochelidae",516943,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Raninidae",6790,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Retroplumidae",1550701,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Rhynchocinetidae",516945,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Scalopidiidae",1550702,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Scyllaridae",59755,0,0,0,0,"",3,3,3,2,"Portugal",0
+"Decapoda","Decapoda","Sergestidae",111522,38,15,0,0,"USA",0,0,0,0,"",0
+"Decapoda","Decapoda","Sesarmidae",72801,7,4,0,0,"China",1,1,1,1,"Mexico",0
+"Decapoda","Decapoda","Sicyoniidae",64463,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Solenoceridae",84683,1,0,0,0,"",3,3,3,3,"Pacific Ocean | Portugal",0
+"Decapoda","Decapoda","Sphaerodromiidae",3069675,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Spongicolidae",111526,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Stenopodidae",6813,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Sternostylidae",2763401,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Strahlaxiidae",464339,4,4,0,0,"French Polynesia | Mayotte | Philippines | Reunion",0,0,0,0,"",0
+"Decapoda","Decapoda","Stylodactylidae",342635,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Symethidae",405151,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Synaxidae",125906,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Tanaochelidae",652087,0,0,0,0,"",2,2,2,1,"Jordan",0
+"Decapoda","Decapoda","Tetraliidae",652088,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Thalassinidae",288658,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Thalassocarididae",576246,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Thaumastochelidae",288648,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Thiidae",557273,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Thoridae",2592887,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Trapeziidae",84663,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Trichodactylidae",116703,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Trichopeltariidae",2528198,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Tymolidae",405154,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Typhlocarididae",576249,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Upogebiidae",177245,14,14,0,0,"China | South Africa",0,0,0,0,"",0
+"Decapoda","Decapoda","Varunidae",72876,12,7,0,0,"South Korea",2,2,2,2,"Canada",0
+"Decapoda","Decapoda","Vultocinidae",1550703,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Xanthidae",6779,0,0,0,0,"",7,7,6,4,"Australia | Canada | Jordan | Portugal",0
+"Decapoda","Decapoda","Xenograpsidae",571506,0,0,0,0,"",0,0,0,0,"",0
+"Decapoda","Decapoda","Xenophthalmidae",1293062,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Acartophthalmidae",286473,0,0,0,0,"",6,6,6,3,"Canada",0
+"Diptera","Diptera","Acroceridae",92616,0,0,0,0,"",3,3,3,2,"Canada",0
+"Diptera","Diptera","Agromyzidae",127399,1,1,0,0,"Finland",10,10,8,5,"Canada | New Zealand | Paraguay | Russia",0
+"Diptera","Diptera","Anisopodidae",52748,0,0,0,0,"",9,9,9,7,"Argentina | Canada | Finland",0
+"Diptera","Diptera","Anthomyiidae",30062,2,2,0,0,"Poland",11,11,11,11,"Canada | Poland",0
+"Diptera","Diptera","Anthomyzidae",286478,0,0,0,0,"",7,7,7,7,"Canada",0
+"Diptera","Diptera","Apioceridae",50678,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Apsilocephalidae",95041,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Asilidae",50673,0,0,0,0,"",6,6,6,6,"Argentina | Canada",0
+"Diptera","Diptera","Asteiidae",286485,0,0,0,0,"",3,3,3,3,"Canada",0
+"Diptera","Diptera","Atelestidae",192422,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Athericidae",92611,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Aulacigastridae",286480,0,0,0,0,"",4,4,4,3,"Canada",0
+"Diptera","Diptera","Australimyzidae",716651,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Austroleptidae",375766,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Axymyiidae",560733,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Bibionidae",52729,0,0,0,0,"",7,7,7,4,"Argentina | Canada",0
+"Diptera","Diptera","Blephariceridae",174624,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Bolitophilidae",1727103,0,0,0,0,"",4,4,4,4,"Canada",0
+"Diptera","Diptera","Bombyliidae",50674,0,0,0,0,"",6,6,6,5,"Canada",0
+"Diptera","Diptera","Brachystomatidae",1839606,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Diptera","Diptera","Braulidae",305557,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Calliphoridae",7371,265,264,62,55,"Australia | Canada | Colombia | Costa Rica | Dominican Republic | Ethiopia | Germany | India | Iran | Japan | Malaysia | Mongolia | New Zealand | North Korea | Poland | Portugal | Russia | South Korea | Spain | Sri Lanka | Sweden | USA",0,0,0,0,"",7
+"Diptera","Diptera","Camillidae",48990,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Campichoetidae",1262356,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Canacidae",1262362,0,0,0,0,"",1,1,1,1,"Canada",0
+"Diptera","Diptera","Canthyloscelidae",1588184,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Carnidae",305558,0,0,0,0,"",6,6,6,6,"Canada | USA",0
+"Diptera","Diptera","Cecidomyiidae",33406,3,1,0,0,"Germany",11,11,9,6,"Argentina | Canada | China | Japan",1
+"Diptera","Diptera","Celyphidae",189957,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Ceratopogonidae",41819,9,9,8,5,"Brazil | India",0,0,0,0,"",2
+"Diptera","Diptera","Chamaemyiidae",189958,0,0,0,0,"",5,5,5,4,"Canada",0
+"Diptera","Diptera","Chaoboridae",41811,0,0,0,0,"",6,6,5,3,"Canada | USA",0
+"Diptera","Diptera","Chironomidae",7149,6,6,1,1,"Czechia | Georgia",0,0,0,0,"",0
+"Diptera","Diptera","Chloropidae",29032,0,0,0,0,"",11,11,11,7,"Argentina | Canada",0
+"Diptera","Diptera","Chyromyidae",219554,0,0,0,0,"",1,1,1,1,"Canada",0
+"Diptera","Diptera","Clusiidae",286472,0,0,0,0,"",6,6,6,4,"Canada",0
+"Diptera","Diptera","Coelopidae",169440,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Conopidae",115263,0,0,0,0,"",8,8,8,6,"Argentina | Canada",0
+"Diptera","Diptera","Corethrellidae",46997,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Cryptochetidae",1262357,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Ctenostylidae",1262363,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Culicidae",7157,344,343,214,21,"Brazil | China | Colombia | Greenland | Iran | Italy | Laos | Panama | Papua New Guinea | Philippines | Russia | Spain | Thailand | USA",0,0,0,0,"",0
+"Diptera","Diptera","Curtonotidae",48989,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Cylindrotomidae",702680,0,0,0,0,"",5,5,5,3,"Canada",0
+"Diptera","Diptera","Cypselosomatidae",115299,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Deuterophlebiidae",560751,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Diadocidiidae",560752,0,0,0,0,"",3,3,3,3,"Canada",0
+"Diptera","Diptera","Diastatidae",46918,0,0,0,0,"",4,4,4,4,"Canada",0
+"Diptera","Diptera","Diopsidae",139644,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Ditomyiidae",1520330,0,0,0,0,"",7,7,7,4,"Argentina | Canada",0
+"Diptera","Diptera","Dixidae",41824,0,0,0,0,"",7,7,7,3,"Canada",0
+"Diptera","Diptera","Dolichopodidae",92558,1,0,0,0,"",9,9,9,8,"Canada",0
+"Diptera","Diptera","Drosophilidae",7214,1,1,0,0,"USA",11,10,10,6,"Argentina | Canada | USA",0
+"Diptera","Diptera","Dryomyzidae",169441,0,0,0,0,"",8,8,8,7,"Canada",0
+"Diptera","Diptera","Empididae",92557,0,0,0,0,"",12,12,12,9,"Canada | USA",0
+"Diptera","Diptera","Ephydridae",48991,0,0,0,0,"",8,8,8,5,"Canada",0
+"Diptera","Diptera","Eurychoromyiidae",189956,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Evocoidae",797150,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Fanniidae",27471,0,0,0,0,"",6,6,6,5,"Argentina | Canada",0
+"Diptera","Diptera","Fergusoninidae",156410,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Glossinidae",7392,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Helcomyzidae",169443,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Heleomyzidae",219548,0,0,0,0,"",8,8,8,8,"Canada",0
+"Diptera","Diptera","Helosciomyzidae",169446,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Hesperinidae",1086799,0,0,0,0,"",1,1,1,1,"Canada",0
+"Diptera","Diptera","Heterocheilidae",169478,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Hilarimorphidae",240887,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Hippoboscidae",81710,7,7,0,0,"Romania | Slovakia",4,4,0,0,"Austria",0
+"Diptera","Diptera","Hybotidae",1446258,0,0,0,0,"",10,10,10,9,"Argentina | Canada",0
+"Diptera","Diptera","Inbiomyiidae",1262358,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Ironomyiidae",43825,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Keroplatidae",58254,0,0,0,0,"",6,6,6,4,"Canada",0
+"Diptera","Diptera","Lauxaniidae",189929,0,0,0,0,"",9,9,9,8,"Argentina | Canada",0
+"Diptera","Diptera","Limoniidae",43823,0,0,0,0,"",11,11,11,10,"Argentina | Australia | Canada",0
+"Diptera","Diptera","Lonchaeidae",198645,0,0,0,0,"",7,7,7,7,"Canada",0
+"Diptera","Diptera","Lonchopteridae",43826,0,0,0,0,"",3,3,3,2,"Canada",0
+"Diptera","Diptera","Marginidae",716655,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Megamerinidae",286518,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Micropezidae",115293,0,0,0,0,"",7,7,4,4,"Canada | Colombia | Dominica | Ecuador | Peru",0
+"Diptera","Diptera","Milichiidae",305559,0,0,0,0,"",11,11,11,8,"Argentina | Canada",0
+"Diptera","Diptera","Mormotomyiidae",219553,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Muscidae",7366,35,28,0,0,"Australia | China | Ethiopia | French Guiana | India | Malaysia | Mozambique | Nigeria | Poland | Russia | Spain",8,8,8,7,"Argentina | Canada | Russia",0
+"Diptera","Diptera","Mycetophilidae",29035,0,0,0,0,"",12,12,12,10,"Argentina | Canada",0
+"Diptera","Diptera","Mydidae",50677,0,0,0,0,"",1,1,0,0,"Canada",0
+"Diptera","Diptera","Mystacinobiidae",43757,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Mythicomyiidae",50685,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Nannodastiidae",1262355,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Natalimyzidae",1262361,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Nemestrinidae",92615,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Neminidae",716657,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Neriidae",115298,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Neurochaetidae",286482,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Nothybidae",286517,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Nycteribiidae",81707,1,1,0,0,"China",0,0,0,0,"",0
+"Diptera","Diptera","Nymphomyiidae",560809,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Ocoidae",240530,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Odiniidae",286474,0,0,0,0,"",1,1,1,1,"Canada",0
+"Diptera","Diptera","Oestridae",7387,0,0,0,0,"",1,1,1,1,"Canada",0
+"Diptera","Diptera","Opomyzidae",286476,0,0,0,0,"",5,5,5,2,"Canada",0
+"Diptera","Diptera","Oreoleptidae",1262364,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Pachyneuridae",209687,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Pallopteridae",286447,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Pantophthalmidae",92614,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Paraleucopidae",2662744,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Pediciidae",702679,0,0,0,0,"",6,6,6,5,"Canada",0
+"Diptera","Diptera","Pelecorhynchidae",92610,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Periscelididae",286481,0,0,0,0,"",4,4,4,2,"Canada",0
+"Diptera","Diptera","Perissommatidae",52746,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Phoridae",36164,1,0,0,0,"",11,11,10,9,"Canada | Costa Rica | Finland",0
+"Diptera","Diptera","Piophilidae",28629,1,0,0,0,"",7,7,7,7,"Canada",0
+"Diptera","Diptera","Pipunculidae",43835,0,0,0,0,"",13,13,13,8,"Argentina | Canada | USA",0
+"Diptera","Diptera","Platypezidae",43827,0,0,0,0,"",6,6,2,2,"Canada | Finland | Greece",0
+"Diptera","Diptera","Platystomatidae",28632,0,0,0,0,"",6,6,6,1,"Canada",0
+"Diptera","Diptera","Pleciidae",560818,0,0,0,0,"",6,6,6,3,"Argentina | Canada",0
+"Diptera","Diptera","Polleniidae",54279,0,0,0,0,"",5,5,5,5,"Canada",0
+"Diptera","Diptera","Pseudopomyzidae",2886747,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Psilidae",34683,0,0,0,0,"",5,5,5,2,"Canada",0
+"Diptera","Diptera","Psychodidae",7197,3,3,0,0,"Colombia",9,9,6,5,"Argentina | Brazil | Canada | Ecuador | Portugal",0
+"Diptera","Diptera","Ptychopteridae",79304,0,0,0,0,"",6,6,6,2,"Canada",0
+"Diptera","Diptera","Pyrgotidae",28635,0,0,0,0,"",1,1,1,1,"Canada",0
+"Diptera","Diptera","Rangomaramidae",1520331,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Rhagionidae",92609,0,0,0,0,"",7,7,7,4,"Canada",0
+"Diptera","Diptera","Rhiniidae",1902070,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Rhinophoridae",43758,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Rhinotoridae",219552,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Richardiidae",286443,0,0,0,0,"",6,6,6,1,"Argentina",0
+"Diptera","Diptera","Ropalomeridae",169448,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Sarcophagidae",7381,21,21,0,0,"India | Iran | Namibia | USA | Uzbekistan",10,10,8,8,"Argentina | Australia | Canada | China",0
+"Diptera","Diptera","Scathophagidae",43756,0,0,0,0,"",8,8,8,8,"Canada",0
+"Diptera","Diptera","Scatopsidae",52749,0,0,0,0,"",3,3,3,3,"Canada",0
+"Diptera","Diptera","Scenopinidae",50675,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Sciadoceridae",43828,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Sciaridae",7184,0,0,0,0,"",16,16,16,14,"Argentina | Canada | Finland | France | USA",0
+"Diptera","Diptera","Sciomyzidae",169447,0,0,0,0,"",9,9,9,7,"Canada | Poland",0
+"Diptera","Diptera","Sepsidae",137503,1,1,0,0,"China",7,7,7,4,"Canada",0
+"Diptera","Diptera","Simuliidae",7190,0,0,0,0,"",7,7,7,6,"Argentina | Canada",0
+"Diptera","Diptera","Somatiidae",286516,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Spaniidae",1262366,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Sphaeroceridae",114620,0,0,0,0,"",11,11,11,8,"Argentina | Canada",0
+"Diptera","Diptera","Stratiomyidae",34687,0,0,0,0,"",6,6,6,5,"Canada",0
+"Diptera","Diptera","Streblidae",81697,10,10,0,0,"China",0,0,0,0,"",1
+"Diptera","Diptera","Strongylophthalmyiidae",286515,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Synneuridae",52750,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Syringogastridae",286519,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Syrphidae",34680,16,16,8,7,"Canada | France | Germany | Greece | Japan | Russia | Spain | Tajikistan | Thailand | Turkey | USA",0,0,0,0,"",2
+"Diptera","Diptera","Tabanidae",7205,0,0,0,0,"",13,13,12,10,"Argentina | Canada | Croatia | South Africa",0
+"Diptera","Diptera","Tachinidae",27474,1,1,0,0,"China",10,10,8,8,"Argentina | Canada | Costa Rica",0
+"Diptera","Diptera","Tanyderidae",79303,0,0,0,0,"",1,1,1,1,"Chile",0
+"Diptera","Diptera","Tanypezidae",286514,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Diptera","Diptera","Tephritidae",7211,293,285,252,186,"Australia | Bangladesh | Cambodia | China | France | French Guiana | French Polynesia | Greece | India | Indonesia | Japan | Laos | Malaysia | Mexico | Nepal | New Caledonia | Nigeria | Northern Mariana Islands | Philippines | Solomon Islands | Sri Lanka | Switzerland | Taiwan | Thailand | USA | Uganda | Vanuatu | Viet Nam",0,0,0,0,"",0
+"Diptera","Diptera","Teratomyzidae",286483,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Tethinidae",305560,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Thaumaleidae",41814,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Therevidae",50676,0,0,0,0,"",2,2,2,2,"Canada",0
+"Diptera","Diptera","Tipulidae",41042,0,0,0,0,"",8,8,8,7,"Argentina | Canada | USA",0
+"Diptera","Diptera","Trichoceridae",52747,0,0,0,0,"",4,4,4,4,"Canada | USA",0
+"Diptera","Diptera","Trixocelidae",219551,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Ulidiidae",43848,0,0,0,0,"",5,5,5,3,"Canada",0
+"Diptera","Diptera","Ulurumyiidae",2086287,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Vermileonidae",124314,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Xenasteiidae",286484,0,0,0,0,"",0,0,0,0,"",0
+"Diptera","Diptera","Xylomyidae",92612,0,0,0,0,"",6,6,6,3,"Canada",0
+"Diptera","Diptera","Xylophagidae",92613,0,0,0,0,"",3,3,3,2,"Canada",0
+"Ephemeroptera","Ephemeroptera","Acanthametropodidae",219476,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Ameletidae",185817,0,0,0,0,"",1,1,1,1,"Canada",0
+"Ephemeroptera","Ephemeroptera","Ameletopsidae",241042,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Ametropodidae",219475,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Arthropleidae",219469,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Baetidae",172515,12,10,7,5,"Gabon | Indonesia | Italy | Kenya",0,0,0,0,"",26
+"Ephemeroptera","Ephemeroptera","Baetiscidae",185813,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Behningiidae",243543,1,1,0,0,"Thailand",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Caenidae",197146,5,5,5,1,"Gabon",0,0,0,0,"",8
+"Ephemeroptera","Ephemeroptera","Coloburiscidae",241029,0,0,0,0,"",5,5,4,4,"New Zealand",0
+"Ephemeroptera","Ephemeroptera","Coryphoridae",3898086,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Dicercomyzidae",3905294,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Dipteromimidae",231013,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Ephemerellidae",50633,10,10,2,1,"China | Italy",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Ephemeridae",50581,0,0,0,0,"",4,4,4,4,"Canada",0
+"Ephemeroptera","Ephemeroptera","Ephemerythidae",3905295,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Euthyplociidae",241025,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Heptageniidae",178295,11,11,6,3,"China | Gabon | India | Italy",0,0,0,0,"",4
+"Ephemeroptera","Ephemeroptera","Ichthybotidae",309664,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Isonychiidae",219466,0,0,0,0,"",1,1,1,1,"Canada",0
+"Ephemeroptera","Ephemeroptera","Leptohyphidae",219474,2,2,2,1,"Gabon",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Leptophlebiidae",89829,7,7,7,6,"France | Italy | Morocco",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Machadorythidae",3898088,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Melanemerellidae",3898087,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Metretopodidae",219463,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Metropodidae",309629,0,0,0,0,"",1,1,1,1,"Canada",0
+"Ephemeroptera","Ephemeroptera","Neoephemeridae",219473,1,1,0,0,"China",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Nesameletidae",309607,0,0,0,0,"",6,6,5,5,"New Zealand",0
+"Ephemeroptera","Ephemeroptera","Oligoneuriidae",219467,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Oniscigastridae",309613,0,0,0,0,"",1,1,1,1,"New Zealand",0
+"Ephemeroptera","Ephemeroptera","Palingeniidae",241026,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Polymitarcyidae",241024,6,6,0,0,"China | Thailand",0,0,0,0,"",2
+"Ephemeroptera","Ephemeroptera","Potamanthidae",197114,2,2,0,0,"China",0,0,0,0,"",1
+"Ephemeroptera","Ephemeroptera","Prosopistomatidae",309645,1,1,0,0,"China",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Pseudironidae",219468,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Rallidentidae",243524,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Siphlaenigmatidae",309626,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Siphlonuridae",219335,0,0,0,0,"",4,4,4,4,"Canada",0
+"Ephemeroptera","Ephemeroptera","Teloganodidae",650592,0,0,0,0,"",0,0,0,0,"",0
+"Ephemeroptera","Ephemeroptera","Tricorythidae",328962,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Acanaloniidae",389990,0,0,0,0,"",3,3,3,3,"Canada",0
+"Hemiptera","Hemiptera","Acanthosomatidae",236378,0,0,0,0,"",2,2,2,2,"Canada",0
+"Hemiptera","Hemiptera","Achilidae",130529,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Achilixiidae",390045,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Aclerdidae",249417,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Adelgidae",33383,0,0,0,0,"",6,6,6,6,"Canada",0
+"Hemiptera","Hemiptera","Aenictopecheidae",236832,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Aepophilidae",236430,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Aetalionidae",139619,1,1,0,0,"India",1,1,1,1,"Argentina",0
+"Hemiptera","Hemiptera","Aleyrodidae",7036,12,12,1,1,"Brazil | China | France | India | Iraq | Italy | Pakistan | Peru | Tanzania | Uganda",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Alydidae",41702,0,0,0,0,"",5,5,5,3,"Canada",0
+"Hemiptera","Hemiptera","Anoeciidae",133074,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Anthocoridae",82738,2,0,0,0,"",3,3,3,3,"Canada",0
+"Hemiptera","Hemiptera","Aphalaridae",1566705,38,38,0,0,"Australia",4,4,4,3,"Canada | Croatia",0
+"Hemiptera","Hemiptera","Aphelocheiridae",236408,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Aphididae",27482,211,210,9,7,"Bangladesh | China | India | Iraq | Italy | Japan | Poland | South Korea | Taiwan | USA | Zambia",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Aphrophoridae",36666,0,0,0,0,"",8,8,8,8,"Canada",0
+"Hemiptera","Hemiptera","Aphylidae",236379,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Aradidae",236322,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Artheneidae",696250,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Asterolecaniidae",308517,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Beesoniidae",249420,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Belostomatidae",38099,1,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Berytidae",236388,0,0,0,0,"",4,4,4,4,"Argentina | Canada",0
+"Hemiptera","Hemiptera","Blissidae",1202956,0,0,0,0,"",2,2,2,2,"Canada",0
+"Hemiptera","Hemiptera","Borysthenidae",3721603,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Caliscelidae",130601,0,0,0,0,"",2,2,2,1,"Canada",0
+"Hemiptera","Hemiptera","Calophyidae",121822,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Canopidae",236380,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Carayonemidae",249421,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Carsidaridae",376275,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Ceratocombidae",237198,0,0,0,0,"",6,6,6,4,"Argentina | Canada",0
+"Hemiptera","Hemiptera","Cercopidae",30086,0,0,0,0,"",4,4,4,3,"Canada",0
+"Hemiptera","Hemiptera","Cerococcidae",249422,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Cicadellidae",30102,18,0,0,0,"",9,9,9,8,"Canada",0
+"Hemiptera","Hemiptera","Cicadidae",7033,127,77,0,0,"China | Japan | Philippines | South Korea | Taiwan | Thailand",0,0,0,0,"",1
+"Hemiptera","Hemiptera","Cimicidae",30078,31,31,0,0,"China | Hungary",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Cixiidae",36152,66,38,1,1,"Australia | Austria | Greece | Macedonia | Montenegro | Serbia | Turkey",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Clastopteridae",139606,0,0,0,0,"",3,3,3,2,"Canada",0
+"Hemiptera","Hemiptera","Coccidae",30189,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Coelostomidiidae",692364,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Colobathristidae",236389,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Conchaspididae",249423,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Coreidae",186376,6,1,0,0,"China",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Corixidae",236405,6,6,6,6,"USA",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Cryptorhamphidae",2813480,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Curaliidae",528134,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Cydnidae",236375,0,0,0,0,"",3,3,3,1,"Canada",0
+"Hemiptera","Hemiptera","Cymidae",1864452,0,0,0,0,"",3,3,3,2,"Canada",0
+"Hemiptera","Hemiptera","Dactylopiidae",38115,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Delphacidae",33362,0,0,0,0,"",8,8,8,7,"Argentina | Canada",0
+"Hemiptera","Hemiptera","Derbidae",130560,0,0,0,0,"",2,2,2,1,"Canada",0
+"Hemiptera","Hemiptera","Diaspididae",30080,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Dictyopharidae",36155,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Dinidoridae",236381,10,10,0,0,"Saudi Arabia",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Dipsocoridae",237197,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Electrococcidae",249424,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Enicocephalidae",236831,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Epipygidae",295214,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Eriococcidae",240288,2,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Eurybrachidae",130574,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Flatidae",30089,0,0,0,0,"",5,5,5,2,"Canada | Panama",0
+"Hemiptera","Hemiptera","Fulgoridae",38096,0,0,0,0,"",2,2,2,1,"Argentina",0
+"Hemiptera","Hemiptera","Gelastocoridae",38102,4,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Geocoridae",1864455,0,0,0,0,"",2,2,2,2,"Canada",0
+"Hemiptera","Hemiptera","Gerridae",36161,3,2,0,0,"Brazil | Canada",7,7,7,6,"Canada | Montenegro",0
+"Hemiptera","Hemiptera","Grimaldiellidae",249425,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Halimococcidae",249426,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Hebridae",301278,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Helotrephidae",236410,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Hermatobatidae",95681,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Heterogastridae",238757,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Hormaphididae",30161,29,29,0,0,"Japan",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Hydrometridae",95683,0,0,0,0,"",4,4,4,2,"Montenegro",0
+"Hemiptera","Hemiptera","Hyocephalidae",236393,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Hypsipterygidae",237199,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Idiostolidae",236390,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Inkaidae",249427,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Issidae",36158,3,3,0,0,"Cameroon | Chile | Ecuador",1,1,1,1,"Argentina",0
+"Hemiptera","Hemiptera","Jersicoccidae",249428,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Joppeicidae",236448,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Kermesidae",249429,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Kinnaridae",390102,1,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Kukaspididae",249431,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Kuwaniidae",1414529,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Labiococcidae",249432,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Largidae",209984,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Lecanodiaspididae",249433,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Leptopodidae",236428,1,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Lestoniidae",236382,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Liviidae",1585420,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Lophopidae",130614,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Lyctocoridae",236454,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Lygaeidae",7533,3,3,0,0,"USA",8,8,7,6,"Argentina | Canada | Indonesia",0
+"Hemiptera","Hemiptera","Machaerotidae",139616,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Macroveliidae",327412,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Madeoveliidae",572385,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Malcidae",236391,215,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Margarodidae",83869,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Medocostidae",236451,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Meenoplidae",130617,2,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Megarididae",236383,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Melizoderidae",1225616,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Membracidae",30095,0,0,0,0,"",8,8,8,7,"Canada | French Guiana",0
+"Hemiptera","Hemiptera","Meschiidae",2813445,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Mesoveliidae",95686,5,5,0,0,"Japan",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Micrococcidae",249434,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Micronectidae",236826,0,0,0,0,"",3,3,3,3,"Montenegro",0
+"Hemiptera","Hemiptera","Microphysidae",236447,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Mindaridae",33388,0,0,0,0,"",5,5,5,5,"Canada",0
+"Hemiptera","Hemiptera","Miridae",30083,1,1,0,0,"Kenya",10,10,10,10,"Canada | Germany | Poland",0
+"Hemiptera","Hemiptera","Monophlebidae",479500,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Myerslopiidae",139811,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Nabidae",57993,0,0,0,0,"",6,6,6,5,"Canada",0
+"Hemiptera","Hemiptera","Naucoridae",236406,0,0,0,0,"",3,3,3,2,"Albania | Montenegro",0
+"Hemiptera","Hemiptera","Nepidae",236403,0,0,0,0,"",5,5,5,5,"Albania | Montenegro",0
+"Hemiptera","Hemiptera","Ninidae",257900,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Nogodinidae",130621,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Hemiptera","Hemiptera","Notonectidae",50616,1,0,0,0,"",6,6,6,5,"Albania | Canada | Montenegro",0
+"Hemiptera","Hemiptera","Ochteridae",236404,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Omaniidae",236429,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Ortheziidae",249435,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Oxycarenidae",1545379,1,1,1,1,"Germany",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Pachygronthidae",1656821,0,0,0,0,"",2,2,2,2,"Canada",0
+"Hemiptera","Hemiptera","Pachynomidae",236445,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Paraphrynoveliidae",572383,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Parastrachiidae",468251,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Peloridiidae",38152,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Pentatomidae",160513,1,1,0,0,"India",7,7,7,5,"Argentina | Canada | Serbia",0
+"Hemiptera","Hemiptera","Phacopteronidae",376273,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Phenacoleachiidae",249436,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Phloeidae",236384,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Phloeomyzidae",133099,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Phoenicococcidae",249437,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Phylloxeridae",33384,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hemiptera","Hemiptera","Phymatidae",237172,5,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Piesmatidae",236392,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Plataspidae",236385,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Pleidae",236409,0,0,0,0,"",1,1,1,1,"Albania",0
+"Hemiptera","Hemiptera","Plokiophilidae",236453,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Polyctenidae",236455,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Potamocoridae",236407,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Pseudococcidae",30190,14,6,2,2,"Iraq | Japan | USA",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Psyllidae",30092,6,6,1,1,"Brazil | France | India | USA",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Pyrrhocoridae",36998,0,0,0,0,"",2,2,0,0,"China",0
+"Hemiptera","Hemiptera","Reduviidae",27479,148,29,0,0,"Argentina | Australia | Brazil | Cameroon | China | Costa Rica | Ecuador | Laos | Mexico | Myanmar | Peru | South Korea | USA | Viet Nam",8,8,8,6,"Canada | Panama",0
+"Hemiptera","Hemiptera","Rhopalidae",38106,0,0,0,0,"",4,4,4,2,"Canada",0
+"Hemiptera","Hemiptera","Rhyparochromidae",238617,0,0,0,0,"",6,6,6,5,"Canada",0
+"Hemiptera","Hemiptera","Ricaniidae",130625,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Saldidae",50654,0,0,0,0,"",5,5,5,2,"Canada",0
+"Hemiptera","Hemiptera","Schizopteridae",237200,11,0,0,0,"",2,2,2,1,"Argentina",0
+"Hemiptera","Hemiptera","Scutelleridae",468258,0,0,0,0,"",6,6,6,5,"Canada",0
+"Hemiptera","Hemiptera","Steingeliidae",2008501,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Stemmocryptidae",237201,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Stenocephalidae",236394,1,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Stictococcidae",249438,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Tachardiidae",249430,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Termitaphididae",236323,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Tessaratomidae",236386,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Tettigarctidae",139613,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Tettigometridae",66046,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Thaumastellidae",236387,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Thaumastocoridae",236449,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Thelaxidae",135954,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Thyreocoridae",468275,0,0,0,0,"",2,2,2,2,"Canada",0
+"Hemiptera","Hemiptera","Tingidae",236450,19,19,0,0,"Georgia | Hungary | Italy | Japan | USA",6,6,6,6,"Canada",0
+"Hemiptera","Hemiptera","Triozidae",38124,0,0,0,0,"",3,3,3,3,"Canada",0
+"Hemiptera","Hemiptera","Tropiduchidae",66049,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Urostylididae",7527,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Veliidae",95677,22,22,5,5,"Brazil | China | French Guiana | India | Indonesia | Laos | Malaysia | Puerto Rico | Sri Lanka | Thailand | USA | Viet Nam",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Velocipedidae",236446,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Vianaididae",2053430,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Xenococcidae",2774084,0,0,0,0,"",0,0,0,0,"",0
+"Hemiptera","Hemiptera","Xylococcidae",2306066,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Agaonidae",75187,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Ammoplanidae",3478754,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Ampulicidae",330841,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Anaxyelidae",222810,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Andrenidae",48719,4,3,3,3,"Germany | Spain | Switzerland",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Aphelinidae",108385,13,13,2,2,"Canada | Chile | China | Cyprus | Italy",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Apidae",7458,119,102,6,6,"Australia | Brazil | Cambodia | Canada | France | India | Indonesia | Israel | Japan | Malaysia | Nepal | Nigeria | Pakistan | Philippines | Saudi Arabia | South Korea | Thailand | USA",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Argidae",85773,1,1,1,1,"Finland",7,7,7,7,"Argentina | Canada",0
+"Hymenoptera","Hymenoptera","Athaliidae",2982298,0,0,0,0,"",3,3,3,3,"Bulgaria | Japan | Nepal",0
+"Hymenoptera","Hymenoptera","Aulacidae",315838,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hymenoptera","Hymenoptera","Austrocynipidae",303453,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Azotidae",1990780,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hymenoptera","Hymenoptera","Baeomorphidae",272302,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Bethylidae",27508,0,0,0,0,"",5,5,5,3,"Canada",0
+"Hymenoptera","Hymenoptera","Blasticotomidae",85774,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Boucekiidae",3686023,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Braconidae",7402,179,67,53,48,"Australia | Canada | Costa Rica | Greece | Kenya | Mexico | Niger | Nigeria | Pakistan | Peru | Republic of the Congo | Russia | Sweden | Thailand | Turkmenistan | USA",0,0,0,0,"",2
+"Hymenoptera","Hymenoptera","Bradynobaenidae",237715,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Calesidae",272342,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Ceidae",272274,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Cephidae",27524,0,0,0,0,"",2,2,2,2,"Germany | United Kingdom",0
+"Hymenoptera","Hymenoptera","Ceraphronidae",44358,0,0,0,0,"",8,8,8,5,"Canada | Germany",0
+"Hymenoptera","Hymenoptera","Cerocephalidae",405280,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Chalcedectidae",3686024,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Chalcididae",92425,0,0,0,0,"",7,7,7,3,"Canada",0
+"Hymenoptera","Hymenoptera","Chrysididae",27511,1,1,1,1,"Finland",6,6,6,6,"Austria | Canada | Spain",0
+"Hymenoptera","Hymenoptera","Chyphotidae",2153470,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Cimbicidae",85775,1,1,0,0,"China",6,6,6,6,"Canada",0
+"Hymenoptera","Hymenoptera","Cleonymidae",272262,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Coelocybidae",272245,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Colletidae",156309,1,1,1,1,"Canada",3,3,3,3,"Canada | USA",0
+"Hymenoptera","Hymenoptera","Crabronidae",253718,2,2,2,2,"Germany",8,8,8,6,"Argentina | Canada",0
+"Hymenoptera","Hymenoptera","Cynipencyrtidae",3344719,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Cynipidae",73401,0,0,0,0,"",4,4,4,4,"Canada",4
+"Hymenoptera","Hymenoptera","Diapriidae",44343,6,6,6,6,"Canada",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Diparidae",272265,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Diplolepididae",3700009,2,2,2,2,"Canada",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Diprionidae",52632,1,1,0,0,"Switzerland",2,2,2,2,"Canada",0
+"Hymenoptera","Hymenoptera","Dryinidae",144390,0,0,0,0,"",7,7,6,5,"Argentina | Canada | Italy",0
+"Hymenoptera","Hymenoptera","Electrotomidae",222821,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Embolemidae",237701,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Encyrtidae",29051,39,39,38,3,"Canada | China | Japan",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Epichrysomallidae",75207,2,2,0,0,"USA",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Eucharitidae",216140,0,0,0,0,"",6,6,6,5,"Canada | Costa Rica",0
+"Hymenoptera","Hymenoptera","Eulophidae",107755,12,9,6,6,"Brazil | Canada | Czech Republic | Israel | Italy | Pakistan",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Eunotidae",272243,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Eupelmidae",7430,1,1,1,1,"Canada",7,7,6,5,"Canada | China | Switzerland",0
+"Hymenoptera","Hymenoptera","Eurytomidae",75200,1,0,0,0,"",7,7,7,6,"Canada",0
+"Hymenoptera","Hymenoptera","Evaniidae",27484,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Figitidae",44353,7,5,4,4,"Belgium | Canada | Pakistan | USA",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Formicidae",36668,555,496,32,30,"Argentina | Brazil | Canada | China | Costa Rica | Denmark | Ecuador | Estonia | Finland | Hong Kong | India | Indonesia | Japan | Laos | Madagascar | Malaysia | Mauritius | Mexico | Namibia | Panama | Philippines | Poland | South Korea | Spain | Sri Lanka | Switzerland | Taiwan | Thailand | USA | United Kingdom | Viet Nam",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Gasteruptiidae",32401,1,0,0,0,"",1,1,1,1,"Canada",0
+"Hymenoptera","Hymenoptera","Gigasiricidae",222826,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Halictidae",77572,9,5,5,5,"Australia | Canada | Chile | France",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Heloridae",44344,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Herbertiidae",272247,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Heterogynaidae",330848,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Hetreulophidae",3686025,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Heydeniidae",3686026,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Ibaliidae",32406,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Ichneumonidae",7408,47,47,43,36,"Canada | Costa Rica | Finland | Indonesia | Kenya | Switzerland | Taiwan | USA",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Idioporidae",3686027,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Karatvitidae",222827,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Leucospidae",92434,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Liopteridae",244899,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Lyciscidae",3686028,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Maamingidae",161202,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Macromesidae",405289,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Megachilidae",124286,9,3,1,1,"Chile | South Korea | USA",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Megalodontesidae",222799,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Megalyridae",44364,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Megaspilidae",44361,1,1,1,1,"Canada",6,6,6,6,"Canada",0
+"Hymenoptera","Hymenoptera","Megastigmidae",64155,3,0,0,0,"",3,3,3,3,"Canada",0
+"Hymenoptera","Hymenoptera","Melanosomellidae",3686029,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Melittidae",156323,2,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Metapelmatidae",3701698,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Monomachidae",161209,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Moranilidae",3686030,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Mutillidae",50626,0,0,0,0,"",6,6,6,3,"Argentina | Canada",0
+"Hymenoptera","Hymenoptera","Mymaridae",162252,7,7,7,6,"Canada",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Mymarommatidae",272203,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Neanastatidae",272312,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Neodiparidae",405291,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Ooderidae",3686031,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Ormyridae",272228,1,1,0,0,"China",2,2,2,2,"Canada",0
+"Hymenoptera","Hymenoptera","Orussidae",27528,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Pamphiliidae",95274,0,0,0,0,"",5,5,5,3,"Canada",0
+"Hymenoptera","Hymenoptera","Paraulacidae",3700008,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Pelecinellidae",272271,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Pelecinidae",44342,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Pergidae",32409,0,0,0,0,"",3,3,3,3,"Argentina | Canada",0
+"Hymenoptera","Hymenoptera","Perilampidae",266245,0,0,0,0,"",4,4,4,4,"Canada",0
+"Hymenoptera","Hymenoptera","Pirenidae",272285,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Platygastridae",81078,7,7,7,7,"Canada | Pakistan",0,0,0,0,"",2
+"Hymenoptera","Hymenoptera","Plumariidae",509891,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Pompilidae",27515,1,1,1,1,"Pakistan",7,7,7,7,"Canada",0
+"Hymenoptera","Hymenoptera","Proctotrupidae",40310,0,0,0,0,"",2,2,2,2,"Canada",0
+"Hymenoptera","Hymenoptera","Psenidae",3402774,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Pseudosiricidae",222828,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Pteromalidae",7423,13,11,10,10,"Brazil | Canada | China | Costa Rica",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Rhopalosomatidae",92431,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Hymenoptera","Hymenoptera","Roproniidae",32414,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hymenoptera","Hymenoptera","Sapygidae",237714,1,1,0,0,"Iraq",4,4,4,4,"Canada",0
+"Hymenoptera","Hymenoptera","Scelionidae",32417,3,3,2,2,"Canada | USA",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Sclerogibbidae",1335425,0,0,0,0,"",3,3,0,0,"United Arab Emirates",0
+"Hymenoptera","Hymenoptera","Scolebythidae",237702,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Scoliidae",7435,4,4,0,0,"Indonesia | Philippines | Viet Nam",1,1,1,1,"Argentina",0
+"Hymenoptera","Hymenoptera","Sepulicidae",222824,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Sierolomorphidae",237713,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hymenoptera","Hymenoptera","Signiphoridae",272303,0,0,0,0,"",2,2,2,2,"Canada | USA",0
+"Hymenoptera","Hymenoptera","Sinosiricidae",222829,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Siricidae",36763,1,1,0,0,"USA",3,3,3,3,"Canada",0
+"Hymenoptera","Hymenoptera","Spalangiidae",272248,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Sphecidae",7485,0,0,0,0,"",7,7,6,5,"Canada",0
+"Hymenoptera","Hymenoptera","Stenotritidae",237706,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Stephanidae",32422,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Systasidae",3686033,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Tanaostigmatidae",272299,0,0,0,0,"",1,1,1,1,"Canada",0
+"Hymenoptera","Hymenoptera","Tenthredinidae",27532,55,51,43,40,"Austria | Belgium | Bulgaria | Canada | China | Estonia | Finland | France | Germany | Greece | Ireland | Japan | Norway | Portugal | Russia | South Korea | Sweden | USA",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Tetracampidae",108386,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Thynnidae",2153472,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Tiphiidae",92421,0,0,0,0,"",6,6,6,5,"Argentina | Canada",1
+"Hymenoptera","Hymenoptera","Torymidae",64154,3,3,0,0,"India | Japan",10,10,10,10,"Canada | USA",0
+"Hymenoptera","Hymenoptera","Trachypetidae",2883841,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Trichogrammatidae",7489,3,3,3,3,"Canada | Japan",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Trigonalidae",27488,0,0,0,0,"",4,4,4,3,"Argentina | Canada",0
+"Hymenoptera","Hymenoptera","Vanhorniidae",44341,0,0,0,0,"",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Vespidae",7438,129,19,5,4,"Argentina | Brazil | Canada | China | Japan | Trinidad and Tobago | USA | Viet Nam",0,0,0,0,"",0
+"Hymenoptera","Hymenoptera","Xiphydriidae",36760,1,1,0,0,"Japan",1,1,1,1,"Canada",0
+"Hymenoptera","Hymenoptera","Xyelidae",48206,0,0,0,0,"",9,9,9,4,"Canada",0
+"Hymenoptera","Hymenoptera","Xyelotomidae",216415,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Acanthaspidiidae",263148,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Actaeciidae",96816,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Aegidae",155681,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Agnaridae",2499523,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Alloniscidae",524918,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Amphisopidae",116691,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Ancinidae",1140588,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Antarcturidae",2094508,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Antheluridae",525011,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Anthuridae",96830,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Anuropidae",2871426,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Arcturidae",160637,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Armadillidae",526425,0,0,0,0,"",0,0,0,0,"",61
+"Isopoda","Isopoda","Armadillidiidae",37810,0,0,0,0,"",6,6,6,6,"Germany",0
+"Isopoda","Isopoda","Asellidae",63227,5,5,5,5,"France | Slovenia",0,0,0,0,"",0
+"Isopoda","Isopoda","Atlantidiidae",526426,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Austrarcturellidae",3834662,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Balloniscidae",526427,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Bathynataliidae",104136,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Bathytropidae",524919,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Berytoniscidae",524920,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Bopyridae",155698,2,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Cabiropidae",3094750,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Calabozoidae",116694,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Chaetiliidae",104128,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Cirolanidae",96838,3,3,0,0,"Bahamas | China",0,0,0,0,"",0
+"Isopoda","Isopoda","Corallanidae",155695,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Cryptoniscidae",3094751,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Cylisticidae",96833,0,0,0,0,"",2,2,2,2,"Germany",0
+"Isopoda","Isopoda","Cymothoidae",142082,17,17,0,0,"Japan",0,0,0,0,"",0
+"Isopoda","Isopoda","Dajidae",330541,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Delatorreiidae",3713932,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Dendrotionidae",263165,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Desmosomatidae",263155,0,0,0,0,"",6,6,6,5,"Atlantic Ocean | Iceland",0
+"Isopoda","Isopoda","Detonidae",524921,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Dubioniscidae",526430,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Echinothambematidae",525162,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Entoniscidae",1458140,2,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Entophilidae",1458138,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Eubelidae",526428,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Expanathuridae",525013,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Gnathiidae",116696,6,6,0,0,"Japan",0,0,0,0,"",0
+"Isopoda","Isopoda","Gnathostenetroididae",525159,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Halophilosciidae",524922,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Haplomunnidae",263178,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Haploniscidae",263168,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Hekelidae",526431,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Hemioniscidae",2976922,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Holognathidae",155688,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Hypsimetopidae",1306077,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Hyssuridae",525012,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Idoteidae",82764,0,0,0,0,"",6,1,1,1,"Canada",0
+"Isopoda","Isopoda","Ionidae",1458139,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Irmaosidae",526432,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Ischnomesidae",263181,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Janirellidae",263189,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Janiridae",96849,0,0,0,0,"",6,6,6,6,"Germany | Norway",0
+"Isopoda","Isopoda","Joeropsidae",142077,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Katianiridae",525163,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Keuphyliidae",104135,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Lepidocharontidae",3116912,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Leptanthuridae",525103,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Ligiidae",96854,0,0,0,0,"",4,4,4,3,"Canada | Germany | Luxembourg",0
+"Isopoda","Isopoda","Limnoriidae",161571,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Macrostylidae",263193,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Mesoniscidae",526423,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Mesosignidae",263197,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Microcerberidae",116688,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Microparasellidae",525164,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Mictosomatidae",525165,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Munnidae",525166,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Munnopsidae",192514,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Nannoniscidae",516691,0,0,0,0,"",6,6,5,5,"Atlantic Ocean | Iceland",0
+"Isopoda","Isopoda","Olibrinidae",524923,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Oniscidae",96859,0,0,0,0,"",3,3,3,3,"Luxembourg",0
+"Isopoda","Isopoda","Paramunnidae",525167,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Paranthuridae",161574,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Paraplatyarthridae",1778591,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Periscyphicidae",526429,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Philosciidae",96825,0,0,0,0,"",3,3,3,3,"Germany",0
+"Isopoda","Isopoda","Phreatoicidae",116693,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Phreatoicopsidae",764588,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Plakarthriidae",104134,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Platyarthridae",96864,0,0,0,0,"",1,1,1,1,"Germany",0
+"Isopoda","Isopoda","Pleurocopidae",525168,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Porcellionidae",96867,0,0,0,0,"",6,6,6,4,"Canada | Germany",0
+"Isopoda","Isopoda","Protojaniridae",525160,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Pseudarmadillidae",526433,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Pseudojaniridae",525170,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Pudeoniscidae",524924,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Rhyscotidae",524925,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Santiidae",319511,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Schoebliidae",526419,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Scleropactidae",96871,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Scyphacidae",509251,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Serolidae",104123,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Spelaeoniscidae",524926,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Sphaeromatidae",96822,0,0,0,0,"",0,0,0,0,"",1
+"Isopoda","Isopoda","Sphaeroniscidae",524927,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Stenasellidae",525158,2,2,2,2,"Slovenia | Spain",0,0,0,0,"",0
+"Isopoda","Isopoda","Stenetriidae",263143,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Stenoniscidae",524928,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Styloniscidae",526420,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Tainisopidae",468565,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Tendosphaeridae",524929,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Thambematidae",525169,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Titaniidae",526421,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Trachelipodidae",115150,1,0,0,0,"",6,6,6,6,"Canada | Germany",0
+"Isopoda","Isopoda","Trichoniscidae",33328,1,1,0,0,"Italy",6,6,6,6,"Canada | Germany | Luxembourg",0
+"Isopoda","Isopoda","Turanoniscidae",526422,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Tylidae",96846,0,0,0,0,"",0,0,0,0,"",0
+"Isopoda","Isopoda","Vermectiadidae",525161,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Acanthopteroctetidae",128163,0,0,0,0,"",1,1,1,1,"Canada",0
+"Lepidoptera","Lepidoptera","Acrolophidae",691687,1,1,1,1,"USA",1,1,1,1,"Argentina",0
+"Lepidoptera","Lepidoptera","Adelidae",30222,0,0,0,0,"",5,5,3,3,"Canada | China | Japan",0
+"Lepidoptera","Lepidoptera","Agathiphagidae",41188,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Aididae",655153,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Alucitidae",655175,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Andesianidae",753616,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Anomoeotidae",753474,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Anomosetidae",1556156,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Anthelidae",119272,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Apatelodidae",82583,0,0,0,0,"",4,4,4,2,"Argentina | Panama",0
+"Lepidoptera","Lepidoptera","Argyresthiidae",572717,3,3,3,2,"North Macedonia | Turkey",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Arrhenophanidae",753637,0,0,0,0,"",0,0,0,0,"",2
+"Lepidoptera","Lepidoptera","Attevidae",397430,0,0,0,0,"",3,3,2,1,"Canada | Panama",0
+"Lepidoptera","Lepidoptera","Autostichidae",347822,0,0,0,0,"",2,2,2,2,"Canada",0
+"Lepidoptera","Lepidoptera","Batrachedridae",173646,0,0,0,0,"",1,1,1,1,"Canada",0
+"Lepidoptera","Lepidoptera","Bedelliidae",753499,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Lepidoptera","Lepidoptera","Blastobasidae",173649,1,1,1,1,"India",8,8,8,8,"Argentina | Canada",0
+"Lepidoptera","Lepidoptera","Bombycidae",7089,0,0,0,0,"",6,6,2,2,"Argentina | French Guiana | Japan",0
+"Lepidoptera","Lepidoptera","Brachodidae",753692,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Brahmaeidae",119237,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Bucculatricidae",198964,0,0,0,0,"",8,8,8,6,"Canada",0
+"Lepidoptera","Lepidoptera","Callidulidae",655089,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Carposinidae",252293,0,0,0,0,"",1,1,1,1,"Canada",0
+"Lepidoptera","Lepidoptera","Carthaeidae",119270,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Castniidae",160827,0,0,0,0,"",3,3,3,2,"Panama",0
+"Lepidoptera","Lepidoptera","Cecidosidae",30228,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Lepidoptera","Lepidoptera","Cercophanidae",119275,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Choreutidae",219287,1,1,1,1,"Papua New Guinea",7,7,7,6,"Argentina | Canada",0
+"Lepidoptera","Lepidoptera","Cimeliidae",398011,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Coleophoridae",173644,0,0,0,0,"",6,6,6,4,"Canada",0
+"Lepidoptera","Lepidoptera","Copromorphidae",753635,0,0,0,0,"",1,1,1,1,"Canada",0
+"Lepidoptera","Lepidoptera","Cosmopterigidae",173647,2,2,1,1,"Australia | Panama",8,8,8,6,"Argentina | Canada",0
+"Lepidoptera","Lepidoptera","Cossidae",186108,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Crambidae",268499,37,35,15,14,"Australia | Benin | Canada | Costa Rica | India | Japan | Panama | Papua New Guinea | Philippines | South Korea | USA",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Cyclotornidae",655176,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Dalceridae",655086,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Depressariidae",2681869,6,6,2,2,"Australia | Costa Rica | Peru",0,0,0,0,"",4
+"Lepidoptera","Lepidoptera","Doidae",655178,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Douglasiidae",198967,0,0,0,0,"",1,1,1,1,"Canada",0
+"Lepidoptera","Lepidoptera","Drepanidae",104425,8,0,0,0,"",2,2,2,2,"Canada",0
+"Lepidoptera","Lepidoptera","Dryadaulidae",1181438,0,0,0,0,"",1,1,1,1,"Canada",0
+"Lepidoptera","Lepidoptera","Dudgeoneidae",753619,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Elachistidae",262431,2,2,1,1,"Costa Rica | Germany",7,7,7,5,"Canada",0
+"Lepidoptera","Lepidoptera","Endromidae",119257,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Epermeniidae",754029,0,0,0,0,"",7,7,7,3,"Canada",0
+"Lepidoptera","Lepidoptera","Epicopeiidae",104424,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Epipyropidae",287133,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Erebidae",695564,70,67,25,24,"Argentina | Canada | China | Costa Rica | Japan | Madagascar | Mexico | Nigeria | Panama | Russia | South Korea | USA",0,0,0,0,"",6
+"Lepidoptera","Lepidoptera","Eriocottidae",753496,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Lepidoptera","Lepidoptera","Eriocraniidae",41178,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Eupterotidae",119271,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Euteliidae",2490214,3,3,2,2,"Costa Rica | Viet Nam",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Galacticidae",1368819,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Gelechiidae",32434,9,8,8,8,"Argentina | Australia | Canada | Iraq | Italy | Panama | Russia",0,0,0,0,"",2
+"Lepidoptera","Lepidoptera","Geometridae",82593,38,33,29,28,"Australia | Austria | Canada | Chile | Costa Rica | Ecuador | Indonesia | Italy | Pakistan | Panama | Russia | Spain | Switzerland",0,0,0,0,"",3
+"Lepidoptera","Lepidoptera","Glyphipterigidae",687330,0,0,0,0,"",3,3,3,3,"Canada",0
+"Lepidoptera","Lepidoptera","Gracillariidae",98966,20,20,2,2,"Australia | France | Japan | Taiwan | USA",0,0,0,0,"",4
+"Lepidoptera","Lepidoptera","Hedylidae",40132,0,0,0,0,"",4,4,3,1,"Panama",0
+"Lepidoptera","Lepidoptera","Heliodinidae",1178388,0,0,0,0,"",4,4,4,1,"Argentina",0
+"Lepidoptera","Lepidoptera","Heliozelidae",98953,103,103,0,0,"Australia",3,3,3,2,"Canada",0
+"Lepidoptera","Lepidoptera","Hepialidae",41021,2,2,1,1,"Australia | China",6,6,6,4,"Argentina | Canada | Panama",0
+"Lepidoptera","Lepidoptera","Hesperiidae",40093,19,18,13,12,"Costa Rica | Cuba | Italy | Panama | Peru | Sweden",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Heterobathmiidae",41193,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Heterogynidae",287132,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Himantopteridae",287164,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Hyblaeidae",268500,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Immidae",753690,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Lepidoptera","Lepidoptera","Incurvariidae",98958,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Lacturidae",287182,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Lasiocampidae",7096,5,4,4,4,"Australia | Austria | Canada | USA",0,0,0,0,"",1
+"Lepidoptera","Lepidoptera","Lecithoceridae",454281,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Lemoniidae",119273,0,0,0,0,"",5,5,5,5,"Bulgaria | Italy | Russia | Spain",0
+"Lepidoptera","Lepidoptera","Limacodidae",115353,124,0,0,0,"",0,0,0,0,"",1
+"Lepidoptera","Lepidoptera","Lophocoronidae",128162,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Lycaenidae",27544,17,15,6,6,"Argentina | Australia | Bolivia | Colombia | Cyprus | Czech Republic | Germany | Italy | Japan | Mexico | Panama | Spain | Venezuela",0,0,0,0,"",9
+"Lepidoptera","Lepidoptera","Lyonetiidae",571299,0,0,0,0,"",8,8,8,5,"Argentina | Austria | Canada",0
+"Lepidoptera","Lepidoptera","Lypusidae",1870760,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Meessiidae",2319852,0,0,0,0,"",7,7,7,2,"Canada",0
+"Lepidoptera","Lepidoptera","Megalopygidae",287131,0,0,0,0,"",6,6,6,6,"Costa Rica | Mexico | Panama | USA",0
+"Lepidoptera","Lepidoptera","Metarbelidae",3737378,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Micronoctuidae",655087,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Micropterigidae",41025,2,2,1,1,"Australia | Canada",3,3,3,3,"Canada",0
+"Lepidoptera","Lepidoptera","Mimallonidae",82613,0,0,0,0,"",2,2,2,1,"Panama",0
+"Lepidoptera","Lepidoptera","Mnesarchaeidae",128168,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Momphidae",173641,0,0,0,0,"",7,7,7,3,"Canada",0
+"Lepidoptera","Lepidoptera","Neopseustidae",128171,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Nepticulidae",58822,0,0,0,0,"",15,15,14,7,"Argentina | Canada | Russia | Viet Nam",0
+"Lepidoptera","Lepidoptera","Noctuidae",7100,43,40,20,18,"Australia | Brazil | Canada | China | Norfolk Island | Senegal | South Korea | Switzerland | USA",0,0,0,0,"",1
+"Lepidoptera","Lepidoptera","Nolidae",319783,0,0,0,0,"",10,10,10,10,"Canada | Panama | USA",0
+"Lepidoptera","Lepidoptera","Notodontidae",37571,41,13,9,9,"Australia | Canada | Costa Rica | Indonesia",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Nymphalidae",33415,368,187,15,15,"Albania | Austria | Belgium | Brazil | Bulgaria | Canada | Colombia | Costa Rica | Dominican Republic | Ecuador | Finland | France | Italy | Japan | Malaysia | Mexico | Montenegro | Slovakia | Slovenia | Spain | Switzerland | USA",0,0,0,0,"",1
+"Lepidoptera","Lepidoptera","Oecophoridae",57992,5,5,5,5,"Argentina | Australia | USA",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Oenosandridae",655177,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Opostegidae",98982,0,0,0,0,"",2,2,2,2,"Canada",0
+"Lepidoptera","Lepidoptera","Palaeosetidae",1181439,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Palaephatidae",98973,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Pantheidae",1129100,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Papilionidae",7143,4,3,2,2,"Costa Rica | Italy | Russia",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Phiditiidae",475326,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Pieridae",7114,11,11,2,2,"China | Germany | Iran | Russia",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Plutellidae",51653,2,0,0,0,"",6,6,6,4,"Canada | India",0
+"Lepidoptera","Lepidoptera","Praydidae",397428,1,1,1,1,"Denmark",3,3,0,0,"Portugal | Tunisia",0
+"Lepidoptera","Lepidoptera","Prodoxidae",28660,2,2,2,2,"Austria | Canada",2,2,2,1,"Canada",0
+"Lepidoptera","Lepidoptera","Prototheoridae",754034,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Pseudobistonidae",1619956,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Psychidae",93884,5,5,0,0,"Czech Republic | Greece | Japan",7,7,7,6,"Austria | Canada",10
+"Lepidoptera","Lepidoptera","Pterolonchidae",1073839,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Pterophoridae",186111,0,0,0,0,"",8,8,8,7,"Canada",1
+"Lepidoptera","Lepidoptera","Pterothysanidae",754036,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Pyralidae",7135,7,7,5,5,"Australia | Costa Rica | Italy | South Korea | USA",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Riodinidae",124343,1,1,0,0,"Costa Rica",4,3,3,3,"Cuba | Panama",0
+"Lepidoptera","Lepidoptera","Roeslerstammiidae",198968,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Saturniidae",7117,9,9,8,8,"Costa Rica | Gabon | Mexico | Paraguay",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Schreckensteiniidae",687154,0,0,0,0,"",4,4,4,1,"Canada",0
+"Lepidoptera","Lepidoptera","Scythrididae",173648,0,0,0,0,"",7,7,7,5,"Argentina | Canada",0
+"Lepidoptera","Lepidoptera","Scythropiidae",397426,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Sematuridae",475307,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Sesiidae",106496,2,1,0,0,"USA",3,3,3,3,"Bhutan | Canada | Japan",0
+"Lepidoptera","Lepidoptera","Simaethistidae",1536429,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Somabrachyidae",287134,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Sphingidae",7128,6,6,6,6,"Australia | Brazil | Colombia | Costa Rica | Pakistan | Philippines",0,0,0,0,"",1
+"Lepidoptera","Lepidoptera","Stathmopodidae",640870,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Thyrididae",393446,0,0,0,0,"",2,2,2,2,"Canada | Panama",1
+"Lepidoptera","Lepidoptera","Tineidae",41012,1,1,0,0,"USA",8,8,7,7,"Canada | Japan | Namibia",0
+"Lepidoptera","Lepidoptera","Tineodidae",753687,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Tischeriidae",41016,0,0,0,0,"",6,6,5,5,"Canada | Greece | Japan",0
+"Lepidoptera","Lepidoptera","Tortricidae",7139,98,98,94,48,"Argentina | Canada | Costa Rica | Finland | Germany | Greece | Hungary | Iraq | Italy | Netherlands | South Korea | USA",0,0,0,0,"",5
+"Lepidoptera","Lepidoptera","Uranidae",328861,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Uraniidae",219479,0,0,0,0,"",5,5,5,4,"Argentina | Canada | Panama",0
+"Lepidoptera","Lepidoptera","Urodidae",534396,0,0,0,0,"",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Xyloryctidae",347744,3,2,2,2,"Australia",0,0,0,0,"",0
+"Lepidoptera","Lepidoptera","Yponomeutidae",33464,0,0,0,0,"",5,5,5,4,"Canada",0
+"Lepidoptera","Lepidoptera","Ypsolophidae",687156,0,0,0,0,"",3,3,3,2,"Canada | Portugal",0
+"Lepidoptera","Lepidoptera","Zygaenidae",115354,4,1,1,1,"Myanmar",0,0,0,0,"",0
+"Megaloptera","Megaloptera","Corydalidae",50554,101,0,0,0,"",2,2,2,2,"Canada",0
+"Megaloptera","Megaloptera","Sialidae",50606,1,1,1,1,"Italy",2,2,2,2,"Canada",0
+"Neuroptera","Neuroptera","Berothidae",50479,0,0,0,0,"",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Chrysopidae",7520,147,65,0,0,"Armenia | Australia | Brazil | Ethiopia | France | Greece | Hungary | India | Iran | Japan | Mexico | South Africa | South Korea | USA",8,7,7,5,"Canada",0
+"Neuroptera","Neuroptera","Coniopterygidae",279441,0,0,0,0,"",6,6,6,6,"Canada",0
+"Neuroptera","Neuroptera","Dilaridae",279467,2,2,0,0,"China",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Hemerobiidae",50435,0,0,0,0,"",10,10,10,9,"Argentina | Canada",0
+"Neuroptera","Neuroptera","Ithonidae",63912,0,0,0,0,"",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Mantispidae",34746,6,6,0,0,"Australia | Chile | Colombia | French Guiana | Mexico",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Myrmeleontidae",27427,3,0,0,0,"",1,1,1,1,"Canada",0
+"Neuroptera","Neuroptera","Nemopteridae",279482,0,0,0,0,"",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Nevrorthidae",279498,0,0,0,0,"",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Nymphidae",560961,0,0,0,0,"",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Osmylidae",279424,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Neuroptera","Neuroptera","Psychopsidae",279474,0,0,0,0,"",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Rapismatidae",560874,0,0,0,0,"",0,0,0,0,"",0
+"Neuroptera","Neuroptera","Sisyridae",279438,0,0,0,0,"",1,1,1,1,"Canada",0
+"Odonata","Odonata","Aeshnidae",50509,6,6,2,2,"Austria | Bosnia and Herzegovina | Italy | Montenegro",0,0,0,0,"",0
+"Odonata","Odonata","Amphipterygidae",1407494,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Argiolestidae",1407466,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Austropetaliidae",126215,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Calopterygidae",50489,5,4,0,0,"Austria | Croatia | USA",1,1,1,1,"Canada",0
+"Odonata","Odonata","Chlorocyphidae",126187,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Chlorogomphidae",126221,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Coenagrionidae",70895,19,19,0,0,"Albania | Austria | Bosnia and Herzegovina | Cambodia | Croatia | India",6,6,6,6,"Argentina | Canada",0
+"Odonata","Odonata","Cordulegastridae",107811,3,3,0,0,"USA",0,0,0,0,"",0
+"Odonata","Odonata","Corduliidae",70381,15,15,0,0,"India | Russia | USA",5,5,5,5,"Canada",0
+"Odonata","Odonata","Devadattidae",3425646,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Dicteriadidae",126188,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Diphlebiidae",281222,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Epiophlebiidae",126192,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Euphaeidae",126189,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Gomphidae",107808,8,8,0,0,"Albania | Austria | China | India",0,0,0,0,"",1
+"Odonata","Odonata","Hemiphlebiidae",126175,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Heteragrionidae",1407552,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Isostictidae",126176,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Lestidae",126180,11,11,1,1,"Albania | Austria | Bosnia and Herzegovina | Croatia | Italy | Montenegro",0,0,0,0,"",0
+"Odonata","Odonata","Lestoideidae",126181,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Libellulidae",6964,17,17,0,0,"Austria | Bosnia and Herzegovina | Croatia | India | Montenegro | USA",7,7,7,5,"Canada | India",0
+"Odonata","Odonata","Macromiidae",107812,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Megapodagrionidae",126182,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Neopetaliidae",126250,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Pentaphlebiidae",3425647,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Perilestidae",126183,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Petaluridae",107810,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Philogeniidae",1407496,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Philosinidae",1407501,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Platycnemididae",126177,16,1,0,0,"India",0,0,0,0,"",0
+"Odonata","Odonata","Platystictidae",101720,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Polythoridae",126190,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Pseudolestidae",126184,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Rimanellidae",3425648,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Synlestidae",126185,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Synthemistidae",448009,0,0,0,0,"",0,0,0,0,"",0
+"Odonata","Odonata","Thaumatoneuridae",1407459,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Acrididae",7002,617,30,1,1,"Algeria | China | France | Morocco | South Korea",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Anostostomatidae",108522,46,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Batrachideidae",62882,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Charilaidae",1260749,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Chorotypidae",219327,2,2,0,0,"China",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Cooloolidae",323619,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Cylindrachetidae",58552,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Dericorythidae",323691,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Episactidae",219328,1,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Eumastacidae",58546,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Euschmidtiidae",219326,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Gryllacrididae",41433,2,0,0,0,"",1,1,1,1,"Argentina",0
+"Orthoptera","Orthoptera","Gryllidae",6995,4,2,0,0,"China | Thailand",3,3,3,2,"Canada",1
+"Orthoptera","Orthoptera","Gryllotalpidae",208677,1,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Haglidae",58554,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Lathiceridae",70912,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Lentulidae",62781,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Mastacideidae",1955055,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Mogoplistidae",1301073,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Morabidae",219318,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Myrmecophilidae",2174977,1,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Ommexechidae",70914,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Pamphagidae",58539,9,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Phalangopsidae",1634180,28,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Pneumoridae",58544,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Prophalangopsidae",70907,1,0,0,0,"",1,1,1,1,"Canada",0
+"Orthoptera","Orthoptera","Proscopiidae",58545,1,0,0,0,"",1,1,1,1,"Argentina",0
+"Orthoptera","Orthoptera","Protogryllidae",2174980,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Pteroplistidae",1767951,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Pyrgacrididae",1260750,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Pyrgomorphidae",58543,16,5,0,0,"India",1,1,0,0,"Japan",0
+"Orthoptera","Orthoptera","Rhaphidophoridae",62768,168,78,0,0,"Australia | New Zealand",6,6,6,6,"Canada",0
+"Orthoptera","Orthoptera","Ripipterygidae",58558,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Romaleidae",34652,1,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Schizodactylidae",208881,1,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Stenopelmatidae",62771,1,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Tanaoceridae",70911,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Tetrigidae",58550,1,0,0,0,"",2,2,2,2,"Canada",0
+"Orthoptera","Orthoptera","Tettigoniidae",62784,44,1,0,0,"India",7,7,7,6,"Canada",6
+"Orthoptera","Orthoptera","Thericleidae",58549,0,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Tridactylidae",58551,2,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Trigonidiidae",494411,0,0,0,0,"",4,4,4,1,"Argentina",0
+"Orthoptera","Orthoptera","Trigonopterygidae",62787,1,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Tristiridae",323542,1,0,0,0,"",0,0,0,0,"",0
+"Orthoptera","Orthoptera","Xyronotidae",62795,1,0,0,0,"",0,0,0,0,"",0
+"Plecoptera","Plecoptera","Austroperlidae",143689,0,0,0,0,"",3,3,3,3,"New Zealand",0
+"Plecoptera","Plecoptera","Capniidae",143699,0,0,0,0,"",7,7,7,5,"Canada | USA",0
+"Plecoptera","Plecoptera","Chloroperlidae",143748,0,0,0,0,"",8,8,7,7,"Canada | USA",0
+"Plecoptera","Plecoptera","Diamphipnoidae",143694,0,0,0,0,"",0,0,0,0,"",0
+"Plecoptera","Plecoptera","Eustheniidae",143704,0,0,0,0,"",3,3,3,3,"New Zealand",0
+"Plecoptera","Plecoptera","Gripopterygidae",143709,0,0,0,0,"",7,7,7,7,"New Zealand",0
+"Plecoptera","Plecoptera","Leuctridae",143733,34,18,13,11,"China | France | Italy | Portugal | Spain",0,0,0,0,"",0
+"Plecoptera","Plecoptera","Nemouridae",62802,27,6,0,0,"China",8,8,7,7,"Canada | Germany | USA",0
+"Plecoptera","Plecoptera","Notonemouridae",143743,1,0,0,0,"",6,6,6,4,"New Zealand",0
+"Plecoptera","Plecoptera","Peltoperlidae",143756,0,0,0,0,"",1,1,1,1,"Canada",0
+"Plecoptera","Plecoptera","Perlidae",51551,398,398,348,35,"Angola | Cameroon | Canada | Democratic Republic of the Congo | Ethiopia | Gabon | Ghana | Guinea | Liberia | Mali | Senegal | South Africa | South Sudan | Tanzania | Togo | USA",0,0,0,0,"",0
+"Plecoptera","Plecoptera","Perlodidae",50623,11,0,0,0,"",6,6,4,4,"Canada | Germany | USA",0
+"Plecoptera","Plecoptera","Pteronarcyidae",143751,0,0,0,0,"",1,1,0,0,"Canada",0
+"Plecoptera","Plecoptera","Scopuridae",143737,0,0,0,0,"",0,0,0,0,"",0
+"Plecoptera","Plecoptera","Styloperlidae",241047,0,0,0,0,"",0,0,0,0,"",0
+"Plecoptera","Plecoptera","Taeniopterygidae",143727,0,0,0,0,"",3,3,1,1,"Canada | USA",0
+"Psocodea","Psocodea","Amphientomidae",209963,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Amphipsocidae",239232,0,0,0,0,"",3,3,3,1,"Argentina",0
+"Psocodea","Psocodea","Archipsocidae",209919,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Asiopsocidae",239231,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Boopidae",145264,6,6,0,0,"Saint Kitts and Nevis",0,0,0,0,"",0
+"Psocodea","Psocodea","Bovicoliidae",1871078,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Bryopsocidae",298051,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Caeciliusidae",159975,0,0,0,0,"",14,14,14,6,"Argentina | Canada",0
+"Psocodea","Psocodea","Cladiopsocidae",1476850,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Compsocidae",209966,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Dasydemellidae",297955,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Dolabellopsocidae",1476851,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Echinophthiriidae",138814,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Ectopsocidae",38128,0,0,0,0,"",2,2,2,2,"Argentina | Canada",0
+"Psocodea","Psocodea","Electrentomidae",297917,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Elipsocidae",239236,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Enderleinellidae",2518253,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Epipsocidae",209957,0,0,0,0,"",1,1,1,1,"Canada",0
+"Psocodea","Psocodea","Gyropidae",186201,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Haematomyzidae",85821,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Haematopinidae",179152,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Hemipsocidae",209953,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Heptapsogasteridae",138817,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Hoplopleuridae",160140,2,2,0,0,"China",0,0,0,0,"",0
+"Psocodea","Psocodea","Lachesillidae",239233,0,0,0,0,"",10,10,10,1,"Argentina",0
+"Psocodea","Psocodea","Laemobothriidae",179155,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Lepidopsocidae",159970,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Lesneiidae",2779875,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Linognathidae",186218,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Liposcelididae",2545764,4,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Menoponidae",50630,1,1,1,1,"Poland",0,0,0,0,"",0
+"Psocodea","Psocodea","Mesopsocidae",209949,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Psocodea","Psocodea","Microthoraciidae",1958932,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Musapsocidae",235186,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Myopsocidae",209944,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Psocodea","Psocodea","Neolinognathidae",2593893,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Neurostigmatidae",1476853,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Pachytroctidae",209990,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Paracaeciliidae",2915635,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Pedicinidae",186223,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Pediculidae",121221,73,53,0,0,"France",0,0,0,0,"",0
+"Psocodea","Psocodea","Peripsocidae",239234,9,9,0,0,"China | Viet Nam",3,3,3,3,"Argentina | Canada",0
+"Psocodea","Psocodea","Philopteridae",66236,1,1,0,0,"USA",2,2,2,2,"Canada",0
+"Psocodea","Psocodea","Philotarsidae",209996,0,0,0,0,"",2,2,2,1,"Argentina",0
+"Psocodea","Psocodea","Polyplacidae",160145,3,3,0,0,"China | Czech Republic",0,0,0,0,"",0
+"Psocodea","Psocodea","Prionoglarididae",297907,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Protroctopsocidae",1476859,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Pseudocaeciliidae",297989,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Psocodea","Psocodea","Psilopsocidae",298024,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Psocidae",50619,0,0,0,0,"",15,15,15,6,"Argentina | Canada",0
+"Psocodea","Psocodea","Psoquillidae",342049,0,0,0,0,"",1,1,1,1,"Argentina",0
+"Psocodea","Psocodea","Psyllipsocidae",209977,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Pthiridae",121229,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Ptiloneuridae",1941345,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Ricinidae",160060,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Sphaeropsocidae",297920,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Spurostigmatidae",1476849,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Stenopsocidae",209993,0,0,0,0,"",6,6,6,5,"Argentina | Canada",0
+"Psocodea","Psocodea","Trichodectidae",35635,2,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Trichopsocidae",239235,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Trimenoponidae",762540,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Troctopsocidae",297910,0,0,0,0,"",0,0,0,0,"",0
+"Psocodea","Psocodea","Trogiidae",209974,0,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Ceratophyllidae",51295,25,5,0,0,"China | Russia",6,6,6,4,"Canada",0
+"Siphonaptera","Siphonaptera","Chimaeropsyllidae",184779,0,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Coptopsyllidae",140704,0,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Ctenophthalmidae",140707,7,1,0,0,"Austria",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Hectopsyllidae",1658400,1,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Hystrichopsyllidae",27417,8,1,0,0,"Austria",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Ischnopsyllidae",140720,7,1,1,1,"Belarus",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Leptopsyllidae",140715,12,3,0,0,"China",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Lycopsyllidae",507362,1,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Macropsyllidae",184256,0,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Malacopsyllidae",1658401,3,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Pulicidae",7511,15,8,0,0,"India | Laos | Malaysia | Russia | Tunisia | Turkey | USA",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Pygiopsyllidae",140723,4,3,3,3,"Australia",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Rhopalopsyllidae",140710,5,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Stephanocircidae",140730,5,0,0,0,"",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Stivaliidae",507363,5,1,0,0,"China",0,0,0,0,"",0
+"Siphonaptera","Siphonaptera","Vermipsyllidae",507114,4,3,2,1,"China | Russia",0,0,0,0,"",0
+"Thysanoptera","Thysanoptera","Aeolothripidae",38132,0,0,0,0,"",7,7,7,5,"Canada",0
+"Thysanoptera","Thysanoptera","Heterothripidae",45050,0,0,0,0,"",0,0,0,0,"",0
+"Thysanoptera","Thysanoptera","Karataothripidae",1291701,0,0,0,0,"",0,0,0,0,"",0
+"Thysanoptera","Thysanoptera","Melanthripidae",1291367,0,0,0,0,"",0,0,0,0,"",0
+"Thysanoptera","Thysanoptera","Merothripidae",2614287,0,0,0,0,"",0,0,0,0,"",0
+"Thysanoptera","Thysanoptera","Phlaeothripidae",38137,35,1,0,0,"Australia",8,8,8,6,"Canada",0
+"Thysanoptera","Thysanoptera","Stenurothripidae",1291702,0,0,0,0,"",0,0,0,0,"",0
+"Thysanoptera","Thysanoptera","Thripidae",45053,65,65,9,9,"Australia | Bangladesh | Cambodia | India | Iraq | Israel | Japan | Singapore | Taiwan | Thailand | USA | Viet Nam",0,0,0,0,"",2
+"Thysanoptera","Thysanoptera","Uzelothripidae",1291703,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Anomalopsychidae",177791,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Antipodoeciidae",1432044,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Apataniidae",177653,0,0,0,0,"",4,4,4,4,"Canada | Spain | USA",0
+"Trichoptera","Trichoptera","Atriplectididae",177847,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Barbarochthonidae",177770,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Beraeidae",177794,0,0,0,0,"",2,2,2,2,"Portugal | Spain",0
+"Trichoptera","Trichoptera","Brachycentridae",41034,0,0,0,0,"",6,6,6,6,"Canada | Portugal | Spain",0
+"Trichoptera","Trichoptera","Calamoceratidae",177837,0,0,0,0,"",1,1,1,1,"Portugal",0
+"Trichoptera","Trichoptera","Calocidae",177804,0,0,0,0,"",1,1,1,1,"New Zealand",0
+"Trichoptera","Trichoptera","Ceylanopsychidae",3344639,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Chathamiidae",177816,0,0,0,0,"",4,4,3,3,"New Zealand",0
+"Trichoptera","Trichoptera","Conoesucidae",177807,0,0,0,0,"",6,6,5,5,"New Zealand",0
+"Trichoptera","Trichoptera","Dipseudopsidae",177948,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Ecnomidae",177955,0,0,0,0,"",2,2,2,2,"New Zealand | Portugal",0
+"Trichoptera","Trichoptera","Glossosomatidae",177617,3,3,3,2,"Italy",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Goeridae",177681,7,7,7,6,"Italy",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Helicophidae",177776,0,0,0,0,"",2,2,2,2,"New Zealand",0
+"Trichoptera","Trichoptera","Helicopsychidae",177799,0,0,0,0,"",6,6,6,5,"New Zealand | Spain",0
+"Trichoptera","Trichoptera","Hydrobiosidae",177634,0,0,0,0,"",6,6,5,5,"New Zealand",0
+"Trichoptera","Trichoptera","Hydropsychidae",41030,17,16,2,2,"Greece | Italy",0,0,0,0,"",18
+"Trichoptera","Trichoptera","Hydroptilidae",57995,0,0,0,0,"",7,7,7,6,"Canada | New Zealand | Portugal",0
+"Trichoptera","Trichoptera","Hydrosalpingidae",177773,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Kambaitipsychidae",1683802,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Kokiriidae",177857,0,0,0,0,"",1,1,1,1,"New Zealand",0
+"Trichoptera","Trichoptera","Lepidostomatidae",158437,1,1,0,0,"China",6,6,6,6,"Canada | Portugal",0
+"Trichoptera","Trichoptera","Leptoceridae",50642,0,0,0,0,"",9,9,8,8,"Canada | New Zealand | Portugal | Spain | USA",0
+"Trichoptera","Trichoptera","Limnephilidae",50645,17,17,16,9,"Czech Republic | Italy | Switzerland",0,0,0,0,"",1
+"Trichoptera","Trichoptera","Limnocentropodidae",177762,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Molannidae",177834,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Odontoceridae",177786,5,5,5,3,"Italy",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Oeconesidae",177759,0,0,0,0,"",6,6,6,6,"New Zealand",0
+"Trichoptera","Trichoptera","Petrothrincidae",177766,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Philopotamidae",93876,2,2,2,1,"Italy",6,6,6,6,"Canada | New Zealand | Portugal",0
+"Trichoptera","Trichoptera","Philorheithridae",177850,0,0,0,0,"",6,6,6,6,"New Zealand",0
+"Trichoptera","Trichoptera","Phryganeidae",177685,6,6,6,2,"Italy | Switzerland",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Phryganopsychidae",177650,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Pisuliidae",177703,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Plectrotarsidae",177706,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Polycentropodidae",161768,0,0,0,0,"",7,7,7,7,"Canada | New Zealand | Portugal",0
+"Trichoptera","Trichoptera","Pseudoneureclipsidae",1683803,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Psychomyiidae",177913,0,0,0,0,"",6,6,6,6,"Portugal | Spain",0
+"Trichoptera","Trichoptera","Rhyacophilidae",177631,4,4,4,4,"Italy",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Rossianidae",1683804,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Sericostomatidae",177781,5,5,5,3,"Italy",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Stenopsychidae",177924,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Tasimiidae",177820,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Thremmatidae",1683805,0,0,0,0,"",0,0,0,0,"",0
+"Trichoptera","Trichoptera","Uenoidae",177660,16,0,0,0,"",2,2,1,1,"Portugal | Spain",0
+"Trichoptera","Trichoptera","Xiphocentronidae",177961,0,0,0,0,"",0,0,0,0,"",0

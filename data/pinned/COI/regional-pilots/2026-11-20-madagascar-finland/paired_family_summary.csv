@@ -1,0 +1,25 @@
+"region","order","pair_id","pair_label","family","n_specimens","n_localities","n_pair_scorable","n_localities_scorable","pair_scorable_fraction","median_pair_penalty","p90_pair_penalty","terminal_3_fraction_scorable","equal_locality_scorable_fraction","equal_locality_mean_penalty","equal_locality_terminal_3_fraction"
+"Finland","Lepidoptera","BF1_BR1","BF1 + BR1","Cosmopterigidae",10,9,10,9,1,0,0,0,1,0,0
+"Finland","Lepidoptera","BF1_BR1","BF1 + BR1","Crambidae",24,24,24,24,1,0,42.285,0,1,7.12708333333333,0
+"Finland","Lepidoptera","BF1_BR1","BF1 + BR1","Depressariidae",23,23,23,23,1,0,0,0.0434782608695652,1,15,0.0434782608695652
+"Finland","Lepidoptera","BF1_BR1","BF1 + BR1","Gelechiidae",24,24,24,24,1,0,0,0.0416666666666667,1,13.7479166666667,0.0416666666666667
+"Finland","Lepidoptera","FWH2","fwh2","Cosmopterigidae",10,9,10,9,1,0,0,0,1,0,0
+"Finland","Lepidoptera","FWH2","fwh2","Crambidae",24,24,24,24,1,45.15,212.25,0.333333333333333,1,73.995,0.333333333333333
+"Finland","Lepidoptera","FWH2","fwh2","Depressariidae",23,23,23,23,1,0,70.52,0,1,18.6821739130435,0
+"Finland","Lepidoptera","FWH2","fwh2","Gelechiidae",24,24,24,24,1,0,75.285,0.0416666666666667,1,34.3808333333333,0.0416666666666667
+"Finland","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n","Cosmopterigidae",10,9,10,9,1,82.15,144.25,0,1,97.8722222222222,0
+"Finland","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n","Crambidae",24,24,24,24,1,82.15,120.58,0,1,83.5816666666667,0
+"Finland","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n","Depressariidae",23,23,23,23,1,166.65,392.2,0,1,227.088695652174,0
+"Finland","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n","Gelechiidae",24,24,24,24,1,66.7,105.579,0,1,76.23,0
+"Madagascar","Lepidoptera","BF1_BR1","BF1 + BR1","Cosmopterigidae",14,8,14,8,1,0,178.29,0.142857142857143,1,39.796875,0.15625
+"Madagascar","Lepidoptera","BF1_BR1","BF1 + BR1","Crambidae",12,6,12,6,1,0,243.47,0.166666666666667,1,88.8555555555556,0.333333333333333
+"Madagascar","Lepidoptera","BF1_BR1","BF1 + BR1","Depressariidae",23,8,23,8,1,0,45.15,0.0434782608695652,1,16.9440625,0.015625
+"Madagascar","Lepidoptera","BF1_BR1","BF1 + BR1","Gelechiidae",10,7,10,7,1,0,254.7,0.2,1,79.2214285714286,0.285714285714286
+"Madagascar","Lepidoptera","FWH2","fwh2","Cosmopterigidae",14,8,14,8,1,67.725,183.035,0.214285714285714,1,92.125625,0.25
+"Madagascar","Lepidoptera","FWH2","fwh2","Crambidae",12,6,12,6,1,22.575,86.978,0,1,52.9686111111111,0
+"Madagascar","Lepidoptera","FWH2","fwh2","Depressariidae",23,8,23,8,1,55.35,153.46,0.0869565217391304,1,82.2190625,0.125
+"Madagascar","Lepidoptera","FWH2","fwh2","Gelechiidae",10,7,10,7,1,0,55.835,0,1,28.3671428571429,0
+"Madagascar","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n","Cosmopterigidae",14,8,14,8,1,82.15,112.48,0,1,90.3171875,0
+"Madagascar","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n","Crambidae",12,6,12,6,1,74.875,142.48,0,1,79.5694444444444,0
+"Madagascar","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n","Depressariidae",23,8,23,8,1,90,151.006,0,1,103.95875,0
+"Madagascar","Lepidoptera","FWH2_EPTDR2N","fwh2 + EPTDr2n","Gelechiidae",10,7,10,7,1,59.75,82.677,0,1,70.1028571428571,0

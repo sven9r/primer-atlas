@@ -47,11 +47,29 @@ Rscript scripts/run_app.R
 7. Address review comments without force-pushing over another contributor's
    work.
 
-The complete local regression loop is:
+Run the checkout regression suite with the following commands.
 
 ```bash
-for test in tests/test_*.R; do Rscript "$test" || exit 1; done
+for test in tests/test_*.R; do
+  if [ "$test" = tests/test_beeprime_deep_reference.R ]; then continue; fi
+  Rscript "$test" || exit 1
+done
+python3 -m unittest discover -s tests || exit 1
 git diff --check
+```
+
+The separate BeePrime publication replay, `tests/test_beeprime_deep_reference.R`,
+uses the full Gurten centroid score table and the empirical source manifest.
+Generate these inputs with `scripts/build_gurten2026_beeprime_scores.R` and
+`scripts/extract_gurten2026_empirical_table.py` from the original study files
+before running that test.
+
+For changes to navigation, test the actual browser after starting a local
+preview. The optional smoke test needs Node.js, Playwright and Chromium.
+Set `CHROMIUM_PATH` when using a separate Chromium installation.
+
+```bash
+PORT=3838 node tests/check_browser_navigation.cjs
 ```
 
 GitHub Actions must pass before a pull request can merge.

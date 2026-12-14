@@ -12,7 +12,9 @@ pr2_primers <- read.csv("data/catalog/pr2_18s_primers.csv", stringsAsFactors = F
 pr2_sets <- read.csv("data/catalog/pr2_18s_primer_sets.csv", stringsAsFactors = FALSE)
 
 stopifnot(
-  setequal(markers$marker_id, c("COI", "12S_MT", "ITS_FUNGAL", "18S", "16S_PROK", "16S_MT", "28S")),
+  setequal(markers$marker_id, c(
+    "COI", "12S_MT", "ITS_FUNGAL", "ITS_PLANT", "18S", "16S_PROK", "16S_MT", "28S"
+  )),
   sum(pairs$marker_id == "COI") == 25L,
   sum(pairs$marker_id == "ITS_FUNGAL") >= 8L,
   all(c("application", "target_taxon", "environment", "design_intent") %in% facets$facet_type),
@@ -51,9 +53,8 @@ stopifnot(
 
 app_source <- paste(readLines("app.R", warn = FALSE), collapse = "\n")
 stopifnot(
-  grepl('"its_catalog_forward"', app_source, fixed = TRUE),
-  grepl('"its_catalog_reverse"', app_source, fixed = TRUE),
-  grepl('"its_add_catalog_pair"', app_source, fixed = TRUE),
+  grepl("fungalPrimerAtlasNavigatorUI()", app_source, fixed = TRUE),
+  grepl("fungalCombinationBuilderUI()", app_source, fixed = TRUE),
   grepl('DTOutput("its_map_catalog")', app_source, fixed = TRUE),
   grepl("source-supported pair", app_source, fixed = TRUE),
   grepl("catalog-built session combination", app_source, fixed = TRUE)

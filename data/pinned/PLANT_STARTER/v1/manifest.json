@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "version": "plant-starter-v1",
+  "created_date": "2026-11-05",
+  "status": "starter_mapping_panel",
+  "n_templates": 1,
+  "n_source_accessions": 1,
+  "scope": "Single Arabidopsis thaliana genomic rDNA clone ATR3, ecotype Co10. Exact first 1,100 source bases retain a partial 18S flank, complete ITS1, 5.8S and ITS2, and the first 253 bases of 25S. A mapping exemplar; taxonomic coverage and PCR performance are evaluated separately. Source positions and local positions are identical.",
+  "coordinate_contract": "One-based inclusive ungapped bases from the exact contiguous X52320.1:1-1100 interval; no concatenation or inferred primer coordinates.",
+  "sources": [
+    {
+      "file": "source/ncbi-X52320.1.xml.gz",
+      "sha256": "c430937ebf6d3579d68be4dafadeabded8537516493c083232f20a23021d0a21",
+      "uncompressed_sha256": "701880a17b1e832d880dc82ab28fe6d2b018f1804355ed12a688af3a85ce9db4",
+      "accessions": [
+        "X52320.1"
+      ],
+      "endpoint": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi",
+      "params": {
+        "db": "nuccore",
+        "id": "X52320.1",
+        "rettype": "gb",
+        "retmode": "xml"
+      }
+    }
+  ],
+  "artifacts": {
+    "templates.csv": {
+      "sha256": "9a2e3a30634a69bc16d8eaa51f942937a5f1950ec83e0264fcdcad683ee97459",
+      "bytes": 2557
+    },
+    "templates.fasta": {
+      "sha256": "e72a86e9be96b18b4722d45270ad13484f1c4209b8ffed566cdaab9bc4972e30",
+      "bytes": 1165
+    },
+    "landmarks.csv": {
+      "sha256": "876e8846b5387a4b13204509575871cc8c13c6637ed1dd18940687b2af1aa01a",
+      "bytes": 968
+    }
+  },
+  "builder": "scripts/build_plant_starter_panel.py"
+}

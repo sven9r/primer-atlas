@@ -1,0 +1,6 @@
+"template_id","accession_version","landmark_id","label","start","end","landmark_type","boundary_status","source_feature_location","source_note"
+"PLANTS_X52320.1_ITS_PLANT","X52320.1","plant_1","18S / SSU","1","228","gene","partial SSU in source","<1..228","NCBI X52320.1 rRNA <1..228; partial SSU in source"
+"PLANTS_X52320.1_ITS_PLANT","X52320.1","plant_2","ITS1","229","496","spacer","source annotated","229..496","NCBI X52320.1 misc_feature 229..496; source annotated"
+"PLANTS_X52320.1_ITS_PLANT","X52320.1","plant_3","5.8S","497","660","gene","source annotated","497..660","NCBI X52320.1 rRNA 497..660; source annotated"
+"PLANTS_X52320.1_ITS_PLANT","X52320.1","plant_4","ITS2","661","847","spacer","source annotated","661..847","NCBI X52320.1 misc_feature 661..847; source annotated"
+"PLANTS_X52320.1_ITS_PLANT","X52320.1","plant_5","25S / LSU","848","1100","gene","partial LSU flank retained","848..4222","NCBI X52320.1 rRNA 848..4222; partial LSU flank retained"

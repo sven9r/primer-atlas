@@ -1,0 +1,50 @@
+{
+  "archive_members_sha256": {
+    "delnodes.dmp": "0152d343a8a6629975b940cc6b9bb7c1b93940b34dc2de531741ee854a9c2eed",
+    "merged.dmp": "347f96c3587ca4dbe14e1d18a51cc4eddccb0eab46e2e2a5a0c143ddc554aafa",
+    "names.dmp": "f485240f5669e0d24da411fd2b330308bbdc4c9f254428580c9b988761986672",
+    "nodes.dmp": "1bee29d1a84466cc17c9096222881acfcb353c9683c66acbea68ac7e25d26779"
+  },
+  "artifacts": {
+    "constituent_orders.csv": {
+      "path": "constituent_orders.csv",
+      "sha256": "ae1ee82e4c6c5c40a7dec8d9a30b86be5b4103bb41e960a747b2fa2e569c3083"
+    },
+    "families.csv": {
+      "path": "families.csv",
+      "sha256": "addea39cd9ef67585c4b09b6c2dc174e77a5d59c9ebd08206b0576a1e5cfd205"
+    },
+    "groups.csv": {
+      "path": "groups.csv",
+      "sha256": "ebe41d2faceb707c79171bd4a03dfe8f8fd284a13e1a5a86599e988bb5d65749"
+    },
+    "taxon_lineages.csv": {
+      "path": "taxon_lineages.csv",
+      "sha256": "bddb0a1a46995c1aed49bb398be7a60af05a6a11c53b258822b3809941555aa2"
+    }
+  },
+  "lineage_inputs": [
+    {
+      "name": "panel_manifest.csv",
+      "sha256": "85a01b155632f7c454e82973c5ad70a3b41fb0cf7aa0c6bd8ebdd60ee2f1a4f1"
+    }
+  ],
+  "retrieved_at_utc": "2026-11-19T06:36:35Z",
+  "schema_version": "1.0.0",
+  "scope_policy": {
+    "composite_groups": "Use Acari and Collembola as display roots and retain source-ranked constituent orders.",
+    "family_inclusion": "Exact family-rank nodes in the configured arthropod clades, with a unique order-rank node in the clade.",
+    "other_exclusions": "Unranked categories, subfamilies, uncatalogued taxa and family names available only from other authorities are outside the included family denominator.",
+    "reference_boundary": "This archive enumerates source taxonomy. A cohort reconciliation is required to establish eligible-reference coverage.",
+    "root_exclusion": "Record scientific-name homonyms outside the chosen arthropod root as excluded scope candidates.",
+    "source_boundary": "NCBI-curated INSDC taxonomy supports snapshot-bounded coverage. Other inventories and source-wide taxonomic completeness are unverified.",
+    "taxonomy_identity": "Use scientific names with taxids from names.dmp and nodes.dmp. Resolve only NCBI-documented retired IDs in merged.dmp and report deleted and missing IDs.",
+    "unresolved_scope": "Keep family-rank nodes without a unique order placement. Keep unknown identities and ranks in the lineage table."
+  },
+  "source_documentation": "https://www.ncbi.nlm.nih.gov/datasets/docs/v2/data-processing/taxonomy-processing/taxonomy/",
+  "source_id": "ncbi-2026-11-01",
+  "source_name": "NCBI Taxonomy",
+  "source_sha256": "bca3df962e06e9d27bb94aa93d56ed2f0e2190dc32dbb03f4be6ad13153ecc02",
+  "source_url": "https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump_archive/taxdmp_2026-11-01.zip",
+  "source_version": "2026-11-01"
+}

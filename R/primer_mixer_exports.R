@@ -9,6 +9,80 @@
   value
 }
 
+# Extract only the rendered plot, preserving its editable text and coordinates.
+# The direct download must not include the full evidence package's raw templates.
+primer_mixer_view_svg <- function(chart, marker, template_id, title) {
+  plotted <- htmltools::tagQuery(chart)$find("svg")$selectedTags()
+  if (length(plotted) != 1L) stop("Choose one visible primer graphic.")
+  clean <- function(node) {
+    if (!inherits(node, "shiny.tag")) {
+      if (is.list(node)) return(lapply(node, clean))
+      return(node)
+    }
+    if (node$name %in% c("script", "image", "foreignObject", "style")) return(NULL)
+    if (node$name == "a") node$name <- "g"
+    # htmltools renders NA as a bare HTML attribute, invalid in standalone XML.
+    node$attribs <- Filter(function(v) length(v) && !anyNA(v), node$attribs)
+    keys <- names(node$attribs)
+    node$attribs <- node$attribs[!grepl(
+      "^(on|style$|href$|xlink:href$|role$|target$|rel$|tabindex$|aria-|pointer-events$|data-.*input$|data-tooltip$)",
+      keys, ignore.case = TRUE)]
+    node$children <- lapply(node$children, clean)
+    node
+  }
+  svg <- clean(plotted[[1L]])
+  bounds <- as.numeric(strsplit(svg$attribs$viewBox, "[[:space:]]+")[[1L]])
+  stopifnot(length(bounds) == 4L, all(is.finite(bounds)), all(bounds[3:4] > 0))
+  svg$attribs$xmlns <- "http://www.w3.org/2000/svg"
+  svg$attribs$width <- bounds[3L]
+  svg$attribs$height <- bounds[4L]
+  svg$attribs$`font-family` <- "Arial, sans-serif"
+  svg$children <- c(list(htmltools::tags$title(paste(title, marker, template_id, sep = " · ")),
+    htmltools::tags$desc("Displayed reference coordinates in bp. Experimental PCR outcomes require separate evidence.")),
+    svg$children)
+  enc2utf8(as.character(svg))
+}
+
+primer_mixer_view_csv <- function(rows, path) {
+  # Names and citations may originate in pasted input. Preserve literal text
+  # in spreadsheet software even if a field starts with a formula operator.
+  for (key in names(rows)) if (is.character(rows[[key]])) {
+    risky <- !is.na(rows[[key]]) & grepl("^[[:space:]]*[=+@-]", rows[[key]])
+    if (any(risky)) rows[[key]][risky] <- paste0("'", rows[[key]][risky])
+  }
+  utils::write.csv(rows, path, row.names = FALSE, na = "", fileEncoding = "UTF-8")
+}
+
+primer_mixer_comparison_table <- function(result, shown, id, plotted, region) {
+  # The comparison side table includes pairs supported on other templates.
+  # Leave local coordinates blank when the chosen reference has no product.
+  stopifnot(nrow(shown) > 0L, all(shown$pair_id %in% result$pairs$pair_id))
+  pairs <- result$pairs[match(shown$pair_id, result$pairs$pair_id), , drop = FALSE]
+  products <- result$products[result$products$template_id %in% id, , drop = FALSE]
+  products <- products[match(shown$pair_id, products$pair_id), , drop = FALSE]
+  table <- data.frame(marker = result$marker_id, template_id = if (length(id)) id else "",
+    in_graphic = shown$pair_id %in% plotted, shown, row.names = NULL, stringsAsFactors = FALSE)
+  if (length(id)) {
+    template <- result$templates[match(id, result$templates$template_id), , drop = FALSE]
+    table$template_version <- .primer_mixer_export_field(template, "version")
+    table$template_source <- .primer_mixer_export_field(template, "source_url")
+  }
+  if (length(region) == 2L) {
+    table$region_start <- region[1L]
+    table$region_end <- region[2L]
+  }
+  fields <- c("status", "forward_start", "forward_end", "reverse_start", "reverse_end",
+              "amplicon_bp", "internal_bp", "length_status", "physical_length_bp", "passes_length_filter")
+  for (field in fields) table[[field]] <- products[[field]]
+  for (role in c("forward", "reverse")) {
+    oligos <- result$components[match(pairs[[paste0(role, "_id")]], result$components$primer_id), , drop = FALSE]
+    for (field in c("primer_id", "primer_name", "source_sequence", "catalog_origin", "citation", "source_url")) {
+      table[[paste0(role, "_", field)]] <- .primer_mixer_export_field(oligos, field)
+    }
+  }
+  table
+}
+
 .primer_mixer_export_scope <- paste(
   "Candidate combinations evaluated on explicit input sequences.",
   "Sequence compatibility does not establish PCR success; no PCR probability",
@@ -42,19 +116,20 @@ primer_mixer_results_table <- function(result) {
     name <- if(field=="source_url") "template_source" else paste0("template_",field)
     rows[[name]] <- .primer_mixer_export_field(template,field,default=if(field %in% ranks) "Unresolved" else "")
   }
-  rows$planning_platform_tier <- primer_mixer_platform_tier(rows$amplicon_bp)
+  rows$planning_platform_tier <- primer_mixer_platform_tier(primer_mixer_product_length(rows))
   rows$template_sha256 <- vapply(template$sequence,function(sequence) {
     if(is.na(sequence) || !nzchar(sequence)) NA_character_ else digest::digest(sequence,algo="sha256",serialize=FALSE)
   },character(1))
   rows$allowed_substitutions_per_primer <- rep(result$settings$max_mismatches,nrow(rows))
   rows$minimum_product_bp <- rep(result$settings$min_bp,nrow(rows))
   rows$maximum_product_bp <- rep(result$settings$max_bp,nrow(rows))
+  rows$platform_floor_bp <- rep(if(is.null(result$settings$platform_floor_bp)) 0 else result$settings$platform_floor_bp,nrow(rows))
   rows$platform_ceiling_bp <- rep(if(is.null(result$settings$platform_ceiling_bp)) Inf else result$settings$platform_ceiling_bp,nrow(rows))
   si <- match(rows$pair_id,result$summary$pair_id)
   rows$n_input_templates <- result$summary$n_templates[si]
   rows$n_matching_marker_templates <- result$summary$n_matching_marker_templates[si]
   rows$coordinate_model <- rep("One-based inclusive positions on the selected ungapped raw template; internal bp excludes both oligos",nrow(rows))
-  rows$length_filter_basis <- rep("Inclusive product bp, including both oligos; filter does not alter site evidence or the template denominator",nrow(rows))
+  rows$length_filter_basis <- rep("Inclusive length with both oligos. Annotated unknown-length source gap crossings retain an encoded span and have unresolved eligibility.",nrow(rows))
   rows$evidence_scope <- rep(.primer_mixer_export_scope,nrow(rows))
   rows$search_method <- rep(result$method,nrow(rows))
   rows
@@ -95,7 +170,8 @@ primer_mixer_export_svg <- function(map_tag,result,template_id,domain=NULL) {
   if(is.null(domain)) domain <- c(1L,nchar(template$sequence[1L]))
   if(length(domain)!=2L || any(!is.finite(domain)) || domain[1L]<1L || domain[2L]<domain[1L] || domain[2L]>nchar(template$sequence[1L])) stop("The export domain must be an inclusive window on this template.")
   products <- primer_mixer_results_table(result)
-  displayed <- products[products$template_id==template_id & products$passes_length_filter,,drop=FALSE]
+  displayed <- products[products$template_id==template_id &
+    primer_mixer_map_products(products,result$settings$show_uncertain_products),,drop=FALSE]
   hashes <- vapply(result$templates$sequence,function(sequence) {
     if(is.na(sequence) || !nzchar(sequence)) NA_character_ else digest::digest(sequence,algo="sha256",serialize=FALSE)
   },character(1))
@@ -121,11 +197,14 @@ primer_mixer_export_svg <- function(map_tag,result,template_id,domain=NULL) {
   partial <- if("partial" %in% names(template) && tolower(as.character(template$partial[1L])) %in% c("true","1","yes")) " · partial source record" else ""
   limits <- paste0("Allowed substitutions per primer: ",result$settings$max_mismatches,
     "; product bp range: ",result$settings$min_bp,"–",if(is.finite(result$settings$max_bp)) result$settings$max_bp else "unbounded",
+    if(isTRUE(result$settings$platform_floor_bp>0)) paste0("; platform minimum: ",result$settings$platform_floor_bp) else "",
     if(!is.null(result$settings$platform_ceiling_bp)) paste0("; platform ceiling: ",if(is.finite(result$settings$platform_ceiling_bp)) result$settings$platform_ceiling_bp else "unbounded") else "",
     ". Length includes both primers.")
   caption <- c(paste0("Primer Atlas · ",result$marker_id," · ",template_id," · raw bp ",domain[1L],"–",domain[2L]),
     paste0(nrow(displayed)," mapped products on this template; ",nrow(result$pairs)," requested combinations across ",nrow(result$templates)," input templates."),
     .primer_mixer_export_scope,limits,
+    if(any(displayed$length_status == "unknown_source_gap"))
+      "An annotated assembly gap leaves physical length and platform fit unresolved. Displayed gap-crossing spans are encoded bp.",
     paste0("Template: ",.primer_mixer_export_field(template,"version")[1L]," · ",record_status,partial," · ",.primer_mixer_export_field(template,"source_url")[1L]),
     paste0("Template SHA-256: ",hashes[ti]),paste0("Oligo source: ",sources))
   font_size <- 12
@@ -196,7 +275,7 @@ primer_mixer_export_html <- function(result,taxonomic_report=NULL) {
         tags$small(span(products$amplicon_bp[products$passes_length_filter])," length eligible"))))
   })
   pair_table <- table(c("Candidate combination","Forward oligo · 5′→3′","Reverse oligo · 5′→3′",
-    "Exact / input records","Substitution / input records","Length eligible","Measured product bp + primers"),pair_rows,"combination-table")
+    "Exact / input records","Substitution / input records","Length eligible","Encoded product bp + primers"),pair_rows,"combination-table")
   panel <- result$templates
   if(!is.null(taxonomic_report)) {
     if(!is.list(taxonomic_report) || !all(c("summary","details","templates","metadata") %in% names(taxonomic_report))) stop("Taxonomic report requires summary, details, templates and metadata.")
@@ -245,7 +324,10 @@ primer_mixer_export_html <- function(result,taxonomic_report=NULL) {
     cells(list(label,row$template_id,gsub("_"," ",row$status),fmt(row$amplicon_bp),fmt(row$internal_bp),
       paste0(fmt(row$forward_mismatches)," / ",fmt(row$reverse_mismatches)),
       paste0(fmt(row$forward_terminal_5_mismatches)," / ",fmt(row$reverse_terminal_5_mismatches)),
-      if(bool(row$passes_length_filter)) "Yes" else "No"))
+      if (identical(row$length_status, "unknown_source_gap"))
+        tags$small("Unresolved source gap", " · ", row$source_gap_intervals,
+          " · ", link(row$source_gap_url, row$source_gap_archive))
+      else if(bool(row$passes_length_filter)) "Yes" else "No"))
   })
   taxonomy_section <- NULL
   if(!is.null(taxonomic_report)) {
@@ -261,6 +343,7 @@ primer_mixer_export_html <- function(result,taxonomic_report=NULL) {
         tags$pre(jsonlite::toJSON(taxonomic_report,auto_unbox=TRUE,pretty=TRUE,na="null",null="null",dataframe="rows",digits=NA))))
   }
   limits <- paste0("At most ",result$settings$max_mismatches," substitutions per primer; inclusive product range ",fmt(result$settings$min_bp),"–",fmt(result$settings$max_bp)," bp",
+    if(isTRUE(result$settings$platform_floor_bp>0)) paste0("; project platform minimum ",fmt(result$settings$platform_floor_bp)," bp") else "",
     if(!is.null(result$settings$platform_ceiling_bp)) paste0("; project platform ceiling ",fmt(result$settings$platform_ceiling_bp)," bp") else "", ".")
   metadata <- list(schema_version=1L,artifact_type="primer_atlas_candidate_table",marker_id=result$marker_id,
     n_requested_combinations=nrow(result$pairs),n_input_templates=nrow(result$templates),settings=result$settings,
@@ -274,7 +357,7 @@ primer_mixer_export_html <- function(result,taxonomic_report=NULL) {
       tags$p(nrow(result$pairs)," requested combinations across ",nrow(result$templates)," explicit input templates."),
       tags$div(class="scope",.primer_mixer_export_scope),tags$p(limits),
       tags$section(class="report-section",tags$h2("Combination table"),
-        tags$p("Oligo sequences are shown 5′→3′ in their original/source chemistry; a differing normalized search sequence is disclosed. Measured span ranges summarize actual inward products across templates; they are not a shared alignment coordinate or a predicted PCR length."),
+        tags$p("Oligo sequences are shown 5′→3′ in their original/source chemistry; a differing normalized search sequence is disclosed. Encoded span ranges summarize inward products across templates. An annotated unknown-length assembly gap leaves physical length and platform fit unresolved."),
         if(nrow(result$pairs)) pair_table else tags$p("No forward × reverse combinations were selected.")),
       taxonomy_section,
       tags$section(class="report-section",tags$h2("Coordinate templates and source provenance"),

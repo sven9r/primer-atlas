@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "review_date": "2026-12-14",
+  "inventory": "coi-family-v1-8bff9461e4501607",
+  "origins": "20261119-coi-family-inventory-qa",
+  "rows": 2230,
+  "sha256": "4bb8933b06a10c35f8568fcbb5f4e5234ba799d779034a1f8cb2952a58a7cabb",
+  "inputs": {
+    "family_geography_sha256": "15c1f980db50674bacd53ccccfaed9a9476c6509c59342351f177a2a09c63f53",
+    "family_assignment_review_sha256": "192a4c98e394331142300dae382f67ba8afb4b2de37b1706f583ff6a42f912dc"
+  },
+  "references": {
+    "taxonomy": "https://www.ncbi.nlm.nih.gov/taxonomy",
+    "specimen_origins": "https://www.ncbi.nlm.nih.gov/genbank/",
+    "archive_metadata": "https://www.ebi.ac.uk/ena/portal/api/",
+    "gurten_supplement_5": "https://doi.org/10.3897/mbmg.10.183708.suppl5",
+    "gurten_supplement_8": "https://doi.org/10.3897/mbmg.10.183708.suppl8"
+  },
+  "scope": "Fixed November COI inventory. Verified counts cover assigned records only. Proposed family assignments and metadata-matched archive candidates remain outside those counts.",
+  "geography": "All origins within each family. Labels identify reported countries, territories or oceans. Point counts represent distinct reported pairs of coordinates."
+}

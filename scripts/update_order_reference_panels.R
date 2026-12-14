@@ -19,7 +19,8 @@ args <- c("scripts/build_coi_reference_panel.py", "--output-dir", panel_dir,
           "--target-total", target_total, "--minimum-per-group", minimum,
           "--growth", growth, "--release-id", release_id)
 previous_dir <- Sys.getenv("COI_PREVIOUS_PANEL_DIR", panel_dir)
-if (file.exists(file.path(previous_dir, "panel.fasta"))) {
+has_previous <- file.exists(file.path(previous_dir, "panel.fasta"))
+if (has_previous) {
   args <- c(args, "--previous-dir", previous_dir)
 } else if (dir.exists("data/primerminer/raw")) {
   args <- c(args, "--legacy-raw-dir", "data/primerminer/raw")
@@ -67,6 +68,19 @@ if (!use_existing) {
   if (is.null(runtime$version) || is.null(runtime$requests)) stop("Invalid COI Python preflight response")
   message("COI Python preflight: Python ", runtime$version, "; requests ", runtime$requests,
           "; executable ", runtime$executable)
+  family_coverage_dir <- Sys.getenv("COI_FAMILY_COVERAGE_DIR", "")
+  if (!nzchar(family_coverage_dir) && has_previous) {
+    source("R/coi_family_inventory.R")
+    family_source <- coi_family_source_dir(root)
+    if (file.exists(file.path(family_source, "source.json"))) {
+      family_coverage_dir <- tempfile("coi_previous_coverage_")
+      coi_family_inventory_command("build", family_source, previous_dir, family_coverage_dir,
+                                   root, python = python, env = python_env)
+    } else if (nzchar(Sys.getenv("COI_FAMILY_TAXONOMY_DIR", ""))) {
+      stop("Configured COI family taxonomy directory lacks source.json")
+    }
+  }
+  if (nzchar(family_coverage_dir)) args <- c(args, "--family-coverage-dir", family_coverage_dir)
   status <- system2(python, vapply(as.character(args), shQuote, character(1)), env = python_env)
   if (status != 0L) stop("Feature-aware COI acquisition failed; existing retained inputs were not replaced")
 }

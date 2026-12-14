@@ -5,6 +5,73 @@ same `id` as their counterparts in `patchnotes.json`. A patchnote distinguishes
 repository changes from external deployment actions so that prepared code is
 not mistaken for a completed release.
 
+## 2026-12-14 — Map downloads and dated coverage views
+
+**ID** `2026-12-14-map-downloads-coverage`
+
+**Status** Application bundle. Data release pointers remain unchanged.
+
+- Export the current map and comparison as editable SVG, CSV or printable
+  HTML. Export the heatmap, mixer and fungal atlas from their graphics.
+- Distinguish the saved session report, incomplete reference records and
+  reported experimental outcomes. Preserve both BeePrime source totals.
+- Include a dated specimen map, aquatic inventory and family review using
+  verified public metadata. The [guide](docs/coverage-and-exports.md)
+  documents coverage, provenance and limitations.
+
+## 2026-12-14 — Combined local preview
+
+**ID** `2026-12-14-combined-local-preview`
+
+**Status** Local preview.
+
+- Bring together the map, COI mismatch heatmap, temperature search, regional
+  lineage comparisons, pilot and standalone fungal alignment downloads.
+- Open the PR2 catalog from the 18S shortcut. Restore the fungal Detailed map
+  and show the SVG and HTML table export directly below the combination in
+  Evidence. Identify when COI alignment downloads are unavailable.
+- Separate the fixed regional pilot from live filters, verify its summaries
+  and guard empty reference tables and downloads.
+- Add the [offline coverage report](scripts/report_coi_coverage.py) and
+  retain MAFFT logs with monthly QA evidence.
+
+## 2026-11-20 — Madagascar regional primer pilot
+
+**ID** `2026-11-20-madagascar-regional-pilot`
+
+**Status** Local preview.
+
+Compare three COI assays across four matched Lepidoptera families from Madagascar and Finland. The Primer pilot tab reports binding-site availability and compares mismatch scores on specimens scorable for every assay. [Pilot methods](docs/madagascar-coi-primer-pilot.md)
+
+## 2026-11-04 — Primer comparison and fit in one workspace
+
+**ID:** `2026-11-04-inline-primer-comparison`
+
+**Status:** Local preview.
+
+- Restore the published COI map as the default for that marker. Compare all
+  selected assays on one ruler with both length measurements, citation links
+  and click-to-pin details.
+- Put the chart above the catalog and metrics. Keep length, sort and pair
+  selection beside the map on desktop and under Filters in narrow views.
+- Guide the same investigation through Overview, Compare and Evidence. Carry
+  selected COI assays or fungal primer combinations into the next stage.
+- Show selected products on a shared reference ruler in Compare, with product
+  length and bases between primer sites beside each pair.
+- Fold out measurements and linked sources beside both main maps and in
+  Compare. Label BR5 with its published B and ArR5 oligos.
+- Select or reverse-complement an oligo on the annotated map, then compare up
+  to 25 combinations in one table. Open the detailed fungal map when needed.
+- Distinguish raw coordinate-template length from counts across the evaluation
+  cohort. Filter by length, including the 452–500 bp Illumina band, and retain
+  every requested combination in the evidence package.
+- Show fit and source records for the selected pair in Evidence. Put the
+  published reference panels in the top-level Taxonomic fit tab, with their
+  methods, versions and denominators.
+- Default fungal rDNA to a bounded ITS window, use the existing corrected ITS2
+  orientation, and offer a 25-combination example that spans all three
+  platform length tiers on the default coordinate template.
+
 ## 2026-10-31 — Shared marker exploration and taxonomic fit
 
 **ID:** `2026-10-31-shared-explorer-animal-fit`

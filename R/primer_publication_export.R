@@ -21,6 +21,7 @@
   codes<-strsplit(reason," | ",fixed=TRUE)[[1L]]
   labels<-c(no_map="No verified product on this reference",no_verified_product_on_reference="No verified product on this reference",
     length="Outside selected length",length_filter="Outside selected length",platform="Outside platform length",platform_filter="Outside platform length",
+    unknown_source_gap="Unknown physical length across an annotated source gap",
     evidence="Outside selected evidence category",evidence_filter="Outside selected evidence category",region_filter="Outside selected region",
     region_or_focus="Outside selected region or focus",not_in_current_figure_selection="Outside current figure selection")
   paste(vapply(codes,function(code) if(code %in% names(labels)) unname(labels[code]) else gsub("_"," ",code,fixed=TRUE),character(1)),collapse="; ")
@@ -181,11 +182,16 @@ primer_publication_context <- function(overview, selected_pair_ids=NULL, referen
       if(reason=="not_in_current_figure_selection" && nzchar(.pub_text(filters$region)) && toupper(.pub_text(filters$region))!="ALL") reason<-"region_or_focus"
     }
     ambiguous <- if(exact && !is.null(reference_sequence)) nchar(gsub("[ACGT]","",substr(reference_sequence,start,end))) else NA_real_
+    length_status <- if(exact) .pub_field(row,"length_status","encoded_span") else "unavailable"
     geometry_rows[[i]]<-data.frame(selection_row=i,figure_row=if(included) match(id,figure_ids) else NA_integer_,pair_id=id,
       pair_label=.pub_field(row,"pair_label",id),forward_primer=.pub_field(f,"primer_name",.pub_field(row,"forward_primer")),reverse_primer=.pub_field(r,"primer_name",.pub_field(row,"reverse_primer")),
       forward_oligo_5to3=fseq,reverse_oligo_5to3=rseq,forward_length_bp=flen,reverse_length_bp=rlen,
       forward_start=fs,forward_end=fe,reverse_start=rs,reverse_end=re,product_start=start,product_end=end,
       product_including_primers_bp=bp,product_excluding_primers_bp=internal,n_ambiguous_product_bases=ambiguous,
+      physical_product_bp=if(length_status=="unknown_source_gap") NA_real_ else bp,
+      length_status=length_status,source_gap_intervals=.pub_field(row,"source_gap_intervals"),
+      source_gap_url=.pub_field(row,"source_gap_url"),source_gap_archive=.pub_field(row,"source_gap_archive"),
+      source_gap_sha256=.pub_field(row,"source_gap_sha256"),
       coordinate_basis="1-based inclusive encoded raw-template bases",reference_accession=reference,reference_length_bp=size,ncbi_snapshot_id=version,
       ncbi_snapshot_references=if(is.data.frame(overview$summary)) .pub_number(overview$summary,"n_panel") else NA_real_,
       ncbi_selected_references=.pub_number(row,"n_panel"),ncbi_exact_products=.pub_number(row,"n_scorable"),
@@ -408,6 +414,8 @@ primer_publication_export <- function(context) {
     nrow(geometry),"requested combinations;",length(context$figure_pair_ids),"measured product rows in the figure.",
     if(length(ncbi_total)==1L) paste("The NCBI snapshot contains",.pub_count(ncbi_total),"reference templates; geometry uses the named template.") else "",
     "The axis uses 1-based encoded raw-template bp; forward and reverse oligos are reported 5′–3′.",lengths,
+    if(any(geometry$length_status=="unknown_source_gap"))
+      "Products crossing an annotated source gap have an encoded span and unresolved physical length and platform fit." else "",
     "The internal span excludes both primer-binding lengths. Gene/region annotations:",annotation_text,
     if(nzchar(context$broad_version_id)) paste("Taxonomic counts use the separate UNITE ITS panel",context$broad_version_id,
       if(length(broad_total)==1L) paste("with",.pub_count(broad_total),"selected references per combination.") else "and the selected taxon denominators shown in the table.") else "UNITE taxonomic evidence was not supplied.",
@@ -466,7 +474,9 @@ primer_publication_html <- function(export) {
     }
     cells<-c(paste0(if(is.na(row$figure_row)) "—" else row$figure_row," · ",escape(row$pair_label)),
       oligo_cell("forward"),oligo_cell("reverse"),
-      paste0(number(row$product_including_primers_bp)," / ",number(row$product_excluding_primers_bp)),
+      paste0(number(row$product_including_primers_bp)," / ",number(row$product_excluding_primers_bp),
+        if(identical(row$length_status,"unknown_source_gap"))
+          "<br><small>Encoded span. Physical length unresolved.</small>" else ""),
       paste0(escape(row$reference_accession),"<br><small>",escape(row$ncbi_snapshot_id),"</small>"),
       paste0(escape(row$taxon),"<br><small>",escape(row$taxonomic_rank)," · ",escape(row$parent_path),"</small>"),
       if(is.na(row$unite_exact_products)) "Unavailable" else paste0(number(row$unite_exact_products)," / ",number(row$unite_selected_references)),

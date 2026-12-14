@@ -24,6 +24,8 @@ import time
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
+from fetch_coi_family_taxonomy import GROUP_ROOTS
+
 ROOT = Path(__file__).resolve().parents[1]
 CLIENT = ROOT / "vendor/ncbi_entrez/ncbi_entrez.py"
 SCRIPT_SHA256 = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
@@ -35,7 +37,9 @@ FIELDS = ("marker_id", "target_group", "accession", "entrez_uid", "taxid", "orga
           "feature_start", "feature_end", "feature_strand", "feature_boundary_state", "marker_length_bp",
           "source_sha256", "source_file", "source_acquired_at_utc", "previous_run_manifest_sha256",
           "baseline_source", "original_raw_bytes_available", "published_release_id",
-          "published_artifact_url", "published_artifact_sha256")
+          "published_artifact_url", "published_artifact_sha256", "order_taxid", "family_taxid")
+FAMILY_GAP_SEARCHES_PER_GROUP = 3
+FAMILY_GAP_SEARCH_LIMIT = 24
 REQUEST_DELAYS = (0.4, 2, 4, 8, 16, 32)
 _RUNTIME_REPORTED = False
 
@@ -308,9 +312,12 @@ def taxonomy_rows(document):
         nodes = list(taxon.findall("./LineageEx/Taxon")) + [taxon]
         row = dict(taxid=taxid, organism=taxon.findtext("ScientificName", ""), taxonomy_status="resolved")
         for rank in ("order", "family", "genus", "species"):
-            values = [node.findtext("ScientificName", "") for node in nodes if node.findtext("Rank") == rank]
-            row[rank] = values[0] if len(values) == 1 else ""
+            matches = [node for node in nodes if node.findtext("Rank") == rank]
+            row[rank] = matches[0].findtext("ScientificName", "") if len(matches) == 1 else ""
+            if rank in ("order", "family"):
+                row[rank + "_taxid"] = matches[0].findtext("TaxId", "") if len(matches) == 1 else ""
         row["lineage_names"] = [node.findtext("ScientificName", "") for node in nodes]
+        row["lineage_taxids"] = [node.findtext("TaxId", "") for node in nodes]
         result[taxid] = row
     return result
 
@@ -341,6 +348,86 @@ def diverse_selection(rows, number):
                 break
             selected.append(queue.popleft())
         queues = [queue for queue in queues if queue]
+    return selected
+
+
+def load_family_priorities(directory, previous_dir, groups):
+    directory = Path(directory)
+    manifest_path = directory / "manifest.json"
+    families_path = directory / "families.csv"
+    manifest = json.loads(manifest_path.read_text())
+    previous_run = Path(previous_dir) / "run_manifest.json"
+    if (manifest.get("marker_id") != "COI"
+            or manifest.get("panel_run_manifest_sha256") != file_hash(previous_run)):
+        raise ValueError("COI family coverage must describe the exact previous acquisition run")
+    artifact = manifest.get("artifacts", {}).get(families_path.name, {})
+    if artifact.get("path") != families_path.name or artifact.get("sha256") != file_hash(families_path):
+        raise ValueError("COI family coverage scientific input checksum failed")
+    sparse_below = manifest.get("sparse_below")
+    if type(sparse_below) is not int or sparse_below < 2:
+        raise ValueError("COI family coverage lacks a valid sparse threshold")
+    gaps = {group: {} for group in groups}
+    seen = set()
+    for row in read_csv(families_path):
+        if row["disposition"] != "included":
+            continue
+        group = row["display_group"]
+        key = (row["order_taxid"], row["family_taxid"])
+        count = int(row["verified_records"])
+        expected_status = "zero_verified" if count == 0 else "sparse" if count < sparse_below else "represented"
+        if (group not in gaps or any(not re.fullmatch(r"[1-9][0-9]*", taxid) for taxid in key)
+                or key[1] in seen or count < 0 or count > int(row["retained_records"])
+                or row["coverage_status"] != expected_status):
+            raise ValueError("COI family coverage contains invalid family identities or counts")
+        seen.add(key[1])
+        if count < sparse_below:
+            gaps[group][key] = count
+    return gaps, sparse_below, [manifest_path, families_path]
+
+
+def archive_family_priorities(paths, output, sparse_below):
+    if not paths:
+        return None
+    provenance = dict(sparse_below=sparse_below, max_family_queries_per_group=FAMILY_GAP_SEARCHES_PER_GROUP,
+                      candidate_limit_per_query=FAMILY_GAP_SEARCH_LIMIT, artifacts={})
+    for path in paths:
+        checksum = file_hash(path)
+        archived = output / "raw" / "content" / f"{checksum}{path.suffix}"
+        archived.parent.mkdir(parents=True, exist_ok=True)
+        if not archived.exists():
+            shutil.copy2(path, archived)
+        if file_hash(archived) != checksum:
+            raise ValueError("COI family coverage archive checksum failed")
+        provenance["artifacts"][path.name] = dict(sha256=checksum, path=str(archived.relative_to(output)))
+    return provenance
+
+
+def family_key(row):
+    return row["order_taxid"], row["family_taxid"]
+
+
+def gap_order(counts, release_id):
+    return sorted(counts, key=lambda key: (counts[key], digest(release_id + ":" + key[1])))
+
+
+def gap_selection(rows, gaps, sparse_below, number, release_id):
+    # Fill one accession at a time in the least-covered family. Once its
+    # verified count reaches the sparse threshold, leave it to the broad pool.
+    buckets = collections.defaultdict(list)
+    for row in rows:
+        key = family_key(row)
+        if key in gaps:
+            buckets[key].append(row)
+    queues = {key: collections.deque(diverse_selection(bins, len(bins))) for key, bins in buckets.items()}
+    counts = {key: gaps[key] for key in queues}
+    selected = []
+    while queues and len(selected) < number:
+        key = gap_order(counts, release_id)[0]
+        selected.append(queues[key].popleft())
+        counts[key] += 1
+        if counts[key] >= sparse_below or not queues[key]:
+            del queues[key]
+            del counts[key]
     return selected
 
 
@@ -391,6 +478,9 @@ def verify_retained_marker_qc(records, metadata, output):
                 raise RuntimeError("Retained taxonomy source checksum failed: " + accession)
             taxon_cache[taxon_hash] = taxonomy_rows(ET.parse(taxonomy_path).getroot())
         taxon = taxon_cache.get(taxon_hash, {}).get(row.get("taxid"), {})
+        for rank in ("order", "family"):
+            if not row.get(rank + "_taxid") and rank in taxon and taxon[rank] == row.get(rank):
+                row[rank + "_taxid"] = taxon[rank + "_taxid"]
         feature, reason = extract_coi(node)
         if row["target_group"] not in taxon.get("lineage_names", []):
             row["qc_status"] = "retained_taxonomy_membership_unresolved"
@@ -427,14 +517,24 @@ def archive_legacy(directory, output, groups):
 
 def run(args):
     output = Path(args.output_dir).resolve()
-    output.mkdir(parents=True, exist_ok=True)
     group_rows = [row for row in read_csv(args.groups_file) if row["order"] != "Bivalvia"]
     groups = [row["order"] for row in group_rows]
+    unsupported = set(groups) - GROUP_ROOTS.keys()
+    if unsupported:
+        raise ValueError("COI groups lack confirmed NCBI clade TaxIds: " + ", ".join(sorted(unsupported)))
+    root_taxids = {group: str(GROUP_ROOTS[group]) for group in groups}
+    gaps, sparse_below, coverage_paths = {group: {} for group in groups}, 0, []
+    if getattr(args, "family_coverage_dir", None):
+        if not args.previous_dir:
+            raise ValueError("COI family coverage requires a previous acquisition directory")
+        gaps, sparse_below, coverage_paths = load_family_priorities(args.family_coverage_dir, args.previous_dir, groups)
+    output.mkdir(parents=True, exist_ok=True)
     built_at = utc_now()
     records, metadata, previous_hash = {}, {}, ""
     if args.previous_dir:
         records, metadata, previous_hash = import_previous(Path(args.previous_dir), output)
         verify_retained_marker_qc(records, metadata, output)
+    family_provenance = archive_family_priorities(coverage_paths, output, sparse_below)
     legacy, legacy_files = archive_legacy(Path(args.legacy_raw_dir), output, groups) if args.legacy_raw_dir else ({}, [])
     if args.previous_dir:
         previous_manifest = json.loads((Path(args.previous_dir) / "run_manifest.json").read_text())
@@ -501,7 +601,8 @@ def run(args):
                     continue
                 feature, status = extract_coi(record)
                 taxon = taxonomy_cache.get(taxid, {})
-                membership = group in taxon.get("lineage_names", [])
+                membership = (group in taxon.get("lineage_names", []) if mandatory
+                              else root_taxids[group] in taxon.get("lineage_taxids", []))
                 if not membership and not mandatory:
                     rejections.append(dict(target_group=group, accession=accession, reason="taxonomy_membership_unresolved", source_sha256=response_hash))
                     continue
@@ -550,7 +651,7 @@ def run(args):
                            previous_run_manifest_sha256=previous_hash,
                            baseline_source=prior.get("baseline_source") or ("published release accession recovery" if mandatory else "new NCBI annotated COI feature"),
                            original_raw_bytes_available=original_available)
-                for rank in ("order", "family", "genus", "species"):
+                for rank in ("order", "family", "genus", "species", "order_taxid", "family_taxid"):
                     row[rank] = taxon.get(rank, "")
                 if feature is not None:
                     row.update({key: value for key, value in feature.items() if key != "sequence"})
@@ -562,6 +663,16 @@ def run(args):
                 candidates.append(row)
             print(f"{group}: recovered/fetched {min(start + 100, len(ids))}/{len(ids)} records; accepted candidates={len(candidates)}", flush=True)
         return candidates
+
+    def discover(group, term, limit, strategy, **provenance):
+        path = request("esearch", dict(db="nuccore", term=term, retmode="json", retmax=limit, idtype="acc"),
+                       output, args.offline, args.refresh)
+        search = json.loads(path.read_text())["esearchresult"]
+        audit = dict(target_group=group, strategy=strategy, query=term, available_query_records=int(search["count"]),
+                     fetched_candidate_limit=limit, source_sha256=file_hash(path),
+                     source_file=str(path.relative_to(output)), **provenance)
+        searches.append(audit)
+        return search.get("idlist", []), audit
 
     # Recover every previously published identity before searching for additions.
     for group in groups:
@@ -581,24 +692,39 @@ def run(args):
         previous_n = counts[group]
         retained = [row for row in metadata.values() if row["target_group"] == group]
         requested = max(0, targets[group] - len(retained))
-        query = group + QUERY_SUFFIX
-        candidate_limit = max(2000, targets[group] * 3)
-        path = request("esearch", dict(db="nuccore", term=query, retmode="json", retmax=candidate_limit, idtype="acc"),
-                       output, args.offline, args.refresh)
-        search = json.loads(path.read_text())["esearchresult"]
-        existing_accessions = set(metadata)
-        uids = [uid for uid in search.get("idlist", []) if uid not in existing_accessions]
-        search_row = dict(target_group=group, query=query, available_query_records=int(search["count"]),
-                          fetched_candidate_limit=candidate_limit, source_sha256=file_hash(path),
-                          source_file=str(path.relative_to(output)))
-        searches.append(search_row)
-        pool, consumed = [], 0
-        while len(pool) < requested and consumed < len(uids):
-            batch_size = max(100, math.ceil((requested - len(pool)) * 1.25))
+        group_gaps = gaps[group]
+        pool, gap_searches, examined = [], [], set(metadata)
+        if requested:
+            for key in gap_order(group_gaps, args.release_id)[:FAMILY_GAP_SEARCHES_PER_GROUP]:
+                order_id, family_id = key
+                ids, audit = discover(group, "txid" + family_id + QUERY_SUFFIX, FAMILY_GAP_SEARCH_LIMIT, "family_gap",
+                                      order_taxid=order_id, family_taxid=family_id, prior_verified_records=group_gaps[key])
+                batch = list(dict.fromkeys(value for value in ids[:FAMILY_GAP_SEARCH_LIMIT] if value not in examined))
+                found = acquire(batch, group)
+                examined.update(batch)
+                pool.extend(found)
+                audit["candidate_records_examined"] = len(batch)
+                matches = {row["accession"] for row in found if family_key(row) == key}
+                audit["eligible_records_in_requested_family"] = len(matches)
+                gap_searches.append((audit, matches))
+        gap_capacity = len(gap_selection(pool, group_gaps, sparse_below, requested, args.release_id))
+        uids, search = discover(group, group + QUERY_SUFFIX, max(2000, targets[group] * 3), "group_pool")
+        uids = list(dict.fromkeys(uid for uid in uids if uid not in examined))
+        broad_pool, consumed = [], 0
+        while len(broad_pool) + gap_capacity < requested and consumed < len(uids):
+            batch_size = max(100, math.ceil((requested - len(broad_pool) - gap_capacity) * 1.25))
             batch = uids[consumed:consumed + batch_size]
-            pool.extend(acquire(batch, group))
+            broad_pool.extend(acquire(batch, group))
             consumed += len(batch)
-        chosen = diverse_selection(pool, requested)
+        search["candidate_records_examined"] = consumed
+        pool.extend(broad_pool)
+        gap_chosen = gap_selection(pool, group_gaps, sparse_below, requested, args.release_id)
+        gap_ids = {row["accession"] for row in gap_chosen}
+        remaining = [row for row in pool if row["accession"] not in gap_ids]
+        chosen = gap_chosen + diverse_selection(remaining, requested - len(gap_chosen))
+        chosen_ids = {row["accession"] for row in chosen}
+        for audit, matches in gap_searches:
+            audit["selected_additions_in_requested_family"] = len(chosen_ids & matches)
         for row in chosen:
             sequence = row.pop("_sequence")
             records[row["accession"]] = (row["header"], sequence)
@@ -610,8 +736,9 @@ def run(args):
                        minimum_per_group=args.minimum_per_group, target_met=after >= targets[group],
                        minimum_met=verified >= args.minimum_per_group, verified_target=verified_targets[group],
                        verified_target_met=verified >= verified_targets[group],
-                       available_query_records=int(search["count"]),
-                       candidate_records_examined=consumed,
+                       available_query_records=search["available_query_records"],
+                       candidate_records_examined=consumed + sum(audit["candidate_records_examined"] for audit, _ in gap_searches),
+                       family_gap_searches=len(gap_searches), family_gap_additions=len(gap_chosen),
                        target_shortfall_reason="" if after >= targets[group] else "bounded candidates exhausted before target; query counts are pre-QC",
                        release_id=args.release_id))
         print(f"{group}: retained={after}, target={targets[group]}, verified marker records={verified}", flush=True)
@@ -629,12 +756,15 @@ def run(args):
                     retained_count=len(rows), verified_marker_count=sum(row["qc_status"].startswith("verified") for row in rows),
                     published_baseline_count=len(published), archived_legacy_records=sum(row["records"] for row in legacy_files),
                     archived_legacy_active_records=sum(row["records"] for row in legacy_files if row.get("active_group")),
-                    groups=groups, targets=targets, searches=searches, legacy_archives=legacy_files, artifacts=artifacts,
+                    groups=groups, group_taxonomy_root_taxids=root_taxids, targets=targets, searches=searches,
+                    legacy_archives=legacy_files, artifacts=artifacts,
                     source_client_sha256=file_hash(CLIENT), acquisition_code_sha256=SCRIPT_SHA256,
                     limitations=["Query counts precede marker-feature and taxonomy QC.",
                                  "A retained COI fragment does not establish either primer binding site.",
                                  "Public accession recoveries cannot prove unavailable original raw-file byte identity.",
-                                 "Sampling balances target groups and source organism labels within a bounded cached search; it is not random or exhaustive."])
+                                 "Sampling uses bounded searches with order/family priorities when supplied and balances source organism labels. Unsuccessful gap queries do not establish taxon absence from GenBank."])
+    if family_provenance is not None:
+        manifest["family_prioritization"] = family_provenance
     (output / "run_manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     if any(not row["target_met"] or not row["verified_target_met"] for row in qa):
         raise RuntimeError("One or more groups did not meet the retained target; inspect growth_qa.csv")
@@ -648,6 +778,7 @@ def main():
     parser.add_argument("--previous-dir")
     parser.add_argument("--legacy-raw-dir")
     parser.add_argument("--published-baseline")
+    parser.add_argument("--family-coverage-dir", help="Validated family inventory for the exact previous acquisition run")
     parser.add_argument("--target-total", type=int, default=10000)
     parser.add_argument("--minimum-per-group", type=int, default=100)
     parser.add_argument("--growth", type=float, default=0.01)

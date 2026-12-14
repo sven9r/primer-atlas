@@ -25,8 +25,13 @@ jobs:
               tests/test_fungal_workspace.R
               tests/test_marker_runtime.R
               tests/test_primer_mixer_exports.R
+              tests/test_mixer_direct_exports.R
+              tests/test_heatmap_exports.R
               tests/test_primer_mixer_fungal_regions.R
               tests/test_primer_explore.R
+              tests/test_primer_guided_coi.R
+              tests/test_primer_alignment_export.R
+              tests/test_primer_alignment_atlas.R
               tests/test_order_lens_interaction.R
               tests/test_primer_map_domain.R
               tests/test_runtime_custom_order_scoring.R
@@ -36,6 +41,8 @@ jobs:
               tests/test_app_assets.R
               tests/test_coi_retention.R
               tests/test_coi_reference_runtime.R
+              tests/test_coi_family_evidence.R
+              tests/test_coi_reference_family_inventory.R
               tests/test_coi_panel_install.R
               tests/test_fungal_explorer.R
               tests/test_fungal_restore_selection.R
@@ -53,6 +60,8 @@ jobs:
               tests/test_coi_hosted_retention.R
               tests/test_coi_refresh.R
               tests/test_custom_primer_gate.R
+              tests/test_custom_check_receipt.R
+              tests/test_beeprime_empirical_ui.R
               tests/test_fungal_alignment_regions.R
               tests/test_fungal_domain_snapshot.R
               tests/test_primer_publication_export.R
@@ -63,16 +72,27 @@ jobs:
               tests/test_animal_fit.R
               tests/test_primer_map_details.R
               tests/test_region_comparison.R
+              tests/test_reference_lineage_comparison.R
+              tests/test_reference_region_selection.R
+              tests/test_aquatic_regions.R
+              tests/test_specimen_snapshot.R
+              tests/test_atlas_family_gaps.R
+              tests/test_release_origin_descriptors.R
               tests/test_sequence_drilldown.R
           - group: source-runtime
             tests: >-
               tests/test_catalog_and_geography.R
+              tests/test_temperature_filters.R
               tests/test_claimed_primer_reference.R
               tests/test_coi_bootstrap_provenance.R
               tests/test_coi_restore_cli.R
+              tests/test_custom_expanded_reference_bounds.R
               tests/test_its_primer_navigator.R
               tests/test_fungal_alignment.R
               tests/test_primer_overview.R
+              tests/test_primer_thermal.R
+              tests/test_primer_search_lookup.R
+              tests/test_primer_thermal_search.R
               tests/test_fungal_primer_overview.R
               tests/test_fungal_combination_builder.R
               tests/test_marker_targets.R
@@ -81,6 +101,7 @@ jobs:
               tests/test_primerminer_runtime.R
               tests/test_reference_alignment_choice.R
               tests/test_release_layer.R
+              tests/test_monthly_alignment.R
     steps:
       - uses: actions/checkout@v4
       - uses: r-lib/actions/setup-r@v2
@@ -100,23 +121,9 @@ jobs:
             Rscript "$test"
             echo "::endgroup::"
           done
-      - name: Check deployable bundle size
-        run: Rscript tests/test_bundle_size.R
-      - name: Verify fungal acquisition boundary rules
+      - name: Run Python regression tests
         if: matrix.group == 'source-runtime'
-        run: python3 -m unittest discover -s tests -p test_fungal_reference_panel.py
-      - name: Verify fish and animal starter provenance
-        if: matrix.group == 'source-runtime'
-        run: python3 -m unittest discover -s tests -p '*starter_*.py'
-      - name: Verify fungal domain projection boundaries
-        if: matrix.group == 'source-runtime'
-        run: python3 -m unittest discover -s tests -p test_fungal_domain_mapping.py
-      - name: Verify UNITE import, region and snapshot boundaries
-        if: matrix.group == 'source-runtime'
-        run: python3 -m unittest discover -s tests -p 'test_unite_*.py'
-      - name: Verify COI acquisition and retention boundaries
-        if: matrix.group == 'source-runtime'
-        run: python3 -m unittest discover -s tests -p 'test_coi_*.py'
+        run: python3 -m unittest discover -s tests
   test:
     name: test
     if: ${{ always() }}

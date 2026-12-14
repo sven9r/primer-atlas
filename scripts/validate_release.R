@@ -6,6 +6,7 @@ suppressPackageStartupMessages({library(jsonlite); library(digest); library(nano
 source("R/functions.R")
 source("R/data_layer.R")
 source("R/coi_retention.R")
+source("R/coi_family_inventory.R")
 source("R/coi_scoring.R")
 
 marker_id <- commandArgs(trailingOnly = TRUE)[1]
@@ -18,7 +19,7 @@ if (!nzchar(release_id)) {
 manifest_path <- file.path("data", "releases", marker_id, release_id, "manifest.json")
 stopifnot(file.exists(manifest_path))
 manifest <- read_json(manifest_path, simplifyVector = FALSE)
-stopifnot(manifest$schema_version == "1.0.0", manifest$marker_id == marker_id)
+stopifnot(manifest$schema_version == "1.0.0", manifest$marker_id == marker_id, identical(manifest$release_version, release_id))
 
 pairs <- read.csv("data/catalog/primer_pairs.csv", stringsAsFactors = FALSE)
 links <- read.csv("data/catalog/pair_oligos.csv", stringsAsFactors = FALSE)
@@ -128,6 +129,8 @@ previous_state <- tryCatch(atlas_read_manifest(marker_id, root,
 if (!is.null(previous_state)) {
   previous <- previous_state$manifest
   for (name in intersect(names(manifest$artifacts), names(previous$artifacts))) {
+    # Taxonomic revisions may change the scope's family and lineage counts.
+    if (startsWith(name, "coi_family_inventory_")) next
     old_rows <- previous$artifacts[[name]]$rows
     new_rows <- manifest$artifacts[[name]]$rows
     stopifnot(new_rows >= 0.90 * old_rows)
@@ -182,6 +185,19 @@ if (marker_id == "COI") {
     all(growth_qa$verified_marker_records >= 100L),
     sum(growth_qa$verified_marker_records) >= 10000L
   )
+  coi_family_validate_release_inventory(manifest, dirname(manifest_path), checked$records, growth_qa, root,
+    required = TRUE)
+  stopifnot(identical(state$artifacts$panel_run_manifest$sha256,
+    atlas_sha256("data/derived/coi_reference_panel/run_manifest.json")))
+  staged_records <- read.csv(state$artifacts$records$local_path, colClasses = "character")
+  for (field in c("accession", "target_group", "sequence_sha256", "header_sha256")) {
+    stopifnot(identical(staged_records[[field]], checked$records[[field]]))
+  }
+  stopifnot(identical(state$artifacts$ledger$sha256,
+    atlas_sha256("data/provenance/coi_reference_accession_ledger.csv")))
+  args <- c("scripts/coi_release_sidecar.py", "verify", manifest_path, release_id,
+    Sys.getenv("ATLAS_DATA_BASE_URL", "https://data.example.invalid/primer-atlas"))
+  if (system2("python3", vapply(args, shQuote, character(1))) != 0L) stop("COI geography validation failed")
   ledger <- checked$ledger
   panel_taxonomy <- read.csv(state$artifacts$panel_taxonomy$local_path, stringsAsFactors = FALSE)
   stopifnot(!anyDuplicated(panel_taxonomy$accession), setequal(panel_taxonomy$accession, ledger$accession))

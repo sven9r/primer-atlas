@@ -147,9 +147,17 @@ jobs:
             Rscript scripts/update_order_reference_panels.R
           fi
       - name: Align complete retained COI panel
+        id: align
         if: ${{ matrix.marker == 'COI' }}
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
+          mkdir -p logs/monthly
+          exec > >(tee logs/monthly/alignment.log) 2>&1
+          echo "release=$RELEASE_ID commit=$GITHUB_SHA runner=$ImageOS"
+          command -v mafft vsearch
+          mafft --version
+          vsearch --version
+          df -h .
           EVALUATION_MODE=full Rscript scripts/build_22_group_alignments.R
       - name: Score complete retained COI panel
         if: ${{ matrix.marker == 'COI' }}
@@ -170,11 +178,14 @@ jobs:
           Rscript scripts/build_claimed_primer_scores.R
           N_GEO_RECORDS=5000 Rscript scripts/fetch_reference_geography.R
       - name: Package immutable marker release
+        id: package
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           Rscript scripts/build_release.R "$MARKER_ID"
       - name: Hard release gates
+        id: gates
         run: |
+          sha256sum "data/releases/$MARKER_ID/$RELEASE_ID/manifest.json" > "$RUNNER_TEMP/validated.sha256"
           Rscript scripts/validate_release.R "$MARKER_ID"
           if [ "$MARKER_ID" = COI ]; then
             Rscript scripts/verify_coi_reference_runtime.R
@@ -187,19 +198,33 @@ jobs:
             Rscript tests/test_primerminer_runtime.R
             Rscript -e 'source("app.R", local=new.env()); message("Application startup passed")'
           fi
+          sha256sum --check "$RUNNER_TEMP/validated.sha256"
       - name: Publish immutable R2 release and verify public read-back
+        id: publish
+        env:
+          VALIDATED_CHECKSUM: ${{ runner.temp }}/validated.sha256
         run: bash scripts/publish_r2.sh
+      - name: Record release outcome
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+          PHASES: align=${{ steps.align.outcome }} package=${{ steps.package.outcome }} gates=${{ steps.gates.outcome }} publish=${{ steps.publish.outcome }}
+        run: |
+          mkdir -p logs/monthly
+          printf 'release=%s\ncommit=%s\nresult=%s\n%s\n' "$RELEASE_ID" "$GITHUB_SHA" "$RESULT" "$PHASES" > logs/monthly/outcome.txt
       - name: Upload QA evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: qa-${{ matrix.marker }}-${{ github.run_id }}
+          name: qa-${{ env.RELEASE_ID }}
           path: |
-            data/releases/${{ matrix.marker }}/
-            logs/coi_pre_promotion_*.json
+            logs/monthly/
+            data/releases/${{ matrix.marker }}/${{ env.RELEASE_ID }}/
+            logs/coi_pre_promotion_${{ env.RELEASE_ID }}.json
+            ${{ matrix.marker == 'COI' && 'data/primerminer/full_aligned_reference/*_mafft.log' || '' }}
       - name: Open failure issue
         if: failure()
         env: {GH_TOKEN: "${{ github.token }}"}
         run: |
           gh issue create --title "Monthly release failed: ${MARKER_ID} ${RELEASE_ID}" \
-            --body "Build, validation, or publication failed. Inspect latest.json and workflow logs to establish whether a pointer was promoted. Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
+            --body "Build, validation, or publication failed. Inspect qa-${RELEASE_ID}, latest.json and workflow logs to establish whether a pointer was promoted. Workflow run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"

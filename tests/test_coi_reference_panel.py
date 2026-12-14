@@ -3,24 +3,23 @@
 import argparse
 import csv
 import hashlib
-import importlib.util
 import io
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
 
-spec = importlib.util.spec_from_file_location("coi_builder", "scripts/build_coi_reference_panel.py")
-coi = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(coi)
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
+import build_coi_reference_panel as coi
 
 
 def record(accession="AB123456.1", sequence="ACGT" * 175, start=1, end=700,
            gene="COX1", product="cytochrome c oxidase subunit I", complement=False,
-           location=None, pseudo=False, duplicate=False, compound=False):
+           location=None, pseudo=False, duplicate=False, compound=False, taxid="1"):
     root = ET.Element("GBSeq")
     for name, value in (("accession-version", accession), ("sequence", sequence.lower()), ("organism", "Fixture organism")):
         ET.SubElement(root, "GBSeq_" + name).text = value
@@ -30,7 +29,7 @@ def record(accession="AB123456.1", sequence="ACGT" * 175, start=1, end=700,
     quals = ET.SubElement(source, "GBFeature_quals")
     qualifier = ET.SubElement(quals, "GBQualifier")
     ET.SubElement(qualifier, "GBQualifier_name").text = "db_xref"
-    ET.SubElement(qualifier, "GBQualifier_value").text = "taxon:1"
+    ET.SubElement(qualifier, "GBQualifier_value").text = f"taxon:{taxid}"
     for _ in range(2 if duplicate else 1):
         feature = ET.SubElement(table, "GBFeature")
         ET.SubElement(feature, "GBFeature_key").text = "CDS"
@@ -95,6 +94,7 @@ class FeatureTests(unittest.TestCase):
         document = ET.fromstring("<TaxaSet><Taxon><TaxId>1</TaxId><ScientificName>unclassified animal</ScientificName><Rank>no rank</Rank></Taxon></TaxaSet>")
         row = coi.taxonomy_rows(document)["1"]
         self.assertEqual(row["family"], "")
+        self.assertEqual(row["family_taxid"], "")
         self.assertEqual(row["species"], "")
 
 
@@ -105,6 +105,11 @@ class AcquisitionTests(unittest.TestCase):
         self.groups = self.root / "groups.csv"
         self.groups.write_text("order,environment_group\nAmphipoda,aquatic\n")
         self.documents = {name: record(accession=name) for name in ("AB123456.1", "AB123457.1", "AB123458.1", "AB123459.1")}
+        self.search_results = {}
+        self.search_terms = []
+        self.taxonomies = {"1": ("Fixture species", "", "")}
+        self.taxonomy_roots = {}
+        self.taxonomy_leaf_ranks = {}
 
     def tearDown(self):
         self.temp.cleanup()
@@ -122,9 +127,27 @@ class AcquisitionTests(unittest.TestCase):
         path = output / "raw" / "content" / (key + (".json" if endpoint == "esearch" else ".xml"))
         path.parent.mkdir(parents=True, exist_ok=True)
         if endpoint == "esearch":
-            path.write_text(json.dumps(dict(esearchresult=dict(count="4", idlist=list(self.documents)))))
+            term = params["term"].split("[", 1)[0]
+            self.search_terms.append(term)
+            ids = self.search_results.get(term, list(self.documents) if term == "Amphipoda" else [])
+            path.write_text(json.dumps(dict(esearchresult=dict(count=str(len(ids)), idlist=ids))))
         elif params["db"] == "taxonomy":
-            path.write_text("<TaxaSet><Taxon><TaxId>1</TaxId><ScientificName>Fixture species</ScientificName><Rank>species</Rank><LineageEx><Taxon><TaxId>2</TaxId><ScientificName>Amphipoda</ScientificName><Rank>order</Rank></Taxon></LineageEx></Taxon></TaxaSet>")
+            document = ET.Element("TaxaSet")
+            for taxid in params["id"].split(","):
+                species, family, family_id = self.taxonomies[taxid]
+                taxon = ET.SubElement(document, "Taxon")
+                rank = self.taxonomy_leaf_ranks.get(taxid, "species")
+                for element, value in [("TaxId", taxid), ("ScientificName", species), ("Rank", rank)]:
+                    ET.SubElement(taxon, element).text = value
+                lineage = ET.SubElement(taxon, "LineageEx")
+                ranks = [self.taxonomy_roots.get(taxid, ("6821", "Amphipoda", "order"))]
+                if family_id:
+                    ranks.append((family_id, family, "family"))
+                for rank_id, name, rank in ranks:
+                    node = ET.SubElement(lineage, "Taxon")
+                    for element, value in [("TaxId", rank_id), ("ScientificName", name), ("Rank", rank)]:
+                        ET.SubElement(node, element).text = value
+            path.write_bytes(ET.tostring(document))
         else:
             document = ET.Element("GBSet")
             for accession in params["id"].split(","):
@@ -157,6 +180,123 @@ class AcquisitionTests(unittest.TestCase):
         self.assertGreaterEqual(int(qa["retained_after"]), int(qa["target_retained"]))
         self.assertEqual(qa["verified_target_met"], "True")
         self.assertEqual(len(coi.read_fasta(first / "panel.fasta")), len(before))
+
+    def family_coverage(self, panel):
+        coverage = self.root / "coverage"
+        coverage.mkdir()
+        rows = [
+            ("Gammaridae", "36939", "included", 1, 1, "sparse"),
+            ("Cyamidae", "335535", "included", 1, 1, "sparse"),
+            ("Chiltoniidae", "578848", "included", 0, 0, "zero_verified"),
+            ("Scinidae", "472031", "included", 0, 0, "zero_verified"),
+            ("Phronimidae", "314081", "excluded", 0, 0, "excluded"),
+            ("Incertae sedis fixture", "90123456", "unresolved_scope", 0, 0, "unresolved_scope"),
+        ]
+        fields = ("family", "family_taxid", "disposition", "retained_records", "verified_records", "coverage_status")
+        path = coverage / "families.csv"
+        coi.write_csv(path, [dict(zip(fields, values), display_group="Amphipoda", order_taxid="6821") for values in rows],
+                      ("display_group", "order_taxid", *fields))
+        manifest = dict(marker_id="COI", panel_run_manifest_sha256=coi.file_hash(panel / "run_manifest.json"), sparse_below=3,
+                        artifacts={"families.csv": dict(path="families.csv", sha256=coi.file_hash(path))})
+        (coverage / "manifest.json").write_text(json.dumps(manifest))
+        return coverage
+
+    def test_gap_priority_keeps_old_versions_and_still_requires_marker_and_rank_qc(self):
+        first, second = self.root / "first", self.root / "second"
+        self.taxonomies.update({
+            "52639": ("Gammarus lacustris", "Gammaridae", "36939"),
+            "335537": ("Cyamus ovalis", "Cyamidae", "335535"),
+            "2283562": ("Scina curvidactyla", "Scinidae", "472031"),
+            "1050851": ("Austrochiltonia subtenuis", "Chiltoniidae", "578848"),
+        })
+        outgroup_id = "472282"
+        self.taxonomies[outgroup_id] = ("Phronima sedentaria", "Phronimidae", "314081")
+        self.documents = {
+            "AB123456.1": record(accession="AB123456.1", taxid="52639"),
+            "AB123457.1": record(accession="AB123457.1", taxid="335537"),
+        }
+        with patch.object(coi, "request", self.request):
+            coi.run(self.args(first))
+        before = coi.read_fasta(first / "panel.fasta")
+        before_metadata = {row["accession"]: row for row in coi.read_csv(first / "panel_manifest.csv")}
+        self.documents.update({
+            "AB123456.2": record(accession="AB123456.2", taxid="52639"),
+            "AB123458.1": record(accession="AB123458.1", taxid="2283562"),
+            "AB123459.1": record(accession="AB123459.1", taxid="1050851", pseudo=True),
+            "AB123460.1": record(accession="AB123460.1", taxid="335537"),
+            "AB123461.1": record(accession="AB123461.1", taxid=outgroup_id),
+            "AB123462.1": record(accession="AB123462.1"),
+        })
+        self.search_results = {
+            "Amphipoda": ["AB123456.2", "AB123460.1", "AB123461.1", "AB123462.1"],
+            "txid472031": ["AB123458.1"],
+            # This gap's query produces a false marker and a family mismatch.
+            "txid578848": ["AB123459.1", "AB123462.1"],
+        }
+        coverage = self.family_coverage(first)
+        with patch.object(coi, "request", self.request):
+            coi.run(self.args(second, previous_dir=str(first), family_coverage_dir=str(coverage),
+                              release_id="fixture-second", target_total=5))
+        after = coi.read_fasta(second / "panel.fasta")
+        self.assertEqual({key: after[key] for key in before}, before)
+        self.assertEqual(set(after) - set(before), {"AB123456.2", "AB123458.1", "AB123460.1"})
+        after_metadata = {row["accession"]: row for row in coi.read_csv(second / "panel_manifest.csv")}
+        self.assertEqual(after_metadata["AB123456.1"]["first_release_id"], before_metadata["AB123456.1"]["first_release_id"])
+        self.assertEqual(after_metadata["AB123458.1"]["family_taxid"], "472031")
+        self.assertEqual(after_metadata["AB123458.1"]["order_taxid"], "6821")
+        self.assertIn("txid472031", self.search_terms)
+        self.assertNotIn("txid314081", self.search_terms)
+        self.assertNotIn("txid90123456", self.search_terms)
+        rejection = coi.read_csv(second / "rejections.csv")
+        self.assertEqual([(row["accession"], row["reason"]) for row in rejection], [("AB123459.1", "annotated_pseudogene")])
+        manifest = json.loads((second / "run_manifest.json").read_text())
+        archive = manifest["family_prioritization"]["artifacts"]["families.csv"]
+        self.assertEqual(coi.file_hash(second / archive["path"]), coi.file_hash(coverage / "families.csv"))
+        targeted = {row["family_taxid"]: row for row in manifest["searches"] if row["strategy"] == "family_gap"}
+        self.assertEqual(targeted["472031"]["selected_additions_in_requested_family"], 1)
+        self.assertEqual(targeted["578848"]["eligible_records_in_requested_family"], 0)
+        self.assertEqual(coi.read_csv(second / "growth_qa.csv")[0]["family_gap_additions"], "3")
+
+    def test_stale_or_modified_coverage_fails_before_acquisition(self):
+        first, second = self.root / "first", self.root / "second"
+        with patch.object(coi, "request", self.request):
+            coi.run(self.args(first))
+        coverage = self.family_coverage(first)
+        args = self.args(second, previous_dir=str(first), family_coverage_dir=str(coverage))
+        families, prior = coverage / "families.csv", first / "run_manifest.json"
+        original = families.read_bytes()
+        families.write_bytes(original + b"\n")
+        with self.assertRaisesRegex(ValueError, "scientific input checksum failed"):
+            coi.run(args)
+        families.write_bytes(original)
+        prior.write_text(prior.read_text() + "\n")
+        with self.assertRaisesRegex(ValueError, "exact previous acquisition run"):
+            coi.run(args)
+        self.assertFalse(second.exists())
+
+    def test_homonymous_genus_does_not_confirm_new_order_membership(self):
+        self.groups.write_text("order,environment_group\nPlecoptera,aquatic\n")
+        self.taxonomies = {
+            "229937": ("Pteronarcys californica", "", ""),
+            "1266065": ("Plecoptera", "", ""),
+        }
+        self.taxonomy_roots = {
+            "229937": ("50622", "Plecoptera", "order"),
+            "1266065": ("3041", "Chlorophyta", "phylum"),
+        }
+        self.taxonomy_leaf_ranks = {"1266065": "genus"}
+        self.documents = {
+            "AB123456.1": record(accession="AB123456.1", taxid="229937"),
+            "AB123457.1": record(accession="AB123457.1", taxid="1266065"),
+        }
+        self.search_results = {"Plecoptera": list(self.documents)}
+        output = self.root / "stoneflies"
+        with patch.object(coi, "request", self.request):
+            coi.run(self.args(output, target_total=1))
+        self.assertEqual(set(coi.read_fasta(output / "panel.fasta")), {"AB123456.1"})
+        self.assertEqual(coi.read_csv(output / "rejections.csv")[0]["reason"], "taxonomy_membership_unresolved")
+        manifest = json.loads((output / "run_manifest.json").read_text())
+        self.assertEqual(manifest["group_taxonomy_root_taxids"], {"Plecoptera": "50622"})
 
     def test_changed_previous_sequence_fails_closed(self):
         first = self.root / "first"

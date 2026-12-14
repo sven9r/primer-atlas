@@ -98,4 +98,17 @@ stopifnot(
   grepl("chance-match expectation", conditionMessage(unrelated_28s))
 )
 
+forward_input <- "CAGYWWWTAATATACGACCMWCWRG"
+reverse_input <- "GAGGAGAYCCTATTCTTTATC"
+same_strand <- tryCatch(locate_primer_pair(reference,forward_input,reverse_input),
+  error=function(e) e)
+hint <- primer_pair_orientation_hint(reference,forward_input,reverse_input)
+stopifnot(inherits(same_strand,"error"),hint$role=="reverse",
+  identical(hint$original,c(forward=forward_input,reverse=reverse_input)),
+  hint$converted[["reverse"]]=="GATAAAGAATAGGRTCTCCTC",
+  hint$best$start_forward==494L,hint$best$end_reverse==688L,
+  hint$best$aligned_amplicon_bp==195L,hint$best$targeted_region_bp==149L,
+  is.null(primer_pair_orientation_hint(reference,
+    "ACAAGTACCGTGAGGGAAAGTTG","TCGGAAGGAACCAGCTACTA")))
+
 message("Custom-primer binding gate tests passed.")

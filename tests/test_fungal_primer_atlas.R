@@ -135,6 +135,30 @@ stopifnot(length(reversed_groups)>0L,all(vapply(reversed_groups,function(row)
   row$attribs[["data-three-prime-bp"]]==site$start && row$attribs[["data-start-bp"]]==site$start &&
   row$attribs[["data-end-bp"]]==site$end && row$attribs[["aria-pressed"]]=="true",logical(1L))),
   grepl("ITS1F [RC]",as.character(reversed_map),fixed=TRUE))
+# A single editable image includes all panels. A primer repeated in overlapping
+# views has one table identity, with both panels recorded and its effective role.
+export <- atlas$fungal_primer_atlas(context,selected_reverse=reversed$catalog_id,
+  variant_catalog=variants,viewport_width=1100,export=TRUE)
+doc <- xml2::read_xml(export$svg)
+nodes <- xml2::xml_find_all(doc,".//*[@data-assigned-catalog-id]")
+labels <- xml2::xml_attr(nodes,"data-assigned-catalog-id")
+visible_ids <- export$table$catalog_id
+stopifnot(xml2::xml_name(doc)=="svg", !anyDuplicated(visible_ids),
+  identical(sort(unique(labels)),sort(visible_ids)),
+  length(xml2::xml_find_all(doc,".//*[@data-domain-start]"))==nrow(context$panels),
+  !grepl("data-primer-input|cursor:pointer|<script|tabindex|aria-pressed|role=\"button\"",export$svg),
+  nrow(export$table)==nrow(context$rows),sum(export$table$selected)==1L,
+  export$table$catalog_id[export$table$selected]==reversed$catalog_id,
+  export$table$parent_catalog_id[export$table$selected]==parent$catalog_id,
+  export$table$three_prime_bp[export$table$selected]==site$start,
+  all(as.integer(xml2::xml_attr(nodes,"data-start-bp")) == export$table$start[match(labels,visible_ids)]),
+  all(xml2::xml_attr(nodes,"data-direction")==export$table$direction[match(labels,visible_ids)]),
+  length(xml2::xml_find_all(doc,".//*[@data-selection-state='reversed']"))>0L,
+  inherits(try(atlas$fungal_primer_atlas(missing_region,export=TRUE),silent=TRUE),"try-error"))
+narrow <- atlas$fungal_primer_atlas(domain,viewport_width=1100,export=TRUE)
+stopifnot(!any(narrow$table$selected),all(narrow$table$region=="landmark:28S_D1"),
+  setequal(narrow$table$catalog_id,domain$rows$catalog_id),
+  !any(narrow$table$catalog_id %in% domain$outside_region$catalog_id))
 forged <- variants;forged$sequence[forged$catalog_id==reversed$catalog_id] <- parent$sequence
 stopifnot(inherits(try(atlas$fungal_primer_atlas(context,selected_reverse=reversed$catalog_id,variant_catalog=forged),silent=TRUE),"try-error"),
   inherits(try(atlas$fungal_primer_atlas(context,selected_forward=parent$catalog_id,selected_reverse=reversed$catalog_id,variant_catalog=variants),silent=TRUE),"try-error"))
@@ -163,7 +187,7 @@ responsive_contexts <- list(
   its=atlas$fungal_primer_atlas_data(snapshot,"PZ962702.1","ITS"),
   historical=old)
 found_packed_gene_band <- FALSE
-for(viewport in c(600,390,320)) for(context_name in names(responsive_contexts)) {
+for(viewport in c(600,390,320,240)) for(context_name in names(responsive_contexts)) {
   value <- responsive_contexts[[context_name]]
   rendered <- atlas$fungal_primer_atlas(value,viewport_width=viewport)
   stopifnot("is-responsive" %in% strsplit(rendered$attribs$class," ",fixed=TRUE)[[1L]],
@@ -255,7 +279,7 @@ for(viewport in c(600,390)) {
     group$attribs[["data-three-prime-bp"]]==reversed_site$start &&
     collect(group,"text")[[1L]]$attribs[["font-size"]]==14,logical(1L))))
 }
-for(width in list(319,0,Inf,NA_real_,numeric(),c(390,600),"600")) {
+for(width in list(239,0,Inf,NA_real_,numeric(),c(390,600),"600")) {
   stopifnot(inherits(try(atlas$fungal_primer_atlas(context,viewport_width=width),silent=TRUE),"try-error"))
 }
 stopifnot(identical(serialize(snapshot,NULL),original))

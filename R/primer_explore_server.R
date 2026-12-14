@@ -1,9 +1,15 @@
-primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, root=".", on_evidence=NULL, on_version=NULL, on_fit=NULL, taxonomic_report=NULL) {
+primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, root=".", on_evidence=NULL, on_version=NULL, taxonomic_report=NULL, broad_fit=NULL, fungal_components=NULL, detailed_map=FALSE, guided=FALSE,
+  alignment_provider=NULL, alignment_citations=NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
-    base_catalog <- primer_mixer_catalog(root)
+    base_catalog <- primer_mixer_catalog(root,fungal_components)
     state <- shiny::reactiveValues(key=NULL, forward=character(), reverse=character(),
       custom=data.frame(), supplied=NULL, cache=list(), message="")
+    defaults <- list(reference=NULL, region=NULL, mismatches="2", platform="ALL",
+      min_bp=0, max_bp=10000, eligible_only=FALSE, all_sites=FALSE)
+    settings <- do.call(shiny::reactiveValues,defaults)
+    pending <- new.env(parent=emptyenv())
+    focused_pair <- shiny::reactiveVal(NULL)
     ack <- new.env(parent=emptyenv()); ack$forward <- ack$reverse <- NULL
     context <- shiny::reactive(paste(target_group(), marker(), sep="::"))
     active_marker <- shiny::reactive({ shiny::req(marker()); as.character(marker()) })
@@ -23,23 +29,56 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
         labels <- if(nrow(own)) paste0(own$primer_name,scope," · ",own$source_sequence) else character()
         chosen <- intersect(shiny::isolate(state[[role]]),own$primer_id)
         state[[role]] <- chosen
-        ack[[role]] <- chosen
+        previous <- shiny::isolate(input[[role]]) %||% character()
+        ack[[role]] <- if(setequal(previous,chosen)) NULL else chosen
         shiny::updateSelectizeInput(session,role,choices=stats::setNames(own$primer_id,labels),selected=chosen,server=FALSE)
       }
     }
+    # Keep the server's context authoritative while the browser acknowledges
+    # updates to inputs whose IDs are shared by every marker.
+    expect_control <- function(name,value) {
+      previous <- shiny::isolate(input[[name]])
+      pending[[name]] <- if(!identical(previous,value)) list(previous=previous) else NULL
+    }
+    for(name in names(defaults)) local({
+      control <- name
+      shiny::observeEvent(input[[control]], {
+        value <- input[[control]]
+        if(!is.null(pending[[control]]) && identical(value,pending[[control]]$previous)) return()
+        pending[[control]] <- NULL
+        settings[[control]] <- value
+      })
+    })
     shiny::observeEvent(context(), {
-      if(!is.null(shiny::isolate(state$key))) {
+      switching <- !is.null(shiny::isolate(state$key))
+      if(switching) {
         previous <- shiny::isolate(state$cache)
-        previous[[shiny::isolate(state$key)]] <- shiny::isolate(list(forward=state$forward,reverse=state$reverse,custom=state$custom,supplied=state$supplied))
+        previous[[shiny::isolate(state$key)]] <- shiny::isolate(list(
+          forward=state$forward,reverse=state$reverse,custom=state$custom,supplied=state$supplied,
+          pair=focused_pair(),settings=shiny::reactiveValuesToList(settings)))
         state$cache <- previous
       }
       saved <- shiny::isolate(state$cache[[context()]])
       state$key <- context()
+      focused_pair(saved$pair)
       state$forward <- if(is.null(saved)) character() else saved$forward
       state$reverse <- if(is.null(saved)) character() else saved$reverse
       state$custom <- if(is.null(saved)) data.frame() else saved$custom
       state$supplied <- if(is.null(saved)) NULL else saved$supplied
       state$message <- ""
+      if(switching) {
+        restored <- saved$settings %||% defaults
+        for(name in names(defaults)) {
+          settings[[name]] <- restored[[name]]
+          expect_control(name,restored[[name]])
+        }
+        for(name in c("mismatches","platform"))
+          shiny::updateSelectInput(session,name,selected=restored[[name]])
+        for(name in c("min_bp","max_bp"))
+          shiny::updateNumericInput(session,name,value=restored[[name]])
+        for(name in c("eligible_only","all_sites"))
+          shiny::updateCheckboxInput(session,name,value=restored[[name]])
+      }
       sync()
     },priority=100,ignoreInit=FALSE)
     for(role in c("forward","reverse")) local({
@@ -61,16 +100,34 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
           (target_group()=="FUNGI" && active_marker() %in% c("18S","28S")))) return(NULL)
       fungal_snapshot()
     })
+    fungal_source_records <- shiny::reactive(primer_detail_its_frozen_records(snapshot(), root))
+    frozen_fungal_rDNA <- shiny::reactive(active_marker()=="ITS_FUNGAL" &&
+      is.null(state$supplied) && !is.null(snapshot()))
+    raw_fungal_reference <- function(id, region="ITS") {
+      primer_detail_its_reference(snapshot(),id,region,records=fungal_source_records())
+    }
+    fungal_reference <- shiny::reactive({
+      if(frozen_fungal_rDNA() && length(selected_reference()))
+        raw_fungal_reference(selected_reference(),selected_region())
+    })
     pinned_templates <- shiny::reactive({
       if(target_group()=="FUNGI" && active_marker() %in% c("18S","28S") && !is.null(snapshot()))
         return(primer_mixer_fungal_templates(snapshot(),active_marker()))
       if(active_marker()=="ITS_FUNGAL" && !is.null(snapshot())) {
         data <- snapshot(); taxonomy <- data$taxonomy
         ids <- names(data$sequences)
-        return(data.frame(template_id=ids, sequence=unname(unlist(data$sequences,use.names=FALSE)),
-          marker_id="ITS_FUNGAL",organism=as.character(taxonomy$organism[match(ids,taxonomy$accession)]),
+        tax <- taxonomy[match(ids,taxonomy$accession),,drop=FALSE]
+        rows <- data.frame(template_id=ids, sequence=unname(unlist(data$sequences,use.names=FALSE)),
+          marker_id="ITS_FUNGAL",organism=as.character(tax$organism),
           source_url=paste0("https://www.ncbi.nlm.nih.gov/nuccore/",ids),version=data$manifest$id,
-          target_group="FUNGI",source_status="Frozen NCBI rDNA snapshot",stringsAsFactors=FALSE))
+          target_group="FUNGI",source_status="Frozen NCBI rDNA snapshot",stringsAsFactors=FALSE)
+        rows <- cbind(rows,tax[,intersect(names(tax),c(.animal_fit_ranks,"taxid","taxonomy_source_sha256")),drop=FALSE])
+        rows$taxonomy_status <- ifelse(is.na(tax$accession),"unresolved_or_unsourced_metadata","frozen_NCBI_taxonomy")
+        rows$taxonomy_version <- data$manifest$id
+        taxid <- .primer_mixer_text(tax$taxid)
+        rows$taxonomy_source_url <- ifelse(nzchar(taxid),
+          paste0("https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=",taxid),"")
+        return(rows)
       }
       group <- target_group()
       if(group %in% c("ALL","METAZOA")) return(primer_mixer_templates(root,active_marker(),"ALL"))
@@ -82,7 +139,7 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
     selected_reference <- shiny::reactive({
       rows <- templates()
       if(!nrow(rows)) return(NULL)
-      value <- input$reference
+      value <- settings$reference
       if(length(value)==1L && value %in% rows$template_id) return(value)
       if(active_marker()=="ITS_FUNGAL" && is.null(state$supplied) && !is.null(snapshot())) {
         preferred <- fungal_primer_overview_default_accession(snapshot())
@@ -96,13 +153,14 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
       }
       rows$template_id[1L]
     })
-    shiny::observeEvent(templates(), {
+    shiny::observeEvent(list(context(),templates()), {
       rows <- templates()
       predicted <- if("source_status" %in% names(rows)) grepl("MODEL",rows$source_status) else rep(FALSE,nrow(rows))
       partial <- if("partial" %in% names(rows)) rows$partial %in% TRUE else rep(FALSE,nrow(rows))
       labels <- if(nrow(rows)) paste0(rows$organism," · ",rows$template_id,
         ifelse(predicted," · predicted model",""),ifelse(partial," · partial","")) else character()
       selected <- shiny::isolate(selected_reference())
+      expect_control("reference",selected)
       shiny::updateSelectInput(session,"reference",choices=stats::setNames(rows$template_id,labels),selected=selected)
     },ignoreInit=FALSE)
     shiny::observeEvent(input$use_fasta, {
@@ -117,10 +175,18 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
     annotations <- shiny::reactive({
       id <- selected_reference(); rows <- templates()
       if(is.null(id)) return(data.frame())
-      if(active_marker()=="ITS_FUNGAL" && is.null(state$supplied) && !is.null(snapshot()))
-        return(.fungal_atlas_landmarks(snapshot(),id,nchar(rows$sequence[match(id,rows$template_id)])))
+      if(frozen_fungal_rDNA()) {
+        reference <- fungal_reference()
+        return(.primer_mixer_bind(list(reference$landmarks,reference$gap_landmarks)))
+      }
       if(!is.null(state$supplied)) return(data.frame(label="Supplied sequence · marker assigned by user",
         start=1L,end=nchar(rows$sequence[match(id,rows$template_id)]),stringsAsFactors=FALSE))
+      if(active_marker()=="ITS_PLANT") {
+        own <- .primer_mixer_read_starter_csv(file.path(root,"data/pinned/PLANT_STARTER/v1/landmarks.csv"))
+        partial <- grepl("partial",own$boundary_status)
+        own$label[partial] <- paste0(own$label[partial]," (partial)")
+        return(own[own$template_id==id,,drop=FALSE])
+      }
       if(target_group()=="FUNGI" && active_marker() %in% c("18S","28S") && !is.null(snapshot()) &&
           all(c("source_start","source_end","accession_version") %in% names(rows))) {
         row <- rows[rows$template_id==id,,drop=FALSE]
@@ -141,71 +207,96 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
         `16S_MT`="Mitochondrial 16S",`16S_PROK`="16S rRNA",active_marker())
       data.frame(label=label,start=1L,end=nchar(rows$sequence[match(id,rows$template_id)]),stringsAsFactors=FALSE)
     })
-    output$region_ui <- shiny::renderUI({
+    region_choices <- shiny::reactive({
+      context()
       choices <- c("Full supplied marker"="ALL")
-      if(active_marker()=="ITS_FUNGAL" && is.null(state$supplied)) {
-        choices <- c("ITS1 / 5.8S / ITS2"="ITS","18S / SSU"="SSU","28S / LSU"="LSU","All rDNA"="ALL")
-        own <- annotations()
-        if(nrow(own) && "landmark_id" %in% names(own)) choices <- c(choices,
-          stats::setNames(paste0("landmark:",own$landmark_id),paste0(own$label," · annotated interval")))
-      }
+      if(frozen_fungal_rDNA() && length(selected_reference()))
+        return(primer_detail_its_region_choices(raw_fungal_reference(selected_reference()),
+          shiny::isolate(settings$region)))
       if(target_group()=="FUNGI" && active_marker() %in% c("18S","28S") && is.null(state$supplied)) {
         own <- annotations()
         if(nrow(own) && "landmark_id" %in% names(own)) choices <- c(choices,
           stats::setNames(paste0("landmark:",own$landmark_id),paste0(own$label," · annotated interval")))
       }
-      current <- shiny::isolate(input$region)
-      if(is.null(current) || !current %in% choices) current <- unname(choices[1L])
-      shiny::tagList(shiny::selectInput(ns("region"),"Region",choices,selected=current),
-        shiny::checkboxInput(ns("all_sites"),"Show all mapped primer labels",value=FALSE))
+      if(active_marker()=="ITS_PLANT" && is.null(state$supplied)) {
+        choices <- c("Plant ITS and flanking rDNA"="ALL")
+        own <- annotations()
+        choices <- c(choices,stats::setNames(paste0("landmark:",own$landmark_id),own$label))
+      }
+      choices
     })
-    # Closed map settings must still initialize the region used by the overview.
-    shiny::outputOptions(output,"region_ui",suspendWhenHidden=FALSE)
+    selected_region <- shiny::reactive({
+      choices <- region_choices()
+      current <- settings$region
+      if(length(current)==1L && current %in% choices) current else unname(choices[1L])
+    })
+    shiny::observeEvent(region_choices(), {
+      selected <- shiny::isolate(selected_region())
+      expect_control("region",selected)
+      shiny::updateSelectInput(session,"region",choices=region_choices(),selected=selected)
+    })
     domain <- shiny::reactive({
       id <- selected_reference(); rows <- templates()
       if(is.null(id)) return(NULL)
       size <- nchar(rows$sequence[match(id,rows$template_id)])
-      region <- input$region %||% if(active_marker()=="ITS_FUNGAL") "ITS" else "ALL"
+      region <- selected_region()
+      if(frozen_fungal_rDNA()) {
+        window <- fungal_reference()$domain
+        return(if(length(window)) window else NULL)
+      }
       if(!is.null(region) && startsWith(region,"landmark:") && is.null(state$supplied)) {
         own <- annotations(); own <- own[own$landmark_id==sub("^landmark:","",region),,drop=FALSE]
         if(nrow(own)!=1L) return(NULL)
         return(c(max(1,own$start-1000),min(size,own$end+2000)))
       }
-      if(active_marker()!="ITS_FUNGAL" || is.null(region) || region=="ALL" || !is.null(state$supplied)) return(c(1,size))
-      labels <- switch(region,ITS=c("ITS1","5.8S","ITS2"),SSU=c("18S","SSU"),LSU=c("28S","LSU"),character())
-      own <- annotations(); own <- own[own$label %in% labels,,drop=FALSE]
-      if(!nrow(own)) return(NULL)
-      c(max(1,min(own$start)-1000),min(size,max(own$end)+2000))
+      c(1,size)
     })
     max_mismatches <- shiny::reactive({
-      value <- suppressWarnings(as.integer(input$mismatches))
+      value <- suppressWarnings(as.integer(settings$mismatches))
       if(length(value)!=1L || is.na(value)) 0L else value
     })
     length_limits <- shiny::reactive({
-      ceiling <- switch(input$platform %||% "ALL",ILLUMINA=500,PACBIO=2000,NANOPORE=3500,Inf)
-      lower <- input$min_bp %||% 0; upper <- input$max_bp %||% 10000
-      if(!is.finite(lower) || !is.finite(upper) || lower<0 || upper<lower) stop("Choose an increasing, nonnegative product-length range.")
+      platform <- settings$platform
+      ceiling <- switch(platform,ILLUMINA=500,ILLUMINA_BAND=500,PACBIO=2000,NANOPORE=3500,Inf)
+      lower <- settings$min_bp; upper <- settings$max_bp
+      shiny::validate(shiny::need(is.finite(lower) && is.finite(upper) && lower>=0 && upper>=lower,
+        "Choose an increasing, nonnegative product-length range."))
+      platform_floor <- if(platform=="ILLUMINA_BAND") 452 else 0
       # An incompatible platform ceiling is an empty product filter, not an
       # invalid search or a change to the underlying template evidence.
-      c(lower,upper,ceiling)
+      c(lower,upper,ceiling,platform_floor)
     })
+    source_gaps <- shiny::reactive({
+      if(is.null(snapshot()) || !is.null(state$supplied)) return(NULL)
+      primer_detail_its_source_gaps(snapshot(),templates(),fungal_source_records())
+    })
+    sequence_result <- shiny::reactive({
+      primer_mixer_build(catalog(),forward(),reverse(),templates(),active_marker(),
+        max_mismatches=max_mismatches(),min_bp=0,max_bp=Inf,source_gaps=source_gaps())
+    })
+    unfiltered_lengths <- shiny::reactive(settings$platform==defaults$platform &&
+      settings$min_bp==defaults$min_bp && settings$max_bp==defaults$max_bp &&
+      !isTRUE(settings$eligible_only))
     result <- shiny::reactive({
       limits <- length_limits()
-      value <- primer_mixer_build(catalog(),forward(),reverse(),templates(),active_marker(),
-        max_mismatches=max_mismatches(),min_bp=limits[1],max_bp=limits[2])
+      value <- sequence_result()
       if(nrow(value$products)) {
-        value$products$passes_length_filter <- value$products$passes_length_filter &
-          !is.na(value$products$amplicon_bp) & value$products$amplicon_bp<=limits[3]
+        bp <- value$products$physical_length_bp
+        value$products$passes_length_filter <- !is.na(bp) & bp>=max(limits[c(1,4)]) & bp<=min(limits[2:3])
         value$summary$n_length_eligible <- vapply(value$summary$pair_id,function(pair)
           sum(value$products$passes_length_filter[value$products$pair_id==pair]),integer(1))
       }
+      value$settings$show_uncertain_products <- unfiltered_lengths()
+      value$settings$min_bp <- limits[1]
+      value$settings$max_bp <- limits[2]
       value$settings$platform_ceiling_bp <- limits[3]
+      value$settings$platform_floor_bp <- limits[4]
       value
     })
     output$scope <- shiny::renderUI({
       rows <- templates()
       shiny::span(class="atlas-status-chip",if(!is.null(state$supplied)) "Session templates" else "Reference examples",
-        " · ",nrow(rows)," templates · ",nrow(catalog())," catalog / custom oligos")
+        " · ",nrow(rows),ngettext(nrow(rows)," template"," templates"))
     })
     output$version_ui <- shiny::renderUI({
       if(is.null(snapshot()) || is.null(on_version) || !is.null(state$supplied)) return(NULL)
@@ -240,16 +331,13 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
         chosen <- unique(c(selected,seq_len(n_total)))
         components <- components[head(chosen,limit),,drop=FALSE]
       }
-      sites <- primer_mixer_sites(components,own,active_marker(),max_mismatches())
+      sites <- primer_mixer_sites(components,own,active_marker(),max_mismatches(),source_gaps=source_gaps())
       attr(sites,"scan_notice") <- if(n_total>limit) paste0("Overview search is limited to ",nrow(components),
         " of ",n_total," components on this long template, including your selected primers. The full catalog remains searchable below.") else ""
       sites
     })
-    output$overview <- shiny::renderUI({
-      id <- selected_reference()
-      if(is.null(id)) return(shiny::div(class="callout",attr(templates(),"unavailable_reason") %||%
-        "Add FASTA templates below to draw this marker and test combinations."))
-      if(is.null(domain())) return(shiny::div(class="callout","This template has no verified boundary for the selected region. Choose another region or template."))
+    overview_sites <- shiny::reactive({
+      shiny::req(selected_reference(),domain())
       sites <- site_data(); scan_notice <- attr(sites,"scan_notice"); rows <- catalog()
       sites <- sites[sites$status %in% c("exact_site","mismatch_site"),,drop=FALSE]
       sites$primer_name <- rows$primer_name[match(sites$primer_id,rows$primer_id)]
@@ -261,7 +349,7 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
       sites <- sites[sites$end>=domain()[1] & sites$start<=domain()[2],,drop=FALSE]
       n_sites <- nrow(sites)
       per_direction <- if((input$width %||% 650)<800) 5L else 7L
-      if(!isTRUE(input$all_sites) && n_sites>2L*per_direction) {
+      if(active_marker()!="ITS_PLANT" && !isTRUE(settings$all_sites) && n_sites>2L*per_direction) {
         picked <- unlist(lapply(c("forward","reverse"),function(role) {
           indices <- which(sites$direction==role)
           indices <- indices[order(sites$start[indices],sites$primer_name[indices])]
@@ -270,27 +358,104 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
         picked <- unique(c(picked,which(sites$primer_id %in% c(forward(),reverse()))))
         sites <- sites[picked,,drop=FALSE]
       }
-      shiny::tagList(primer_site_overview(sites,id,nchar(templates()$sequence[match(id,templates()$template_id)]),
-        active_marker(),click_input=ns("primer_click"),selected_forward=forward(),selected_reverse=reverse(),
-        viewport_width=input$width %||% 650,annotations=annotations(),domain=domain()),
-        shiny::p(class="atlas-context-line",nrow(sites)," of ",n_sites," uniquely placed primers shown in this region. Search the full marker catalog in Mix & match.",
-          if(n_sites==0L) " No unique sites meet the current sequence-match setting; this does not establish PCR failure."),
-        if(nzchar(scan_notice %||% "")) shiny::p(class="atlas-context-line",scan_notice))
+      list(sites=sites,total=n_sites,scan_notice=scan_notice)
     })
-    output$selection_count <- shiny::renderUI(shiny::span(class="atlas-status-chip",
-      length(forward())," forward × ",length(reverse())," reverse = ",length(forward())*length(reverse())," combinations"))
-    shiny::observeEvent(input$clear,{ state$forward <- state$reverse <- character(); sync() })
+    overview_chart <- shiny::reactive({
+      id <- selected_reference()
+      if(is.null(id)) return(shiny::div(class="callout",attr(templates(),"unavailable_reason") %||%
+        "Add FASTA templates below to draw this marker and test combinations."))
+      if(is.null(domain())) return(shiny::div(class="callout","This template has no verified boundary for the selected region. Choose another region or template."))
+      shown <- overview_sites()
+      marker_label <- switch(active_marker(),ITS_FUNGAL="Fungal rDNA",ITS_PLANT="Plant nuclear ITS",`12S_MT`="Mitochondrial 12S",
+        `16S_MT`="Mitochondrial 16S",`16S_PROK`="16S rRNA",active_marker())
+      shiny::tagList(primer_site_overview(shown$sites,id,nchar(templates()$sequence[match(id,templates()$template_id)]),
+        marker_label,click_input=ns("primer_click"),selected_forward=forward(),selected_reverse=reverse(),
+        viewport_width=input$overview_width %||% input$width %||% 650,annotations=annotations(),domain=domain(),
+        fungal_evidence=frozen_fungal_rDNA()),
+        if(frozen_fungal_rDNA()) primer_detail_its_source_ui(fungal_reference()),
+        shiny::p(class="atlas-context-line",nrow(shown$sites)," of ",shown$total," uniquely placed primers shown in this region. Search the full catalog below.",
+          if(shown$total==0L) " No unique sites meet the current sequence-match setting; this does not establish PCR failure."),
+        if(nzchar(shown$scan_notice %||% "")) shiny::p(class="atlas-context-line",shown$scan_notice))
+    })
+    output$overview <- shiny::renderUI(overview_chart())
+    if(guided) output$overview_measurements <- shiny::renderUI({
+      id <- selected_reference()
+      window <- domain()
+      if(is.null(id) || is.null(window)) return(shiny::p(class="atlas-context-line",
+        "Choose a coordinate template and region to see primer positions."))
+      sites <- overview_sites()$sites
+      template <- templates()[match(id,templates()$template_id),,drop=FALSE]
+      source_link <- function(url,label) {
+        if(nzchar(url)) shiny::tags$a(href=url,target="_blank",rel="noopener noreferrer",label) else label
+      }
+      heading <- shiny::p(class="atlas-context-line","Binding sites on ",
+        source_link(.primer_mixer_text(template$source_url),id),
+        if(nzchar(.primer_mixer_text(template$version))) paste0(" · ",template$version))
+      if(!nrow(sites)) return(shiny::tagList(heading,shiny::p("No uniquely placed primer sites in this view.")))
+      sites <- sites[order(match(sites$direction,c("forward","reverse")),sites$start,sites$primer_name),,drop=FALSE]
+      oligos <- catalog()
+      oligos <- oligos[match(sites$primer_id,oligos$primer_id),,drop=FALSE]
+      shiny::tagList(heading,shiny::tags$table(class="primer-measurements-table",
+        shiny::tags$thead(shiny::tags$tr(shiny::tags$th(scope="col","Primer and binding site"),
+          shiny::tags$th(scope="col","Oligo source"))),
+        shiny::tags$tbody(lapply(seq_len(nrow(sites)),function(i) {
+          site <- sites[i,,drop=FALSE]
+          oligo <- oligos[i,,drop=FALSE]
+          cite <- .primer_mixer_text(oligo$citation)
+          if(!nzchar(cite)) cite <- if(identical(oligo$catalog_origin,"custom_session_input")) "Session input" else "Source unavailable"
+          shiny::tags$tr(`data-primer-id`=site$primer_id,shiny::tags$th(scope="row",
+            shiny::span(class="primer-measurements-name",site$primer_name),
+            shiny::span(class="primer-measurements-line",tools::toTitleCase(site$direction),
+              " · ",paste0(format(site$start,big.mark=","),"–",format(site$end,big.mark=",")," bp")),
+            shiny::span(class="primer-measurements-line",
+              if(site$status=="exact_site") "Exact match" else "Match with substitutions",
+              if(site$start<window[1L] || site$end>window[2L]) " · partly in view")),
+            shiny::tags$td(source_link(.primer_mixer_text(oligo$source_url),cite),
+              if(active_marker()=="ITS_PLANT" && oligo$catalog_origin=="plant_assay_catalog")
+                shiny::tagList(
+                  shiny::div(class="primer-measurements-line",
+                    source_link(if(nzchar(.primer_mixer_text(oligo$original_reference_doi)))
+                      paste0("https://doi.org/",oligo$original_reference_doi) else "",
+                      .primer_mixer_text(oligo$original_reference))),
+                  shiny::div(class="primer-measurements-line",
+                    title=oligo$distance_basis,
+                    "Table 1 offset ",oligo$distance_to_its_from_3prime_bp," bp from primer 3′ to ITS"),
+                  shiny::div(class="primer-measurements-line",title=oligo$evidence_note,
+                    "Paper in silico ",if(isTRUE(oligo$evaluated_in_silico)) "✓" else "—",
+                    " · in vitro ",if(isTRUE(oligo$evaluated_in_vitro)) "✓" else "—"),
+                  if(oligo$primer_name=="58SPL") shiny::div(class="primer-measurements-line",
+                    "Table 3 reports experimental testing despite Table 1’s flag."))))
+        }))))
+    })
+    output$selection_count <- shiny::renderUI({
+      total <- length(forward()) * length(reverse())
+      shiny::span(class="atlas-status-chip",length(forward())," forward × ",length(reverse()),
+        " reverse = ",total,ngettext(total," combination"," combinations"))
+    })
+    output$study_context <- shiny::renderUI({
+      if(active_marker()!="ITS_PLANT") return(NULL)
+      shiny::p(class="atlas-context-line","27 primers from ",
+        shiny::tags$a(href="https://doi.org/10.3897/mbmg.5.68155",target="_blank",rel="noopener",
+          "Kolter & Gemeinholzer (2021)"),". Their study recommends ITS-3p62plF1 + ITS-4unR1 for ITS2.",
+        " Click primer labels to select or reverse them. Load an example to start with the recommended pair.")
+    })
+    shiny::observeEvent(input$clear,{
+      state$forward <- state$reverse <- character()
+      focused_pair(NULL)
+      sync()
+    })
     load_example <- function() {
       rows <- catalog(); group <- target_group()
       preferred <- switch(active_marker(),
-        `12S_MT`=if(group=="BIRDS") list(f=c("MiBird-U-F","12S-V5f"),r=c("MiBird-U-R","12S-V5r")) else
+        `12S_MT`=if(group=="BIRDS") list(f=c("MiBird-U-F","BirT-F"),r=c("MiBird-U-R","BirT-R")) else
           list(f=c("MiFish-U-F","MiFish-E-F","L1848 / teleo_F","12S-V5f"),r=c("MiFish-U-R","MiFish-E-R","H1913 / teleo_R","12S-V5r")),
         COI=if(group=="FISH") list(f=c("FishF1","FishF2","coi.175f"),r=c("FishR1","FishR2","coi.226r")) else if(group=="BIRDS")
           list(f=c("BirdF1"),r=c("BirdR1","BirdR2","BirdR3")) else
-          list(f=c("mlCOIintF","BF2","fwhF2"),r=c("Fol-degen-rev","BR2","fwhR2")),
+          list(f=c("mlCOIintF","BF2","fwhF2"),r=c("Fol-degen-rev","BR2","fwhR2n")),
         `18S`=list(f=c("TAReuk454FWD1","1380F","1389F"),r=c("TAReukREV3","1510R")),
         `28S`=if(group=="ARTHROPODS") list(f=c("D2F"),r=c("D3R")) else list(f=c("C1′"),r=c("C2")),
-        ITS_FUNGAL=list(f=c("ITS1","ITS1F","ITS5","ITS3","fITS7"),r=c("ITS2","ITS4","ITS4B","LR21","LR3")),list(f=character(),r=character()))
+        ITS_PLANT=list(f="ITS-3p62plF1",r="ITS-4unR1"),
+        ITS_FUNGAL=list(f=c("NS5","ITS1","ITS1F","ITS3","fITS7"),r=c("ITS2","ITS4","ITS4B1","LR3","LR7")),list(f=character(),r=character()))
       choose <- function(role,names) {
         own <- rows[rows$direction==role,,drop=FALSE]
         ids <- unlist(lapply(names,function(name) head(own$primer_id[own$primer_name==name],1L)),use.names=FALSE)
@@ -347,56 +512,219 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
     })
     output$result_status <- shiny::renderUI({
       value <- result()
-      shiny::span(class="atlas-status-chip",nrow(value$pairs)," combinations × ",nrow(value$templates)," templates")
+      if(!nrow(value$pairs)) return(NULL)
+      shiny::span(class="atlas-status-chip",filter_range_label()," · ",
+        nrow(comparison_rows())," of ",nrow(value$pairs),
+        if(guided) " pairs in comparison" else " pairs shown")
     })
-    make_map <- function(width=NULL) {
-      data <- map_data()
-      if(is.null(data) || !nrow(data$rows)) return(shiny::div(class="callout",
-        if(!length(forward()) || !length(reverse())) "Select at least one forward and one reverse primer, or load an example." else
-          "No unambiguous inward product meets these settings on the coordinate template. Inspect template results for site evidence, or change the template or filters."))
-      if(is.null(data$domain)) return(shiny::div(class="callout","This region has no verified bounds on the selected template."))
-      annotation <- annotations(); annotation$landmark_id <- paste0("region_",seq_len(nrow(annotation)))
-      primer_overview_map(data$rows,data$primers,data$marker,landmarks=annotation,
-        focus=list(start=data$domain[1],end=data$domain[2]),domain=data$domain,citations=data$citations,
-        active_pair_id=input$inspect_pair,pair_click_input=ns("pair_click"),viewport_width=width)
+    filter_range_label <- function() {
+      limits <- length_limits()
+      lower <- max(limits[c(1,4)])
+      upper <- min(limits[2:3])
+      if(lower>upper) return("No overlapping length range")
+      paste0(format(lower,big.mark=",",trim=TRUE),"–",format(upper,big.mark=",",trim=TRUE)," bp")
     }
-    output$map <- shiny::renderUI(shiny::tagList(make_map(input$width %||% 650),
+    make_map <- function(width=NULL, compare=FALSE) {
+      data <- map_data()
+      if(is.null(data)) return(shiny::div(class="callout",
+        if(!length(forward()) || !length(reverse())) "Select at least one forward and one reverse primer, or load an example." else
+          "Choose a coordinate template to draw the selected products."))
+      rows <- data$rows
+      ruler <- data$domain
+      if(is.null(ruler)) return(shiny::div(class="callout","This region has no verified bounds on the selected template."))
+      comparison_note <- NULL
+      if(compare) {
+        pair_ids <- comparison_rows()$pair_id
+        plotted_ids <- intersect(pair_ids,rows$pair_id)
+        rows <- rows[match(plotted_ids,rows$pair_id),,drop=FALSE]
+        if(!length(pair_ids)) return(shiny::div(class="callout",
+          "No selected pair has a product in this range. Adjust the length or platform filters in Overview."))
+        if(!nrow(rows)) return(shiny::div(class="callout", "No selected pair has an unambiguous product in range on ",
+          shiny::strong(data$template_id), ". Open Measurements and sources for results across the evaluation templates."))
+        if(is.null(snapshot()) || !is.null(state$supplied))
+          ruler <- range(c(ruler,rows$pair_start,rows$pair_end))
+        absent <- length(pair_ids) - nrow(rows)
+        comparison_note <- shiny::p(class="atlas-context-line",
+          nrow(rows), " of ", length(pair_ids), " pairs plotted on ",shiny::strong(data$template_id),". ",
+          "Click a bar to select its pair for Evidence.",
+          if(absent) paste0(" The remaining ",absent,if(absent==1L) " pair has" else " pairs have",
+            " no unambiguous product in range on this template. Open Measurements and sources for their template counts."))
+      }
+      if(!nrow(rows)) return(shiny::div(class="callout",
+        "No unambiguous inward product meets these settings on the coordinate template. Inspect template results for site evidence, or change the template or filters."))
+      annotation <- annotations()
+      if(!"landmark_id" %in% names(annotation)) annotation$landmark_id <- paste0("region_",seq_len(nrow(annotation)))
+      chart <- primer_overview_map(rows,data$primers,data$marker,landmarks=annotation,
+        focus=data$domain %||% ruler,domain=ruler,citations=data$citations,
+        active_pair_id=inspect_pair(),pair_click_input=ns("pair_click"),viewport_width=width,comparison=compare)
+      if(compare) shiny::tagList(comparison_note,chart,
+        if(frozen_fungal_rDNA()) primer_detail_its_source_ui(fungal_reference())) else chart
+    }
+    comparison_chart <- shiny::reactive(make_map(input$comparison_width %||% input$width %||% 650,compare=guided))
+    output$map <- shiny::renderUI(shiny::tagList(
+      comparison_chart(),
       if(!is.null(map_data()) && nrow(map_data()$rows)) shiny::p(class="atlas-context-line",
-        "Product length colors: ",shiny::span(style="color:#2563eb","Illumina ≤500 bp")," · ",
+        "Product length colors · ",shiny::span(style="color:#2563eb","Illumina ≤500 bp")," · ",
         shiny::span(style="color:#7c3aed","PacBio ≤2,000 bp")," · ",
-        shiny::span(style="color:#0f766e","Nanopore ≤3,500 bp")," · gray above 3,500 bp. Each product uses its shortest eligible tier; these are project planning ceilings.")))
-    shiny::observeEvent(result()$pairs, {
-      pairs <- result()$pairs; selected <- shiny::isolate(input$inspect_pair)
-      if(length(selected)!=1L || !selected %in% pairs$pair_id) selected <- head(pairs$pair_id,1L)
-      shiny::updateSelectInput(session,"inspect_pair",choices=stats::setNames(pairs$pair_id,pairs$pair_label),selected=selected)
+        shiny::span(style="color:#0f766e","Nanopore ≤3,500 bp")," · gray above 3,500 bp.",
+        if(any(map_data()$rows$length_status=="unknown_source_gap"))
+          shiny::span(style="color:#a16723"," Amber indicates an encoded span with unresolved physical length and platform fit."))))
+    comparison_rows <- shiny::reactive({
+      rows <- result()$summary
+      filter_changed <- guided && (settings$platform!=defaults$platform ||
+        settings$min_bp!=defaults$min_bp || settings$max_bp!=defaults$max_bp)
+      if(filter_changed || isTRUE(settings$eligible_only)) rows <- rows[rows$n_length_eligible>0L,,drop=FALSE]
+      rows[order(-rows$n_length_eligible,-rows$n_exact_products,rows$pair_label),,drop=FALSE]
     })
-    shiny::observeEvent(input$pair_click, {
-      click <- input$pair_click
-      pair <- if(is.list(click)) click$pair_id %||% click$pair else click
-      if(length(pair)==1L && pair %in% result()$pairs$pair_id)
-        shiny::updateSelectInput(session,"inspect_pair",selected=pair)
+    inspect_pair <- shiny::reactive({
+      chosen <- focused_pair()
+      requested <- result()$pairs$pair_id
+      if(length(chosen)==1L && chosen %in% requested) return(chosen)
+      eligible <- comparison_rows()$pair_id
+      if(guided && !length(eligible)) eligible <- requested
+      head(eligible,1L)
     })
-    output$pair_summaries <- shiny::renderUI({
-      value <- result(); sums <- value$summary
-      if(!nrow(sums)) return(NULL)
-      ordered <- sums[order(-sums$n_length_eligible,-sums$n_exact_products,sums$pair_label),,drop=FALSE]
-      shown <- head(ordered,4L)
-      all_rows <- data.frame(Combination=sums$pair_label,Templates=sums$n_templates,
-        `Exact products`=sums$n_exact_products,`With substitutions`=sums$n_mismatch_products,
-        `Length eligible`=sums$n_length_eligible,`Ambiguous`=sums$n_ambiguous,
-        `One site / short record`=sums$n_partial,`No eligible inward product`=sums$n_no_eligible_sites,
-        `Unavailable`=sums$n_unavailable,check.names=FALSE)
-      shiny::tagList(shiny::p(class="atlas-context-line","Sequence evidence across these templates. A missing site can reflect mismatches, truncation or an absent region; these counts are not PCR success rates."),
-        shiny::div(class="explore-fit-grid",lapply(seq_len(nrow(shown)),function(i) {
-          row <- shown[i,,drop=FALSE]
-          shiny::div(class="explore-fit-card",
-            shiny::strong(row$pair_label),
-            shiny::span(class="explore-fit-count",row$n_exact_products," / ",row$n_templates," exact products"),
-            shiny::div(class="explore-fit-track",shiny::span(style=paste0("width:",if(row$n_templates) 100*row$n_exact_products/row$n_templates else 0,"%"))),
-            shiny::span(class="atlas-context-line",row$n_mismatch_products," with substitutions · ",row$n_length_eligible," within length filter"))
-        })),
-        shiny::tags$details(class="atlas-detail",shiny::tags$summary(paste("All",nrow(sums),"combination results")),
-          display_table(all_rows)))
+    # Publication alignment hook. Other marker routes can supply the same
+    # checked source contract through alignment_provider(marker, templates).
+    if (guided) {
+      publication_source <- shiny::reactive({
+        if (!is.null(state$supplied)) return(NULL)
+        if (!is.null(alignment_provider)) {
+          supplied <- alignment_provider(active_marker(), templates())
+          if (!is.null(supplied)) return(supplied)
+        }
+        if (active_marker() == "ITS_FUNGAL") primer_alignment_fungal_source(snapshot()) else NULL
+      })
+      publication_study <- shiny::reactive({
+        pair <- inspect_pair()
+        if (length(pair) != 1L) return(NULL)
+        if (!is.null(state$supplied)) return(list(reason = paste(
+          "Session templates provide raw sequences. Restore reference templates in Overview,",
+          "then choose a coordinate template from a verified alignment.")))
+        tryCatch({
+          source <- publication_source()
+          if (is.null(source)) return(list(reason = if (active_marker() == "ITS_FUNGAL")
+            "This snapshot has no verified alignment. Choose another frozen fungal version in Map and templates."
+            else paste("This coordinate template has raw sequence evidence only.",
+              "Choose a route with a verified alignment, such as Fungi → Fungal ITS, to export aligned bases.")))
+          primer_alignment_mixer_study(source, result(), pair, selected_reference(), alignment_citations)
+        }, error = function(e) list(reason = conditionMessage(e)))
+      })
+      primerAlignmentExportServer("alignment", publication_study)
+    }
+    if(detailed_map) primerDetailOutputs(input,output,session,active_marker,
+      templates,selected_reference,selected_region,snapshot,catalog,sequence_result,
+      max_mismatches,inspect_pair,raw_fungal_reference,source_gaps)
+    choose_pair <- function(click) {
+      pair <- click$pair
+      if(length(pair)==1L && pair %in% result()$pairs$pair_id) focused_pair(pair)
+    }
+    shiny::observeEvent(input$comparison_pair,choose_pair(input$comparison_pair))
+    shiny::observeEvent(input$pair_click,choose_pair(input$pair_click))
+    output$has_inspected_pair <- shiny::reactive(length(inspect_pair())==1L)
+    output$has_comparisons <- shiny::reactive(nrow(result()$pairs)>0L)
+    shiny::outputOptions(output,"has_inspected_pair",suspendWhenHidden=FALSE)
+    shiny::outputOptions(output,"has_comparisons",suspendWhenHidden=FALSE)
+    output$selected_pair_status <- shiny::renderUI({
+      pair <- inspect_pair()
+      if(!length(pair)) return(NULL)
+      outside <- !pair %in% comparison_rows()$pair_id
+      if(!guided && !outside) return(NULL)
+      label <- result()$pairs$pair_label[match(pair,result()$pairs$pair_id)]
+      shiny::p(class="atlas-context-line",
+        if(guided) shiny::strong(label) else shiny::tags$a(href=paste0("#",ns("evidence")),shiny::strong(label)),
+        if(outside) " stays selected. No evaluation template yields a product within the active range." else
+          " selected for evidence.")
+    })
+    output$comparison <- shiny::renderUI({
+      value <- result()
+      if(!nrow(value$pairs)) return(shiny::p(class="atlas-context-line",
+        "Select one forward and one reverse primer to compare their products."))
+      rows <- comparison_rows()
+      if(!nrow(rows)) return(shiny::p(class="atlas-context-line",
+        "No selected pair yields a product within these length limits."))
+      products <- value$products
+      reference <- products[products$template_id %in% selected_reference(),,drop=FALSE]
+      reference_index <- match(rows$pair_id,reference$pair_id)
+      bp <- reference$amplicon_bp[reference_index]
+      coordinate_in_range <- reference$passes_length_filter[reference_index]
+      tiers <- primer_mixer_platform_tier(reference$physical_length_bp[reference_index])
+      uncertain <- reference$length_status[reference_index] %in% "unknown_source_gap"
+      window <- domain()
+      window_note <- function(i) {
+        if(length(window)!=2L || is.na(bp[i])) return(NULL)
+        product <- reference[reference_index[i],,drop=FALSE]
+        if(product$reverse_end<window[1L] || product$forward_start>window[2L]) "Outside this bp window"
+        else if(product$forward_start<window[1L] || product$reverse_end>window[2L]) "Partly in this bp window"
+      }
+      selected <- inspect_pair()
+      platform_label <- c(ILLUMINA="Illumina",PACBIO="PacBio",NANOPORE="Nanopore",BEYOND="Over 3,500 bp")
+      pair_button <- function(row, active) {
+        shiny::tags$button(type="button",class="explore-pair-choice",
+          `data-explore-pair`=row$pair_id,`aria-pressed`=if(active) "true" else "false",row$pair_label)
+      }
+      if(guided) {
+        return(shiny::tagList(
+          shiny::p(class="primer-side-meta", "Map coordinates are on ",
+            selected_reference() %||% "the coordinate template", "."),
+          shiny::tags$table(class="table table-sm explore-comparison primer-side-table",
+            shiny::tags$thead(shiny::tags$tr(
+              shiny::tags$th(scope="col","Pair and oligo sources"),
+              shiny::tags$th(scope="col","Product and template counts"))),
+            shiny::tags$tbody(lapply(seq_len(nrow(rows)),function(i) {
+              row <- rows[i,,drop=FALSE]
+              active <- identical(row$pair_id,selected)
+              pair <- value$pairs[match(row$pair_id,value$pairs$pair_id),,drop=FALSE]
+              oligos <- value$components[match(c(pair$forward_id,pair$reverse_id),
+                value$components$primer_id),,drop=FALSE]
+              product <- reference[reference_index[i],,drop=FALSE]
+              shiny::tags$tr(class=if(active) "is-selected" else NULL,
+                shiny::tags$th(scope="row",pair_button(row,active),
+                  lapply(seq_len(nrow(oligos)),function(j) {
+                    oligo <- oligos[j,,drop=FALSE]
+                    label <- .primer_mixer_text(oligo$citation)
+                    url <- .primer_mixer_text(oligo$source_url)
+                    if(!nzchar(label)) label <- "Source unavailable"
+                    shiny::div(class="primer-side-meta", paste0(oligo$direction, " · "),
+                      if(nzchar(url)) shiny::tags$a(href=url,target="_blank",rel="noopener",label) else label)
+                  })),
+                shiny::tags$td(
+                  if(is.na(bp[i])) shiny::div("No product on this reference") else shiny::tagList(
+                    shiny::div(paste0(format(product$forward_start,big.mark=",",trim=TRUE),
+                      "–",format(product$reverse_end,big.mark=",",trim=TRUE)," bp")),
+                    shiny::div(format(bp[i],big.mark=",",trim=TRUE),if(uncertain[i]) "encoded bp with primers" else "bp with primers"),
+                    shiny::div(format(product$internal_bp,big.mark=",",trim=TRUE),if(uncertain[i]) "encoded bp between sites" else "bp between sites"),
+                    if(uncertain[i]) shiny::div(class="primer-side-meta","Physical length and platform fit unresolved") else
+                      if(!isTRUE(coordinate_in_range[i])) shiny::div(class="primer-side-meta","Outside active range"),
+                    if(length(window_note(i))) shiny::div(class="primer-side-meta",window_note(i))),
+                  shiny::div(class="primer-side-meta","Exact",paste0(row$n_exact_products,"/",row$n_templates)),
+                  shiny::div(class="primer-side-meta","With substitutions",paste0(row$n_mismatch_products,"/",row$n_templates)),
+                  shiny::div(class="primer-side-meta","In range",paste0(row$n_length_eligible,"/",row$n_templates))))
+            })))))
+      }
+      shiny::tagList(
+        shiny::p(class="atlas-context-line",
+          "The coordinate product includes both primers and uses ungapped bases on ",selected_reference() %||% "the coordinate template",
+          ". The filter checks each of the ",nrow(value$templates)," evaluation templates. Select a pair to inspect its taxonomic fit."),
+        shiny::div(class="explore-table-wrap",shiny::tags$table(class="table explore-comparison",
+          shiny::tags$thead(shiny::tags$tr(lapply(c("Primer pair","Coordinate product","Exact","With substitutions","Templates in range"),
+            function(label) shiny::tags$th(scope="col",label)))),
+          shiny::tags$tbody(lapply(seq_len(nrow(rows)),function(i) {
+            row <- rows[i,,drop=FALSE]
+            active <- identical(row$pair_id,selected)
+            in_range <- row$n_length_eligible
+            shiny::tags$tr(class=if(active) "is-selected" else NULL,
+              shiny::tags$th(scope="row",pair_button(row,active)),
+              shiny::tags$td(if(is.na(bp[i])) "—" else shiny::tagList(
+                format(bp[i],big.mark=",",trim=TRUE),if(uncertain[i]) " encoded bp " else " bp ",
+                if(uncertain[i]) shiny::div(class="atlas-context-line","Physical length and platform fit unresolved") else
+                  shiny::tagList(shiny::span(class="explore-platform",`data-tier`=tiers[i],unname(platform_label[tiers[i]])),
+                    if(!isTRUE(coordinate_in_range[i])) shiny::div(class="atlas-context-line","Outside active range")),
+                if(length(window_note(i))) shiny::div(class="atlas-context-line",window_note(i)))),
+              shiny::tags$td(paste(row$n_exact_products,"/",row$n_templates)),
+              shiny::tags$td(paste(row$n_mismatch_products,"/",row$n_templates)),
+              shiny::tags$td(paste(in_range,"/",row$n_templates)))
+          })))))
     })
     display_table <- function(rows) {
       shiny::div(class="explore-table-wrap",shiny::tags$table(class="table table-sm",
@@ -404,45 +732,63 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
         shiny::tags$tbody(lapply(seq_len(nrow(rows)),function(i) shiny::tags$tr(lapply(rows[i,,drop=FALSE],function(value)
           shiny::tags$td(if(is.na(value)) "—" else as.character(value))))))))
     }
-    inspect_pair <- shiny::reactive({
-      pairs <- result()$pairs
-      if((input$inspect_pair %||% "") %in% pairs$pair_id) input$inspect_pair else head(pairs$pair_id,1L)
-    })
-    output$broader_evidence_ui <- shiny::renderUI({
-      if(is.null(on_evidence) || !(active_marker()=="ITS_FUNGAL" ||
-          (active_marker()=="COI" && target_group() %in% c("ALL","ARTHROPODS","METAZOA")))) return(NULL)
-      shiny::tagList(shiny::actionButton(ns("broader_evidence"),
-        if(active_marker()=="ITS_FUNGAL") "Inspect broader UNITE reference support" else "Open full arthropod COI reference fit",
-        class="btn-outline-primary btn-sm"),shiny::p(class="atlas-context-line",
-          "The broader reference collection has its own version and denominator. Exact oligo identities must be available; custom and modified primers do not inherit another assay's scores."))
-    })
-    output$fit_action <- shiny::renderUI({
-      if(is.null(on_fit) || !nrow(result()$pairs)) return(NULL)
-      shiny::actionButton(ns("open_fit"),"Check taxonomic fit for these combinations",class="btn-primary btn-sm")
-    })
-    shiny::observeEvent(input$open_fit, {
+    output$pair_inspector <- shiny::renderUI({
       value <- result()
-      if(!nrow(value$pairs) || is.null(on_fit)) return()
-      if(active_marker()=="ITS_FUNGAL") {
-        pair <- value$pairs[value$pairs$pair_id %in% inspect_pair(),,drop=FALSE]
-        if(nrow(pair)!=1L || is.null(on_evidence) || !isTRUE(on_evidence(pair,value$components))) return()
-      }
-      on_fit()
+      pair <- value$pairs[value$pairs$pair_id %in% inspect_pair(),,drop=FALSE]
+      if(nrow(pair)!=1L) return(NULL)
+      reference <- selected_reference()
+      product <- value$products[value$products$pair_id==pair$pair_id &
+        value$products$template_id %in% reference,,drop=FALSE]
+      shiny::tagList(shiny::h3(pair$pair_label),
+        if(active_marker()=="ITS_PLANT") shiny::p(class="atlas-context-line",
+          if(pair$evidence_status=="documented_pair")
+            shiny::tagList("This pair was evaluated in the paper’s mock communities. ",
+              shiny::tags$a(href="https://mbmg.pensoft.net/article/68155/#T3",target="_blank",rel="noopener",
+                "Kolter & Gemeinholzer 2021, Table 3"))
+          else "Exploratory combination of the selected primers."),
+        if(nrow(product)==1L && !is.na(product$amplicon_bp)) shiny::p(class="atlas-context-line",
+          paste0(reference," · ",product$internal_bp,
+            if(product$length_status=="unknown_source_gap") " encoded bp" else " bp",
+            " between primer sites · ",product$amplicon_bp,
+            if(product$length_status=="unknown_source_gap") " encoded bp" else " bp",
+            " including both primer sites",
+            if(product$length_status=="unknown_source_gap") " · Physical length and platform fit unresolved")))
     })
-    shiny::observeEvent(input$broader_evidence, {
-      value <- result(); pair <- value$pairs[value$pairs$pair_id %in% inspect_pair(),,drop=FALSE]
-      if(!is.null(on_evidence) && nrow(pair)==1L) on_evidence(pair,value$components)
+    has_broad_scope <- shiny::reactive(active_marker()=="ITS_FUNGAL" ||
+      (active_marker()=="COI" && target_group() %in% c("ALL","ARTHROPODS","METAZOA")))
+    output$broader_fit_available <- shiny::reactive(!is.null(broad_fit) && has_broad_scope())
+    shiny::outputOptions(output,"broader_fit_available",suspendWhenHidden=FALSE)
+    broad_result <- shiny::reactive({
+      shiny::req(isTRUE(input$broader_fit_open),!is.null(broad_fit),has_broad_scope(),length(inspect_pair())==1L)
+      value <- result()
+      broad_fit(value$pairs[value$pairs$pair_id==inspect_pair(),,drop=FALSE],value$components)
+    })
+    output$broader_fit <- shiny::renderUI({
+      evidence <- broad_result()
+      shiny::tagList(
+        shiny::p(shiny::strong(evidence$scope),
+          if(length(evidence$version)==1L && nzchar(evidence$version)) paste0(" · ",evidence$version),
+          if(is.finite(evidence$n_references)) paste0(" · ",format(evidence$n_references,big.mark=",",trim=TRUE)," retained records"),
+          if(!is.null(evidence$source_url)) shiny::tagList(" · ",
+            shiny::tags$a(href=evidence$source_url,target="_blank",rel="noopener","Source"))),
+        if(isTRUE(evidence$available)) shiny::tagList(
+          shiny::p(class="atlas-context-line",evidence$method,
+            " This collection has independent template counts and settings."),
+          display_table(evidence$summary)) else
+          shiny::p(class="atlas-context-line",evidence$reason))
     })
     output$template_results <- shiny::renderUI({
       value <- result(); pair <- inspect_pair()
       if(!length(pair)) return(shiny::p("Choose a combination first."))
       rows <- value$products[value$products$pair_id==pair,,drop=FALSE]
       if(!nrow(rows)) return(shiny::p("No templates are loaded. Add marker-matched FASTA to evaluate this candidate."))
+      uncertain <- rows$length_status %in% "unknown_source_gap"
       out <- data.frame(Template=rows$template_id,State=gsub("_"," ",rows$status),
-        `Product bp`=rows$amplicon_bp,`Internal bp`=rows$internal_bp,
+        `Product bp`=ifelse(uncertain,paste(rows$amplicon_bp,"encoded"),rows$amplicon_bp),
+        `Internal bp`=ifelse(uncertain,paste(rows$internal_bp,"encoded"),rows$internal_bp),
         `F substitutions`=rows$forward_mismatches,`R substitutions`=rows$reverse_mismatches,
         `F 3′ last 5`=rows$forward_terminal_5_mismatches,`R 3′ last 5`=rows$reverse_terminal_5_mismatches,
-        `Length eligible`=rows$passes_length_filter,check.names=FALSE)
+        `Length eligible`=ifelse(uncertain,"Unresolved source gap",rows$passes_length_filter),check.names=FALSE)
       display_table(out)
     })
     output$binding_trace <- shiny::renderUI({
@@ -470,12 +816,77 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
           if(nzchar(rows$source_url[i])) shiny::tags$a(href=rows$source_url[i],target="_blank",rel="noopener",rows$citation[i]) else rows$citation[i],
           shiny::div(class="atlas-context-line",rows$evidence_note[i]," ",rows$normalization_note[i])))))
     })
+    # Quick exports follow the exact view. The complete input cohort and raw
+    # sequences stay in the separately labelled evidence download.
+    has_sites <- shiny::reactive({
+      !is.null(selected_reference()) && !is.null(domain()) && nrow(overview_sites()$sites) > 0L
+    })
+    mapped_ids <- shiny::reactive({
+      data <- map_data()
+      if (is.null(data) || is.null(data$domain)) return(character())
+      if (guided) intersect(comparison_rows()$pair_id, data$rows$pair_id) else data$rows$pair_id
+    })
+    direct_actions <- function(view, graphic, scope) {
+      shiny::div(class = "atlas-card-actions", style = "align-items:center",
+        if (graphic) shiny::downloadButton(ns(paste0(view, "_svg")), "Download SVG", class = "btn-sm"),
+        shiny::downloadButton(ns(paste0(view, "_csv")), "Table CSV", class = "btn-sm"),
+        shiny::span(class = "atlas-context-line", scope))
+    }
+    output$overview_exports <- shiny::renderUI({
+      if (has_sites()) direct_actions("overview", TRUE, "Visible primer sites on this template")
+    })
+    output$comparison_exports <- shiny::renderUI({
+      if (nrow(comparison_rows())) direct_actions("comparison", length(mapped_ids()) > 0L,
+        if (length(mapped_ids())) "SVG shows plotted pairs. CSV includes every pair in this comparison."
+        else "Table only. No pairs are mapped on this template.")
+    })
+    view_name <- function(view, ext) paste0("primer-atlas-", active_marker(), "-", view, ".", ext)
+    output$overview_svg <- shiny::downloadHandler(
+      filename = function() view_name("sites", "svg"), contentType = "image/svg+xml",
+      content = function(file) {
+        shiny::req(has_sites())
+        writeLines(primer_mixer_view_svg(overview_chart(), active_marker(), selected_reference(),
+          "Primer sites"), file, useBytes = TRUE)
+      })
+    output$overview_csv <- shiny::downloadHandler(
+      filename = function() view_name("sites", "csv"), contentType = "text/csv",
+      content = function(file) {
+        shiny::req(has_sites())
+        sites <- overview_sites()$sites
+        sites <- sites[order(match(sites$direction, c("forward", "reverse")), sites$start, sites$primer_name), , drop = FALSE]
+        oligos <- catalog()[match(sites$primer_id, catalog()$primer_id), , drop = FALSE]
+        template <- templates()[match(selected_reference(), templates()$template_id), , drop = FALSE]
+        table <- data.frame(marker = active_marker(), template_id = selected_reference(),
+          template_version = .primer_mixer_export_field(template, "version"),
+          template_source = .primer_mixer_export_field(template, "source_url"),
+          window_start = domain()[1L], window_end = domain()[2L],
+          sites[c("primer_id", "primer_name", "direction", "start", "end", "match_type")],
+          partly_in_view = sites$start < domain()[1L] | sites$end > domain()[2L],
+          selected = sites$primer_id %in% c(forward(), reverse()),
+          oligos[c("source_sequence", "catalog_origin", "citation", "source_url")],
+          row.names = NULL, stringsAsFactors = FALSE)
+        primer_mixer_view_csv(table, file)
+      })
+    output$comparison_svg <- shiny::downloadHandler(
+      filename = function() view_name("comparison", "svg"), contentType = "image/svg+xml",
+      content = function(file) {
+        shiny::req(length(mapped_ids()) > 0L)
+        writeLines(primer_mixer_view_svg(comparison_chart(), active_marker(), selected_reference(),
+          "Compared amplicons"), file, useBytes = TRUE)
+      })
+    output$comparison_csv <- shiny::downloadHandler(
+      filename = function() view_name("comparison", "csv"), contentType = "text/csv",
+      content = function(file) {
+        shiny::req(nrow(comparison_rows()) > 0L)
+        table <- primer_mixer_comparison_table(result(), comparison_rows(), selected_reference(),
+          mapped_ids(), domain())
+        primer_mixer_view_csv(table, file)
+      })
     output$downloads_ui <- shiny::renderUI({
       shiny::div(class="atlas-card-actions",
         shiny::downloadButton(ns("download_results"),"Template results CSV",class="btn-sm"),
         shiny::downloadButton(ns("download_primers"),"Primer sequences CSV",class="btn-sm"),
         shiny::downloadButton(ns("download_table"),"Paper table HTML",class="btn-sm"),
-        shiny::downloadButton(ns("download_package"),"Evidence package ZIP",class="btn-sm"),
         if(!is.null(map_data()) && nrow(map_data()$rows)>0L && !is.null(domain()))
           shiny::downloadButton(ns("download_figure"),"Amplicon SVG",class="btn-sm"),
         if(nrow(templates())) shiny::downloadButton(ns("download_templates"),"Templates FASTA",class="btn-sm"))
@@ -537,6 +948,7 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
       writeLines(c("Primer Atlas: session candidate evidence",value$method,.primer_mixer_export_scope,
         "Inclusive encoded product bp = reverse site end - forward site start + 1.",
         "Internal bp = reverse site start - forward site end - 1.",
+        "Unknown-length source gap crossings retain encoded spans and original coordinates. Physical length, platform tier and length eligibility are unresolved.",
         "Source-template metadata retains original taxonomy. Taxonomic evidence additionally retains any explicitly user-provided session annotation.",
         "Predicted and partial source records remain labelled. Encoded sequence spans do not establish genomic PCR products or experimental amplification.",
         "Every requested combination is retained. Length/platform filters change displayed eligibility without changing template denominators."),
@@ -547,6 +959,6 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
       zip::zipr(file,list.files(directory,full.names=TRUE),root=directory,include_directories=FALSE)
     })
     list(catalog=catalog,templates=templates,forward=forward,reverse=reverse,result=result,
-      selected_reference=selected_reference,site_data=site_data,domain=domain,state=state,load_example=load_example)
+      selected_reference=selected_reference,selected_pair=inspect_pair,site_data=site_data,domain=domain,state=state,load_example=load_example)
   })
 }

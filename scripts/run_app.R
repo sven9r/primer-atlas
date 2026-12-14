@@ -7,7 +7,8 @@ if (dir.exists(local_r_library)) {
 }
 
 required <- c(
-  "shiny", "bslib", "readr", "dplyr", "stringr", "DT", "PrimerMiner"
+  "shiny", "bslib", "readr", "dplyr", "stringr", "DT",
+  "httr2", "jsonlite", "digest", "nanoparquet", "zip"
 )
 missing <- required[!vapply(required, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) {

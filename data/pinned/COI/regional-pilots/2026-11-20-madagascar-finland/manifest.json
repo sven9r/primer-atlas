@@ -1,0 +1,77 @@
+{
+  "source_files": {
+    "DS-MICROMA": {
+      "sha256": "b455e4f3c3d0c0bfa9744863de4ec8d5f4988a4f53c62bf092e356e50ad49380",
+      "bytes": 4839583,
+      "retrieval": {
+        "query": "recordsetcode:code:DS-MICROMA",
+        "query_url": "https://portal.boldsystems.org/api/query?query=recordsetcode%3Acode%3ADS-MICROMA&extent=full",
+        "retrieved_at": "2026-11-20T08:56:31.787112+00:00",
+        "rows": 2956,
+        "sha256": "b455e4f3c3d0c0bfa9744863de4ec8d5f4988a4f53c62bf092e356e50ad49380"
+      }
+    },
+    "DS-FILEPRO": {
+      "sha256": "d48365df39a349a5288e22fd9aa17058a431e15969d50725463adcc7fa5e5e90",
+      "bytes": 6656804,
+      "retrieval": {
+        "query": "recordsetcode:code:DS-FILEPRO",
+        "query_url": "https://portal.boldsystems.org/api/query?query=recordsetcode%3Acode%3ADS-FILEPRO&extent=full",
+        "retrieved_at": "2026-11-20T08:56:32.875002+00:00",
+        "rows": 4628,
+        "sha256": "d48365df39a349a5288e22fd9aa17058a431e15969d50725463adcc7fa5e5e90"
+      }
+    }
+  },
+  "intake_counts": {
+    "DS-MICROMA": {
+      "source_rows": 2956,
+      "marker_or_family_unresolved": 142,
+      "short_or_ambiguous_coi": 1,
+      "voucher_unresolved": 1414,
+      "eligible": 1398,
+      "duplicate_identity": 1
+    },
+    "DS-FILEPRO": {
+      "source_rows": 4628,
+      "generating_primers_outside_screen": 216,
+      "outside_region": 373,
+      "coordinate_unresolved": 22,
+      "voucher_unresolved": 6,
+      "short_or_ambiguous_coi": 1,
+      "eligible": 4010
+    }
+  },
+  "selected": 178,
+  "families": [
+    "Cosmopterigidae",
+    "Crambidae",
+    "Depressariidae",
+    "Gelechiidae"
+  ],
+  "reference_sha256": "44e882e0f2433a74ed141acca2e3b066ff2e46cc052f4ac0c1afb089407c8a2e",
+  "alignment_sha256": "8e047a7329e3032a21a882dff550594a9a6e055d478d9ed8546d88568c5be847",
+  "mafft_command": [
+    "mafft",
+    "--thread",
+    "4",
+    "--quiet",
+    "--keeplength",
+    "--addfragments",
+    "tmp/madagascar-coi-pilot/selected_fragments.fasta",
+    "data/reference/coi_reference_NC_001322.1.fasta"
+  ],
+  "software": "v7.526 (2024/Apr/26)",
+  "scope": "Matched Lepidoptera families represented by the Madagascar micromoth and Finland barcode datasets",
+  "pilot_id": "2026-11-20-madagascar-finland",
+  "datasets": {
+    "DS-MICROMA": "https://doi.org/10.5883/DS-MICROMA",
+    "DS-FILEPRO": "https://doi.org/10.5883/DS-FILEPRO"
+  },
+  "artifacts": {
+    "order_summary.csv": "c007b2391df6506e2fdc3c6ca71559a4bf842eaf3266c6670a94c20bd2e15591",
+    "paired_order_summary.csv": "b73c71a4d7c9ae0421ba4b2b0d157952da5d55c1c182414d168320b066bc4949",
+    "paired_family_summary.csv": "5b330b5b7cfa510b58f2cfd80c77b2f26062c9890ff07696a5c25d9ec7226c0e",
+    "family_inventory.csv": "8bad8a1d39497fc28df6cae24064823c85a70ffeb50a557c01d5dec81d03e877"
+  }
+}

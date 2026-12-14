@@ -123,8 +123,8 @@ class AnimalSourceChecks(unittest.TestCase):
 
     def test_bird_12s_and_arthropod_28s_keep_actual_primary_source_scope(self):
         primers = read_csv(ROOT / "data/catalog/animal_assay_primers.csv")
-        self.assertEqual(len(primers), 10)
-        self.assertEqual(len({p["component_id"] for p in primers}), 10)
+        self.assertEqual(len({p["component_id"] for p in primers}), len(primers))
+        self.assertEqual(len({p["primer_id"] for p in primers}), len(primers))
         by_name = {p["primer_name"]: p for p in primers}
         expected = {"MiBird-U-F": "GGGTTGGTAAATCTTGTGCCAGC", "MiBird-U-R": "CATAGTGGGGTATCTAATCCCAGTTTG",
                     "D2F": "AGAGAGAGTTCAAGAGTACGTG", "D3R": "TAGTTCACCATCTTTCGGGTCCC"}
@@ -150,6 +150,35 @@ class AnimalSourceChecks(unittest.TestCase):
         for primer in mitochondrial_16s:
             self.assertEqual(primer["doi"], "10.3897/zookeys.876.37244")
             self.assertIn("not transferred to Daphnia", primer["evidence_note"])
+
+    def test_bird_12s_published_pairs_retain_exact_oligos_and_roles(self):
+        bird_12s = [p for p in read_csv(ROOT / "data/catalog/animal_assay_primers.csv")
+                    if p["marker_id"] == "12S_MT" and p["target_group"] == "BIRDS"]
+        expected = {
+            "BIRD_MIBIRD_U": ("GGGTTGGTAAATCTTGTGCCAGC", "CATAGTGGGGTATCTAATCCCAGTTTG"),
+            "BIRD_BIRT": ("YGGTAAATCYTGTGCCAGC", "AAGTCCTTAGAGTTTYAAGCGTT"),
+            "BIRD_LIBIRD": ("AGARATGGGCTACATT", "CTTACCTTGTTACGACTT"),
+            "BIRD_AVES01": ("GATTAGATACCCCACTATGC", "GTTTTAAGCGTTTGTGCTCG"),
+            "BIRD_AVES02": ("CATACCGCCGTCGCCAG", "GAAAATGTAGCCCATTTCTTCC"),
+            "BIRD_12SA_12SH": ("CTGGGATTAGATACCCCACTAT", "CCTTGACCTGTCTTGTTAGC"),
+        }
+        memberships = {}
+        sources = {s["key"]: s for s in read_csv(ROOT / "data/catalog/sources.csv")}
+        catalog_input = {s["key"]: s for s in read_csv(ROOT / "data/citations.csv")}
+        for primer in bird_12s:
+            self.assertEqual(sources[primer["source_key"]]["doi"], primer["doi"])
+            self.assertEqual(sources[primer["source_key"]], catalog_input[primer["source_key"]])
+            self.assertTrue(primer["verification_url"].startswith("https://"))
+            for pair in primer["documented_pair_ids"].split("|"):
+                memberships.setdefault(pair, []).append(primer)
+        for pair, sequences in expected.items():
+            self.assertEqual([(p["direction"], p["sequence"])
+                              for p in sorted(memberships[pair], key=lambda p: p["direction"])],
+                             list(zip(("forward", "reverse"), sequences)))
+        self.assertEqual({p["primer_name"]: p["direction"] for p in memberships["BIRD_AVES02"]},
+                         {"Aves02-R": "forward", "Aves02-F": "reverse"})
+        self.assertTrue(all("source name and 5′ to 3′ sequence are preserved" in p["evidence_note"]
+                            for p in memberships["BIRD_AVES02"]))
 
     def test_drosophila_rna_matches_its_contiguous_genomic_copy(self):
         proof = self.manifest["genomic_correspondences"][0]

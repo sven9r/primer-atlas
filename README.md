@@ -26,6 +26,19 @@ fungal snapshots also bundle their exact sequences and alignments for recovery;
 large COI sequence and score artifacts remain outside Git.
 See [DEPLOYMENT.md](DEPLOYMENT.md) for review, publication and data activation.
 
+## Maps and downloads
+
+Use **Primer map → Overview** for the displayed page. Click rows to build a
+selection and open **Compare** for those rows only. **Download SVG** keeps
+editable text. **Table CSV** includes primer names, available sequences,
+coordinates, lengths and sources. **Printable table** saves an HTML file.
+Downloads can include session entries. Review them before sharing.
+
+**What would you like to investigate?** opens a menu above the map.
+The [coverage guide](docs/coverage-and-exports.md) describes the specimen
+map, family gaps and aquatic review. These dated summaries are packaged
+independently of the currently loaded scoring reference.
+
 For a concise statement of scope, completed work, operational status, and next
 milestones, see [PROJECT_STATUS.md](PROJECT_STATUS.md). Human-readable changes
 are recorded in [PATCHNOTES.md](PATCHNOTES.md); the synchronized machine-readable
@@ -74,12 +87,12 @@ DOI. The default map highlights TAReuk V4, E572F/E1009R V4, 1391F/EukBr V9,
 and Uni18SF/Uni18SR as recognizable starting points rather than universal
 recommendations.
 
-The Region Comparison tab joins exact primer-binding sequences to accession-level
-reference geography. It compares two countries or territories at each primer
-position, retains exact sequences, and reports within-order summaries so a
-taxonomic sampling difference is not mislabelled a regional PCR effect. Its
-interactive globe shows the two activated subsets and distinguishes plotted
-coordinates from the larger located/all denominator.
+**More → Compare regions · COI** lets you define two subsets by country,
+territory or locality, then compare them at a shared taxonomic rank.
+The [origin map](docs/coi-specimen-origins.md) plots reported coordinates.
+The summary keeps records with only text labels or unknown origins in view.
+The [Madagascar–Finland pilot](docs/madagascar-coi-primer-pilot.md) uses
+two fixed BOLD collections, independent of the interactive filters.
 
 The planned Hawaiʻi–Madagascar insect COI range study has separate
 [study-region definitions and taxon-range evidence methods](docs/range-evidence-methods.md).
@@ -96,8 +109,9 @@ option. Every supported order needs primer evaluation at least by family,
 with ecological comparisons using the matching reference and habitat scope.
 The bee publication alignment retains its study provenance. The growing
 general panel joins frozen accession taxonomy to its sequence-level scores
-for family summaries. A versioned inventory of families without references
-and the ecological refinements remain incomplete. See
+for family summaries. The [first local inventory](docs/coi-family-inventory.md)
+identifies missing families. Habitat assignments and recurring updates to
+the specimen origin data remain open. See
 [the growing-reference contract](docs/growing-reference-contract.md) for the
 implementation gaps and completion gates.
 
@@ -160,8 +174,15 @@ The app opens in your web browser. If it does not open automatically, copy the
 local URL printed in the terminal (normally `http://127.0.0.1:3838`) into a
 browser.
 
-Required app packages are `shiny`, `bslib`, `readr`, `dplyr`, `stringr`, `DT`,
-and the project-local pinned `PrimerMiner`.
+The December preview uses the existing local COI snapshot when launched with
+`ATLAS_PREVIEW_COI_RELEASE=20261119-coi-family-inventory-qa`. Use that setting
+only in a checkout containing the full snapshot. Without it, the app uses
+the configured hosted or bundled reference.
+
+Required app packages include `shiny`, `bslib`, `readr`, `dplyr`, `stringr`, `DT`,
+`httr2`, `jsonlite`, `digest`, `nanoparquet` and `zip`. The app bundles the
+pinned PrimerMiner evaluator. The regression suite also uses the installed
+package to check parity.
 The expanded-reference rebuild additionally uses `jsonlite`, `readxl`, and
 `xml2`; empirical-table extraction uses Python `python-docx`.
 

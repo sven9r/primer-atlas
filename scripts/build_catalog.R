@@ -58,6 +58,14 @@ markers <- data.frame(
   geographic_fields = c("country|locality|lat_lon", "planned", "planned", "planned", "planned", "planned", "planned"),
   stringsAsFactors = FALSE
 )
+plant_marker <- data.frame(
+  marker_id="ITS_PLANT", display_name="Plant nuclear ITS", molecule_context="nuclear rDNA",
+  coordinate_reference="X52320.1:1-1100", reference_version="plant-starter-v1", reference_length=1100L,
+  coordinate_model="sequence_with_landmarks", status="pilot", screening_artifact_id="plant_starter_v1",
+  expanded_artifact_id="", source_name="NCBI / Kolter & Gemeinholzer 2021",
+  source_url="https://doi.org/10.3897/mbmg.5.68155", available_lineage_ranks="primer_catalog",
+  geographic_fields="planned", stringsAsFactors=FALSE)
+markers <- rbind(markers, plant_marker)
 write_catalog(markers, "markers.csv")
 
 organism_groups <- data.frame(
@@ -83,12 +91,15 @@ organism_groups <- data.frame(
   sort_order = seq_len(11),
   stringsAsFactors = FALSE
 )
+organism_groups <- rbind(organism_groups, data.frame(group_id="PLANTS", label="Plants", icon="🌱",
+  description="Vascular plant DNA barcoding and metabarcoding", sort_order=12L, stringsAsFactors=FALSE))
 write_catalog(organism_groups, "organism_groups.csv")
 
 marker_group_rows <- list(
   COI = c(METAZOA = "primary", ARTHROPODS = "primary", FISH = "secondary", ZOOPLANKTON = "secondary"),
   `12S_MT` = c(METAZOA = "primary", FISH = "primary", BIRDS = "primary"),
   ITS_FUNGAL = c(FUNGI = "primary"),
+  ITS_PLANT = c(PLANTS = "primary"),
   `18S` = c(METAZOA = "secondary", FUNGI = "secondary", PROTISTS = "primary", PHYTOPLANKTON = "primary", ZOOPLANKTON = "primary"),
   `16S_PROK` = c(BACTERIA = "primary", ARCHAEA = "primary", PLANT_MICROBIOME = "primary"),
   `16S_MT` = c(METAZOA = "primary", ARTHROPODS = "primary", FISH = "primary", ZOOPLANKTON = "secondary"),
@@ -106,6 +117,9 @@ marker_organism_groups <- do.call(rbind, lapply(names(marker_group_rows), functi
   )
 }))
 rownames(marker_organism_groups) <- NULL
+plant <- marker_organism_groups$marker_id=="ITS_PLANT"
+marker_organism_groups$evidence_note[plant] <- "Vascular plant ITS oligos and primer-pair evaluation from Kolter & Gemeinholzer 2021. Reference map uses a source-backed Arabidopsis interval."
+marker_organism_groups$source_url[plant] <- "https://doi.org/10.3897/mbmg.5.68155"
 write_catalog(marker_organism_groups, "marker_organism_groups.csv")
 
 landmarks <- data.frame(

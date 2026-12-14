@@ -1,0 +1,23 @@
+display_group,root_taxids,scope_status,scope_note,root_rank
+Acari,6933,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,subclass
+Amphipoda,6821,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Araneae,6893,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Blattodea,85823,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Coleoptera,7041,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Collembola,30001,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,class
+Decapoda,6683,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Diptera,7147,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Ephemeroptera,30073,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Hemiptera,7524,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Hymenoptera,7399,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Isopoda,29979,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Lepidoptera,7088,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Megaloptera,50553,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Neuroptera,7516,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Odonata,6961,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Orthoptera,6993,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Plecoptera,50622,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Psocodea,1930602,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Siphonaptera,7509,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Thysanoptera,30262,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order
+Trichoptera,30263,snapshot_bounded,Family-rank descendants of this root in the dated NCBI Taxonomy snapshot. Completeness against specialist checklists and non-INSDC taxonomy has not been verified.,order

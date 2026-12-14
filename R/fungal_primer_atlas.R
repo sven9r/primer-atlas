@@ -210,14 +210,14 @@ fungal_primer_atlas_data <- function(snapshot,accession,region="ALL") {
   data.frame(catalog_id=ids,label_x=(xmin+xmax)/2,label_left=xmin,label_right=xmax,lane=lanes)
 }
 
-fungal_primer_atlas <- function(data,selected_forward=character(),selected_reverse=character(),click_input="fungal_atlas_primer_click",variant_catalog=NULL,viewport_width=NULL) {
+fungal_primer_atlas <- function(data,selected_forward=character(),selected_reverse=character(),click_input="fungal_atlas_primer_click",variant_catalog=NULL,viewport_width=NULL,export=FALSE) {
   if(!is.list(data) || !all(c("rows","landmarks","panels","missing","catalog","accession","version_id") %in% names(data))) stop("Build an explicit frozen primer-atlas context first")
   responsive <- !is.null(viewport_width)
   if(responsive && (!is.numeric(viewport_width) || length(viewport_width)!=1L || is.na(viewport_width) ||
-      !is.finite(viewport_width) || viewport_width<320)) stop("Atlas viewport width must be one finite pixel width of at least 320.")
+      !is.finite(viewport_width) || viewport_width<240)) stop("Atlas viewport width must be one finite pixel width of at least 240.")
   width <- if(responsive) as.numeric(viewport_width) else 1000
-  left <- if(responsive) 40 else 65
-  right <- if(responsive) width-28 else 965
+  left <- if(responsive && width < 400) 22 else if(responsive) 40 else 65
+  right <- if(responsive && width < 400) width-18 else if(responsive) width-28 else 965
   if(is.null(variant_catalog)) variant_catalog <- data.frame(catalog_id=character(),direction=character(),parent_catalog_id=character())
   if(!all(c("catalog_id","direction","parent_catalog_id") %in% names(variant_catalog)) || anyDuplicated(variant_catalog$catalog_id)) stop("Atlas variant identity is incomplete")
   if(any(!selected_forward %in% c(data$catalog$catalog_id[data$catalog$direction=="forward"],variant_catalog$catalog_id[variant_catalog$direction=="forward"])) ||
@@ -225,7 +225,7 @@ fungal_primer_atlas <- function(data,selected_forward=character(),selected_rever
   data$rows$parent_catalog_id <- data$rows$catalog_id
   data$rows$parent_direction <- data$rows$direction
   data$rows$parent_primer_name <- data$rows$primer_name
-  data$rows$orientation_derived <- FALSE
+  data$rows$orientation_derived <- rep(FALSE,nrow(data$rows))
   selected_variants <- variant_catalog[variant_catalog$catalog_id %in% c(selected_forward,selected_reverse),,drop=FALSE]
   if(nrow(selected_variants)) {
     if(!exists("fungal_orientation_validate",mode="function")) stop("Source the orientation helper before rendering reversed primers")
@@ -247,6 +247,7 @@ fungal_primer_atlas <- function(data,selected_forward=character(),selected_rever
     data$rows$three_prime_bp[index] <- if(variant$direction=="forward") parent$end else parent$start
   }
   tags <- htmltools::tags
+  if(export && (!nrow(data$panels) || !nrow(data$rows))) stop("No displayed primer placements to export")
   if(!nrow(data$panels)) return(tags$div(class="fungal-primer-atlas",tags$p("No individually verified primer placements are available in this view. Missing or ambiguous sites do not establish locus absence.")))
   panel_tags <- lapply(seq_len(nrow(data$panels)),function(p) {
     panel <- data$panels[p,,drop=FALSE];bounds<-c(panel$start,panel$end)
@@ -345,26 +346,81 @@ fungal_primer_atlas <- function(data,selected_forward=character(),selected_rever
           tags$text(x=dp$label_x[i],y=gene_y+34+dp$lane[i]*18,`text-anchor`="middle",fill="#64748b",`font-size`=13,row$label))))
       }
     }
+    if(export) return(list(height=height, children=children))
     tags$section(class="fungal-atlas-panel",`data-panel-id`=panel$panel_id,
       tags$h4(panel$title),tags$p(class="fungal-atlas-axis-note",paste0(format(panel$start,big.mark=","),"–",format(panel$end,big.mark=",")," raw bp · ",
         if(grepl("gene_intervals|region_intervals",panel$basis)) "Source gene and region intervals" else
           if(grepl("adjoining_SSU",panel$basis)) "Source regions with adjoining SSU context" else
             if(grepl("landmark_and",panel$basis)) "Mapped region with surrounding raw bases" else "Verified sites; gene boundaries unavailable")),
-      tags$div(class="fungal-atlas-scroll",tags$svg(class="fungal-atlas-svg",viewBox=paste(0,0,width,height),role="img",
+      tags$div(class="fungal-atlas-scroll",tags$svg(class="fungal-atlas-svg",viewBox=paste(0,0,width,height),role="group",
         width=if(responsive) width else NULL,height=if(responsive) height else NULL,
         style=if(responsive) paste0("width:",width,"px;min-width:0;max-width:none;height:auto") else NULL,
         `data-layout-width`=width,`data-axis-left`=left,`data-axis-right`=right,
         `data-domain-start`=bounds[1L],`data-domain-end`=bounds[2L],
         `aria-label`=paste(panel$title,"individual verified primer sites on",data$accession),children)))
   })
+  if(export) return(.fungal_atlas_files(data,panel_tags,width,c(selected_forward,selected_reverse)))
   tags$div(class=paste("fungal-primer-atlas",if(responsive) "is-responsive" else ""),`data-version-id`=data$version_id,`data-accession`=data$accession,
     tags$style(htmltools::HTML(".fungal-atlas-panel{margin:0 0 20px}.fungal-atlas-panel h4{font-size:1rem;margin:10px 0 2px}.fungal-atlas-axis-note,.fungal-atlas-context{font-size:.8rem;color:#64748b;margin:0 0 8px}.fungal-atlas-scroll{overflow-x:auto;max-width:100%;border:1px solid #e2e8f0;border-radius:10px;background:#fff}.fungal-atlas-svg{display:block;width:100%;height:auto}.fungal-primer-atlas:not(.is-responsive) .fungal-atlas-svg{min-width:1000px}.fungal-primer-atlas.is-responsive .fungal-atlas-svg{min-width:0}.fungal-atlas-primer:focus-visible{outline:2px solid #4f46e5}.fungal-atlas-scroll-cue{font-size:.8rem;color:#64748b;margin:4px 0}@media(min-width:1100px){.fungal-atlas-scroll-cue{display:none}}")),
-    tags$p(class="fungal-atlas-context",paste0(nrow(data$rows)," uniquely placed primers in this view · UNITE catalog; positions on NCBI ",data$accession," · raw bp. Blue → forward; red ← reverse. Click: select → reverse direction → remove. Up to five each.")),
-    if(!responsive) tags$p(class="fungal-atlas-scroll-cue","Scroll sideways to see the complete gene bar and primer labels."),panel_tags,
+    tags$p(class="fungal-atlas-context","Blue is forward. Red is reverse. Activate a primer to select, reverse, then remove it."),
+    if(!responsive) tags$p(class="fungal-atlas-scroll-cue","Scroll sideways to see the complete gene bar and primer labels."),
+    panel_tags,
+    tags$p(class="fungal-atlas-context",paste0(nrow(data$rows)," uniquely placed primers in this view · UNITE catalog; positions on NCBI ",data$accession," · raw bp")),
     tags$details(tags$summary(paste0(nrow(data$missing)," catalog primers have missing, multiple or unavailable placements on this template")),
       tags$p("These site states do not establish amplification failure or absence of the locus. Boundary primers can appear in both panels with the same selection identity."),
       tags$div(class="fungal-atlas-scroll",tags$table(class="table table-sm",tags$thead(tags$tr(tags$th("Primer"),tags$th("Direction"),tags$th("Site evidence"))),
       tags$tbody(lapply(seq_len(nrow(data$missing)),function(i) tags$tr(tags$td(data$missing$primer_name[i]),tags$td(data$missing$direction[i]),
         tags$td(paste0(data$missing$placement_reason[i],if(is.finite(data$missing$n_matches[i]) && data$missing$n_matches[i]>1L)
           paste0(" · ",data$missing$n_matches[i]," compatible matches") else "")))))))))
+}
+
+# Keep the same arrow layout, including boundary sites drawn in both panels.
+# One CSV row per catalog identity lists every panel where that site appears.
+.fungal_atlas_files <- function(data, layers, width, selected) {
+  tags <- htmltools::tags
+  rows <- data$rows
+  rows$selected <- rows$catalog_id %in% selected
+  rows$region <- data$region
+  rows$panels <- vapply(seq_len(nrow(rows)), function(i) {
+    visible <- rows$start[i] <= data$panels$end & rows$end[i] >= data$panels$start
+    paste(data$panels$panel_id[visible], collapse=" | ")
+  }, character(1))
+  columns <- c("primer_name","direction","selected","catalog_id","accession","version_id",
+    "region","panels","gene_locus","start","end","three_prime_bp","site_status",
+    "orientation_derived","parent_catalog_id","parent_primer_name","parent_direction",
+    "reference","primary_reference_key","primary_reference_url","source_url")
+  rows <- rows[,intersect(columns,names(rows)),drop=FALSE]
+  height <- vapply(layers, function(layer) layer$height + 58, numeric(1))
+  tops <- 100 + c(0, cumsum(height))
+  total <- sum(height) + 108
+  panels <- lapply(seq_along(layers), function(i) {
+    p <- data$panels[i,,drop=FALSE]
+    children <- lapply(layers[[i]]$children, function(tag) {
+      # Strip the interactive input and keyboard controls from the static file.
+      if (tag$name == "g") {
+        remove <- c("data-primer-input","role","tabindex","style","aria-label","aria-pressed")
+        tag$attribs <- tag$attribs[!names(tag$attribs) %in% remove]
+      }
+      tag
+    })
+    tags$g(transform=paste0("translate(0 ",tops[i],")"), `data-panel-id`=p$panel_id,
+      `data-domain-start`=p$start,`data-domain-end`=p$end,
+      tags$line(x1=24,x2=width-24,y1=0,y2=0,stroke="#cbd5e1"),
+      tags$text(x=30,y=27,fill="#0f172a",`font-size`=18,`font-weight`=700,
+        paste0(p$title," · ",p$start,"–",p$end," bp")),
+      tags$g(transform="translate(0 34)",children))
+  })
+  title <- paste("Fungal primer sites ·",data$accession,"·",data$region)
+  svg <- tags$svg(xmlns="http://www.w3.org/2000/svg",width=width,height=total,
+    viewBox=paste(0,0,width,total),`font-family`="Arial, Helvetica, sans-serif",
+    tags$title(title),
+    tags$desc("Individual reference placements. The same primer may appear in adjacent panels. These observations do not establish PCR success."),
+    tags$rect(x=0,y=0,width=width,height=total,fill="#ffffff"),
+    tags$text(x=30,y=30,`font-size`=22,`font-weight`=700,fill="#0f172a",title),
+    tags$text(x=30,y=55,`font-size`=15,fill="#475569",
+      paste0("UNITE catalog · NCBI template · ",data$version_id," · ",nrow(rows)," displayed primers · ",sum(rows$selected)," highlighted")),
+    tags$text(x=30,y=80,`font-size`=14,fill="#475569",
+      "Blue arrows point forward. Red arrows point in reverse. Positions describe the template only."),
+    panels)
+  list(svg=as.character(svg), table=rows)
 }

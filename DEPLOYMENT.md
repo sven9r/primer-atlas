@@ -2,6 +2,13 @@
 
 ## Posit Connect Cloud
 
+The December bundle contains separate November specimen metadata and family
+aggregates under `data/pinned/COI/`. Keep `ATLAS_PREVIEW_COI_RELEASE` unset
+on the hosted service. Publishing the app requires no change to the R2
+pointer. Verify the current comparison downloads, the dated specimen map
+and the Madagascar spider family filter after publication. The hosted
+marker release can have different membership and alignment availability.
+
 Connect this public GitHub repository in Connect Cloud and deploy `app.R` from
 `main`. Set `ATLAS_MANIFEST_BASE_URL` to the public R2 URL ending in `/releases`.
 Runtime writes are caches only and may disappear when a worker stops.
@@ -11,6 +18,16 @@ swapping that session's reference; a failed check preserves the current cohort.
 Without the environment variable, it can only inspect the bundled pointer.
 The Connect bundle includes the unchanged pinned PrimerMiner evaluator and
 tables, so custom COI scoring does not require the installed build-only package.
+
+From the repository root, regenerate and verify the Connect manifest after
+changing deployed files. Add new deployment files to Git before generating it.
+
+```bash
+Rscript scripts/write_connect_manifest.R
+Rscript tests/test_bundle_size.R
+```
+
+The check compares the tracked deployment file list and every file checksum.
 
 ## Cloudflare R2
 
@@ -74,4 +91,5 @@ for controlled recovery tests; it is not the recurring storage backend.
 ## GitHub Pages
 
 Set Pages source to GitHub Actions. The documentation workflow publishes `docs/`.
-Update the Launch Atlas URL in `docs/index.html` after the first Connect deploy.
+The Launch Atlas links on `docs/index.html` and `docs/status.html` point to the
+existing [Posit Connect Cloud service](https://01a0cdbb-4448-22b4-500c-b5329e3b1904.share.connect.posit.cloud/).

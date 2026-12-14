@@ -9,7 +9,7 @@ worker <- tempfile('coi_install_fixture_')
 dir.create(worker)
 on.exit(unlink(worker, recursive = TRUE), add = TRUE)
 for(folder in c('R','scripts','data/derived/coi_reference_panel','data/provenance')) dir.create(file.path(worker,folder),recursive=TRUE)
-for(file in c('R/data_layer.R','R/coi_retention.R','scripts/update_order_reference_panels.R')) stopifnot(file.copy(file.path(repo,file),file.path(worker,file)))
+for(file in c('R/data_layer.R','R/coi_retention.R','R/coi_family_inventory.R','scripts/update_order_reference_panels.R')) stopifnot(file.copy(file.path(repo,file),file.path(worker,file)))
 if(dir.exists(file.path(repo,'.Rlib'))) stopifnot(file.symlink(file.path(repo,'.Rlib'),file.path(worker,'.Rlib')))
 groups <- c('OrderA','OrderB')
 write.csv(data.frame(order=groups,environment_group='fixture'),file.path(worker,'data/orders_22.csv'),row.names=FALSE)
@@ -38,9 +38,10 @@ for(i in seq_along(groups)) {
  write_fasta(headers[row],sequences[row],file.path(worker,'data/primerminer/raw',groups[i],paste0(groups[i],'_GB.fasta')))
 }
 old_dir <- getwd(); previous <- Sys.getenv(c('COI_USE_EXISTING_PANEL','COI_PANEL_DIR','COI_PREVIOUS_PANEL_DIR',
-  'COI_PYTHON','pythonLocation','LD_LIBRARY_PATH'),unset=NA_character_)
+  'COI_FAMILY_COVERAGE_DIR','COI_FAMILY_TAXONOMY_DIR','COI_PYTHON','pythonLocation','LD_LIBRARY_PATH'),unset=NA_character_)
 on.exit({setwd(old_dir);for(name in names(previous))if(is.na(previous[[name]]))Sys.unsetenv(name)else do.call(Sys.setenv,setNames(list(previous[[name]]),name))},add=TRUE)
 setwd(worker)
+Sys.unsetenv(c('COI_FAMILY_COVERAGE_DIR','COI_FAMILY_TAXONOMY_DIR'))
 Sys.setenv(COI_USE_EXISTING_PANEL='true',COI_PANEL_DIR='data/derived/coi_reference_panel',COI_PREVIOUS_PANEL_DIR='data/derived/coi_reference_panel')
 run <- function(report_failure=TRUE){
  log <- file.path(worker,'installer.log')
@@ -64,7 +65,7 @@ stopifnot(dir.exists(file.path(python_prefix,'lib')))
 injected_lib <- file.path(worker,'injected-R-lib');dir.create(injected_lib)
 writeLines(c('import json,os,sys,requests',
   'from pathlib import Path',
-  'Path("python_launch.json").write_text(json.dumps(dict(version=sys.version.split()[0], executable=sys.executable, requests=requests.__version__, library_path=os.environ.get("LD_LIBRARY_PATH", ""))))'),
+  'Path("python_launch.json").write_text(json.dumps(dict(version=sys.version.split()[0], executable=sys.executable, requests=requests.__version__, library_path=os.environ.get("LD_LIBRARY_PATH", ""), args=sys.argv)))'),
   file.path(worker,'scripts/build_coi_reference_panel.py'))
 Sys.setenv(COI_USE_EXISTING_PANEL='false',COI_PYTHON=python,pythonLocation=python_prefix,
   LD_LIBRARY_PATH=injected_lib)
@@ -74,6 +75,26 @@ library_paths <- strsplit(runtime$library_path,.Platform$path.sep,fixed=TRUE)[[1
 stopifnot(identical(library_paths[1],file.path(python_prefix,'lib')),injected_lib %in% library_paths,
   identical(normalizePath(runtime$executable),python),nzchar(runtime$requests),
   identical(before,vapply(raw_paths,atlas_sha256,character(1))))
+taxonomy_source <- file.path(worker,'taxonomy source')
+dir.create(taxonomy_source)
+writeLines('{}',file.path(taxonomy_source,'source.json'))
+writeLines(c('from pathlib import Path','import json,sys',
+  'output = Path(sys.argv[sys.argv.index("--output-dir") + 1])',
+  'output.mkdir()',
+  'Path("family_builder_launch.json").write_text(json.dumps(sys.argv))'),
+  file.path(worker,'scripts/build_coi_family_inventory.py'))
+Sys.setenv(COI_FAMILY_TAXONOMY_DIR=taxonomy_source)
+stopifnot(run()==0L)
+coverage_call <- jsonlite::fromJSON(file.path(worker,'family_builder_launch.json'))
+runtime <- jsonlite::fromJSON(file.path(worker,'python_launch.json'))
+stopifnot(identical(coverage_call[2:7],c('build','--source-dir',taxonomy_source,'--panel-dir','data/derived/coi_reference_panel','--output-dir')),
+  identical(tail(runtime$args,2),c('--family-coverage-dir',coverage_call[8])),
+  identical(before,vapply(raw_paths,atlas_sha256,character(1))))
+Sys.setenv(COI_FAMILY_COVERAGE_DIR=file.path(worker,'explicit coverage'))
+unlink(file.path(worker,'family_builder_launch.json'))
+stopifnot(run()==0L,!file.exists(file.path(worker,'family_builder_launch.json')),
+  identical(tail(jsonlite::fromJSON(file.path(worker,'python_launch.json'))$args,2),
+            c('--family-coverage-dir',Sys.getenv('COI_FAMILY_COVERAGE_DIR'))))
 # A selected interpreter without requests must stop at preflight, before the
 # acquisition fixture or any retained input is touched.
 no_dependency <- file.path(worker,'scripts/python_without_site_packages')

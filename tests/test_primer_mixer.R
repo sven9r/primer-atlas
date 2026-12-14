@@ -148,4 +148,23 @@ stopifnot(all(paste0("pr2_18s_",pr2_source$primer_id) %in% library$primer_id))
 fish_templates <- primer_mixer_templates(target_group="FISH")
 if(nrow(fish_templates)) stopifnot(is.logical(fish_templates$partial),
   all(fish_templates$partial[fish_templates$accession_version %in% c("FJ915075.1","FJ710886.1")]))
+
+# The published overview uses exact documented memberships, not the mixer grid.
+bird_catalog <- library[library$marker_id=="12S_MT" & library$target_group=="BIRDS",,drop=FALSE]
+bird_templates <- primer_mixer_templates(marker_id="12S_MT",target_group="BIRDS")
+chicken <- bird_templates[bird_templates$template_id=="BIRDS_NC_001323.1_12S_MT",,drop=FALSE]
+published <- primer_mixer_published_overview(bird_catalog,chicken)
+bird_lengths <- c(BIRD_MIBIRD_U=230L,BIRD_BIRT=310L,BIRD_LIBIRD=224L,
+  BIRD_AVES01=92L,BIRD_AVES02=117L,BIRD_12SA_12SH=273L)
+expected <- published$rows[match(names(bird_lengths),published$rows$pair_id),,drop=FALSE]
+stopifnot(identical(expected$aligned_amplicon_bp,unname(bird_lengths)),
+  all(expected$reference_accession=="NC_001323.1"),
+  expected$targeted_region_bp[expected$pair_id=="BIRD_BIRT"]==268L,
+  expected$forward_primer[expected$pair_id=="BIRD_AVES02"]=="Aves02-R",
+  expected$reverse_mismatches[expected$pair_id=="BIRD_AVES02"]==1L,
+  all(published$primers$source_key %in% published$citations$key))
+strict <- primer_mixer_published_overview(bird_catalog,chicken,max_mismatches=0L)
+stopifnot(!any(grepl("^mix_",published$rows$pair_id)),
+  all(table(published$primers$pair_id)==2L),
+  all(c("BIRD_AVES02","BIRD_12SA_12SH") %in% strict$unmapped$pair_id))
 message("Generic primer mixer tests passed: Cartesian candidates, measured coordinates, mismatches, 3-prime orientation, ambiguity, marker isolation and source identity.")

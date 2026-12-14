@@ -10,8 +10,9 @@ atlas_manifest_path <- function(marker_id, root = getwd(), release_id = NULL) {
   file.path(root, "data", "releases", marker_id, release_id, "manifest.json")
 }
 
-atlas_read_manifest <- function(marker_id, root = getwd(), release_id = NULL) {
-  remote_base <- sub("/+$", "", Sys.getenv("ATLAS_MANIFEST_BASE_URL", ""))
+atlas_read_manifest <- function(marker_id, root = getwd(), release_id = NULL,
+    remote_base = Sys.getenv("ATLAS_MANIFEST_BASE_URL", "")) {
+  remote_base <- sub("/+$", "", remote_base)
   fallback <- atlas_manifest_path(marker_id, root, release_id)
   remote_error <- NULL
   if (nzchar(remote_base)) {

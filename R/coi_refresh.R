@@ -74,7 +74,9 @@ coi_reference_refresh_coordinator <- function(initial, root = getwd(),
       candidate_identity <- coi_reference_release_identity(state)
       if (identical(state$manifest$release_version, current$version) && identical(candidate_identity, current_identity)) {
         list(changed = FALSE, reference = current,
-          status = list(phase = "current", checked_at = now(), message = if (hosted) {
+          status = list(phase = "current", checked_at = now(), message = if (isTRUE(state$pinned_preview)) {
+            "This session uses the pinned local COI preview."
+          } else if (hosted) {
             "This session has the latest verified hosted reference."
           } else "This session matches the bundled reference. Hosted update checks are not configured."))
       } else {

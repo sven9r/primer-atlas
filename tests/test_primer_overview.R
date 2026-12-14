@@ -23,6 +23,10 @@ citations <- read.csv("data/citations.csv", stringsAsFactors = FALSE)
 facets <- read.csv("data/catalog/primer_pair_facets.csv", stringsAsFactors = FALSE)
 diet <- read.csv("data/catalog/primer_pair_diet_uses.csv", stringsAsFactors = FALSE)
 folmer <- read.csv("data/derived/folmer_region.csv", stringsAsFactors = FALSE)
+folmer_pair <- geometry[geometry$pair_id == "FOLMER", , drop = FALSE]
+stopifnot(nrow(folmer_pair) == 1L, folmer$start == 42L, folmer$end == 699L,
+  folmer$end - folmer$start + 1L == 658L,
+  folmer_pair$aligned_amplicon_bp == 709L, folmer_pair$targeted_region_bp == 658L)
 fish <- geometry[geometry$pair_id == "FISH_F2_R1", , drop = FALSE]
 components <- primers[primers$pair_id == fish$pair_id, , drop = FALSE]
 coi <- primer_overview_map(fish, components, markers[markers$marker_id == "COI", ],

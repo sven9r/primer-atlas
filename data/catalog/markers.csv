@@ -6,3 +6,4 @@
 "16S_PROK","Bacterial / archaeal 16S","prokaryotic rDNA","SILVA release-specific","planned",,"landmark_alignment","planned","","","SILVA","https://www.arb-silva.de/","planned","planned"
 "16S_MT","Animal mitochondrial 16S","mitochondrial","NCBI taxon-panel release-specific","planned",,"sequence_alignment","planned","","","NCBI","https://www.ncbi.nlm.nih.gov/","planned","planned"
 "28S","Eukaryotic 28S","nuclear rDNA","SILVA LSU release-specific","planned",,"landmark_alignment","planned","","","SILVA","https://www.arb-silva.de/","planned","planned"
+"ITS_PLANT","Plant nuclear ITS","nuclear rDNA","X52320.1:1-1100","plant-starter-v1",1100,"sequence_with_landmarks","pilot","plant_starter_v1","","NCBI / Kolter & Gemeinholzer 2021","https://doi.org/10.3897/mbmg.5.68155","primer_catalog","planned"

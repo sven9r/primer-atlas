@@ -60,7 +60,7 @@ shiny::testServer(app$serverFuncSource(), {
     any(grepl("ZBJ-Art", arthropod_labels, fixed = TRUE)),
     any(grepl("Spidprey", arthropod_labels, fixed = TRUE)),
     nrow(overview_visible_rows()) == 0L,
-    grepl("No verified primer products match", empty_map, fixed = TRUE),
+    grepl("No primer pairs match the current filters.", empty_map, fixed = TRUE),
     !grepl('class="primer-map"', empty_map, fixed = TRUE)
   )
 

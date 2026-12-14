@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0.0",
+  "marker_id": "COI",
+  "inventory_id": "coi-family-v1-8bff9461e4501607",
+  "source_id": "ncbi-2026-11-01",
+  "source_manifest_sha256": "a0ecc90a41f754850932cfb9f81717988afa80300b3eba18d3ec3ba546dd5160",
+  "panel_release_id": "2026-10-11-coi-growing-02",
+  "panel_run_manifest_sha256": "7123903338379244c39c7d30357c4fbf6f4f2abf664f5570a481e5f220980287",
+  "sparse_below": 3,
+  "supported_display_groups": 22,
+  "retained_count": 12860,
+  "verified_marker_count": 11977,
+  "assignment_resolution_counts": {
+    "deleted_taxid": 206,
+    "merged": 19,
+    "resolved": 12572,
+    "unresolved_family": 50,
+    "unresolved_order": 13
+  },
+  "artifacts": {
+    "groups.csv": {
+      "path": "groups.csv",
+      "sha256": "98d6b63e0e4a523ff3763a85391b0d6f7c547e8b5c4895a6dd7a73e2bed6a865"
+    },
+    "constituent_orders.csv": {
+      "path": "constituent_orders.csv",
+      "sha256": "f433336067a5af2397e5fc9988d5f6417c068eb9be0f94bf82c5f1f64d493700"
+    },
+    "families.csv": {
+      "path": "families.csv",
+      "sha256": "92603d1112d861fc20d47439cb0ea1356f6bfa217605ceed9e6a8889eba01844"
+    },
+    "assignments.csv": {
+      "path": "assignments.csv",
+      "sha256": "6e6b4b1f6bb022b553ab95a1c958d8481b2630eb3bf78d755e7db5249aac36b7"
+    }
+  }
+}

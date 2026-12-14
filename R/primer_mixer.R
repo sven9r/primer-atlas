@@ -90,7 +90,7 @@ primer_mixer_reverse <- function(component) {
 # Normalize unfrozen working catalogs for a shared selector. Stable original
 # catalog IDs are retained where supplied. Duplicated legacy pair membership
 # does not create duplicate chemical components.
-primer_mixer_catalog <- function(root = ".") {
+primer_mixer_catalog <- function(root = ".", fungal_components = NULL) {
   read <- function(path) {
     path <- file.path(root, path)
     if (!file.exists(path)) return(data.frame())
@@ -121,12 +121,14 @@ primer_mixer_catalog <- function(root = ".") {
     marker_id = "18S", source_url = fields(pr2, "source_url"), citation = fields(pr2, "reference"),
     catalog_origin = "PR2_primer_2.1.1", target_scope = fields(pr2, "specificity"),
     evidence_note = paste("PR2 catalog component; applicability to the selected animal group requires template evidence.", fields(pr2, "remarks")), stringsAsFactors = FALSE)
-  unite <- read("data/catalog/unite_primers.csv")
+  unite <- if(is.null(fungal_components)) read("data/catalog/unite_primers.csv") else fungal_components
   if (nrow(unite)) blocks[[length(blocks)+1L]] <- data.frame(primer_name = fields(unite, "primer_name"),
     sequence = fields(unite, "sequence"), direction = fields(unite, "direction"), marker_id = "ITS_FUNGAL",
     source_url = fields(unite, "primary_reference_url"), citation = fields(unite, "reference"),
+    primary_reference_key = fields(unite, "primary_reference_key"),
     catalog_origin = "UNITE_primer_catalog", target_scope = fields(unite, "target"),
-    gene_locus=fields(unite,"gene_locus"),evidence_note = fields(unite, "remarks"), stringsAsFactors = FALSE)
+    gene_locus=fields(unite,"gene_locus"),source_direction=fields(unite,"source_direction"),
+    evidence_note=trimws(paste(fields(unite,"remarks"),fields(unite,"direction_note"))),stringsAsFactors=FALSE)
   fish <- read("data/catalog/fish_assay_primers.csv")
   if (nrow(fish)) {
     fish$catalog_origin <- "fish_assay_catalog"
@@ -136,6 +138,11 @@ primer_mixer_catalog <- function(root = ".") {
   if(nrow(animal)) {
     animal$catalog_origin <- "animal_assay_catalog"
     blocks[[length(blocks)+1L]] <- animal
+  }
+  plant <- read("data/catalog/plant_assay_primers.csv")
+  if(nrow(plant)) {
+    plant$catalog_origin <- "plant_assay_catalog"
+    blocks[[length(blocks)+1L]] <- plant
   }
   rows <- .primer_mixer_bind(blocks)
   if (!nrow(rows)) return(rows)
@@ -214,7 +221,7 @@ primer_mixer_parse_fasta <- function(text, marker_id, max_templates = 100L, max_
   best_start=integer(), best_end=integer(), best_mismatches=integer(), ambiguous_template_bases=integer(),
   binding_sequence_primer_oriented=character(), stringsAsFactors=FALSE)
 
-.primer_mixer_find_site <- function(sequence, primer, direction, max_mismatches) {
+.primer_mixer_find_site <- function(sequence, primer, direction, max_mismatches, gaps = NULL) {
   out <- list(status="sequence_unavailable", start=NA_integer_, end=NA_integer_, mismatches=NA_integer_,
     terminal_5_mismatches=NA_integer_, terminal_base_mismatch=NA, mismatch_positions_5_to_3="",
     n_best_sites=0L, best_start=NA_integer_, best_end=NA_integer_, best_mismatches=NA_integer_,
@@ -230,7 +237,12 @@ primer_mixer_parse_fasta <- function(text, marker_id, max_templates = 100L, max_
   template_bases <- strsplit(sequence, "", fixed=TRUE)[[1L]]
   query_bases <- strsplit(query, "", fixed=TRUE)[[1L]]
   starts <- seq_len(n)
-  mismatches <- ambiguous <- integer(n)
+  # Explicit unknown assembly gaps are unrepresented sequence. Search the
+  # remaining concrete reference positions without renumbering the template.
+  if(NROW(gaps)) for(i in seq_len(nrow(gaps)))
+    starts <- starts[starts + width - 1L < gaps$start[i] | starts > gaps$end[i]]
+  if(!length(starts)) return(out)
+  mismatches <- ambiguous <- integer(length(starts))
   for (k in seq_len(width)) {
     observed <- template_bases[starts+k-1L]
     incompatible <- !observed %in% codes[[query_bases[k]]]
@@ -251,8 +263,8 @@ primer_mixer_parse_fasta <- function(text, marker_id, max_templates = 100L, max_
   out$best_mismatches <- as.integer(mismatches[best[1L]])
   out$n_best_sites <- length(best)
   if (length(best)==1L) {
-    out$best_start <- best[1L]
-    out$best_end <- best[1L]+width-1L
+    out$best_start <- starts[best[1L]]
+    out$best_end <- out$best_start+width-1L
   }
   if (out$best_mismatches > max_mismatches) {
     out$status <- if (any(ambiguous > 0L & mismatches <= max_mismatches)) "ambiguous_template_candidate" else "no_site_within_mismatch_limit"
@@ -280,7 +292,7 @@ primer_mixer_parse_fasta <- function(text, marker_id, max_templates = 100L, max_
 # Scan individual components for an overview without requiring any pair
 # selection. The explicit cap bounds the work on an interactive Shiny worker.
 primer_mixer_sites <- function(components, templates, marker_id, max_mismatches = 0L,
-  max_search_bases = 2500000L) {
+  max_search_bases = 2500000L, source_gaps = NULL) {
   if (!is.data.frame(components) || !all(c("primer_id","sequence","direction","marker_id") %in% names(components))) stop("Site scanning requires identified marker-specific oligos.")
   if (!is.data.frame(templates) || !all(c("template_id","sequence","marker_id") %in% names(templates))) stop("Site scanning requires explicit raw template identities and marker IDs.")
   if (anyNA(components$primer_id) || anyDuplicated(components$primer_id) || anyNA(templates$template_id) || anyDuplicated(templates$template_id)) stop("Component and template identities must be unique.")
@@ -289,11 +301,12 @@ primer_mixer_sites <- function(components, templates, marker_id, max_mismatches 
   if (!nrow(components) || !nrow(templates)) return(.primer_mixer_empty_sites())
   if (any(!components$direction %in% c("forward","reverse"))) stop("Assign forward or reverse directions before scanning.")
   .primer_mixer_bind(lapply(seq_len(nrow(templates)),function(ti) {
+    gaps <- source_gaps[source_gaps$template_id %in% templates$template_id[ti], , drop = FALSE]
     .primer_mixer_bind(lapply(seq_len(nrow(components)),function(ci) {
       matching_marker <- !is.na(templates$marker_id[ti]) && !is.na(components$marker_id[ci]) &&
         templates$marker_id[ti]==marker_id && components$marker_id[ci]==marker_id
       value <- .primer_mixer_find_site(if (matching_marker) templates$sequence[ti] else NA_character_,
-        .primer_mixer_sequence(components$sequence[ci])$sequence,components$direction[ci],max_mismatches)
+        .primer_mixer_sequence(components$sequence[ci])$sequence,components$direction[ci],max_mismatches,gaps)
       if (!matching_marker) value$status <- "marker_mismatch"
       data.frame(template_id=templates$template_id[ti],primer_id=components$primer_id[ci],direction=components$direction[ci],
         as.data.frame(value,stringsAsFactors=FALSE),stringsAsFactors=FALSE)
@@ -457,6 +470,11 @@ primer_mixer_templates <- function(root = ".", marker_id = NULL, target_group = 
     if(!all_groups) animal <- animal[toupper(animal$target_group) %in% group,,drop=FALSE]
     result <- .primer_mixer_bind(list(result,animal))
   }
+  plant_path <- file.path(root,"data/pinned/PLANT_STARTER/v1/templates.csv")
+  if(dir.exists(dirname(plant_path)) && (is.null(group) || group %in% c("ALL","PLANTS"))) {
+    plant <- .primer_mixer_read_starter_csv(plant_path)
+    result <- .primer_mixer_bind(list(result,plant))
+  }
   coi_path <- file.path(root,"data/reference/coi_reference_NC_001322.1.fasta")
   if (file.exists(coi_path) && (all_groups || group %in% c("ARTHROPODS","ARTHROPODA"))) {
     lines <- readLines(coi_path,warn=FALSE)
@@ -482,7 +500,8 @@ primer_mixer_templates <- function(root = ".", marker_id = NULL, target_group = 
 }
 
 primer_mixer_build <- function(catalog, forward_ids, reverse_ids, templates, marker_id,
-  max_mismatches = 0L, min_bp = 0L, max_bp = Inf, max_templates = 100L, max_total_bases = 200000L) {
+  max_mismatches = 0L, min_bp = 0L, max_bp = Inf, max_templates = 100L, max_total_bases = 200000L,
+  source_gaps = NULL) {
   required <- c("primer_id", "primer_name", "sequence", "direction", "marker_id")
   if (!is.data.frame(catalog) || !all(required %in% names(catalog))) stop("Mixer catalog requires ", paste(required, collapse=", "), ".")
   if (anyNA(catalog$primer_id) || anyDuplicated(catalog$primer_id)) stop("Primer IDs must be unique and nonmissing.")
@@ -515,16 +534,23 @@ primer_mixer_build <- function(catalog, forward_ids, reverse_ids, templates, mar
   if (nrow(grid)) pairs <- do.call(rbind,lapply(seq_len(nrow(grid)),function(i) {
     f <- components[match(grid$forward_id[i],components$primer_id),,drop=FALSE]
     r <- components[match(grid$reverse_id[i],components$primer_id),,drop=FALSE]
+    status <- "newly_assembled_candidate"
+    if (marker_id=="ITS_PLANT" && all(c(f$catalog_origin,r$catalog_origin)=="plant_assay_catalog")) {
+      documented <- intersect(strsplit(f$documented_pair_ids,"|",fixed=TRUE)[[1L]],
+        strsplit(r$documented_pair_ids,"|",fixed=TRUE)[[1L]])
+      if (any(nzchar(documented))) status <- "documented_pair"
+    }
     data.frame(pair_id=paste0("mix_",.primer_mixer_hash(paste(marker_id,f$primer_id,r$primer_id,sep="\036"))),
       pair_label=paste(f$primer_name,r$primer_name,sep=" + "),forward_id=f$primer_id,reverse_id=r$primer_id,
       forward_primer=f$primer_name,reverse_primer=r$primer_name,forward_sequence=f$sequence,reverse_sequence=r$sequence,
-      marker_id=marker_id,evidence_status="newly_assembled_candidate",stringsAsFactors=FALSE)
+      marker_id=marker_id,evidence_status=status,stringsAsFactors=FALSE)
   }))
   sites <- .primer_mixer_empty_sites()
   if (nrow(components) && nrow(templates)) sites <- .primer_mixer_bind(lapply(seq_len(nrow(templates)),function(ti) {
+    gaps <- source_gaps[source_gaps$template_id %in% templates$template_id[ti], , drop = FALSE]
     .primer_mixer_bind(lapply(seq_len(nrow(components)),function(ci) {
       value <- .primer_mixer_find_site(if (identical(as.character(templates$marker_id[ti]),marker_id)) templates$sequence[ti] else NA_character_,
-        components$sequence[ci],components$direction[ci],max_mismatches)
+        components$sequence[ci],components$direction[ci],max_mismatches,gaps)
       if (is.na(templates$marker_id[ti]) || templates$marker_id[ti]!=marker_id) value$status <- "marker_mismatch"
       data.frame(template_id=templates$template_id[ti],primer_id=components$primer_id[ci],direction=components$direction[ci],
         as.data.frame(value,stringsAsFactors=FALSE),stringsAsFactors=FALSE)
@@ -554,6 +580,23 @@ primer_mixer_build <- function(catalog, forward_ids, reverse_ids, templates, mar
         reverse_terminal_5_mismatches=r$terminal_5_mismatches,passes_length_filter=mapped && span>=min_bp && span<=max_bp,stringsAsFactors=FALSE)
     }))
   }))
+  products$length_status <- rep("unavailable", nrow(products))
+  products$length_status[!is.na(products$amplicon_bp)] <- "encoded_span"
+  products$physical_length_bp <- products$amplicon_bp
+  products$source_gap_intervals <- products$source_gap_url <- products$source_gap_archive <-
+    products$source_gap_sha256 <- rep(NA_character_, nrow(products))
+  if (NROW(source_gaps) && nrow(products)) {
+    for (id in intersect(unique(source_gaps$template_id), products$template_id)) {
+      own <- which(products$template_id == id & !is.na(products$amplicon_bp))
+      intersections <- fungal_source_gap_span(products$forward_start[own], products$reverse_end[own],
+        source_gaps[source_gaps$template_id == id, , drop = FALSE])
+      products[own, names(intersections)] <- intersections
+    }
+    uncertain <- !is.na(products$source_gap_intervals)
+    products$length_status[uncertain] <- "unknown_source_gap"
+    products$physical_length_bp[uncertain] <- NA_integer_
+    products$passes_length_filter[uncertain] <- FALSE
+  }
   summary <- data.frame(pair_id=character(),pair_label=character(),n_templates=integer(),n_matching_marker_templates=integer(),
     n_exact_products=integer(),n_mismatch_products=integer(),n_length_eligible=integer(),n_ambiguous=integer(),
     n_partial=integer(),n_no_eligible_sites=integer(),n_unavailable=integer(),stringsAsFactors=FALSE)
@@ -567,7 +610,9 @@ primer_mixer_build <- function(catalog, forward_ids, reverse_ids, templates, mar
   }))
   list(components=components,pairs=pairs,sites=sites,products=products,summary=summary,templates=templates,marker_id=marker_id,
     settings=list(max_mismatches=as.integer(max_mismatches),min_bp=min_bp,max_bp=max_bp),
-    method="Unique best full-length ungapped oligo site per direction, IUPAC-compatible concrete reference bases, substitution counts and terminal-five mismatch counts; no indels. Product coordinates are inclusive raw input bases. No PCR probability is inferred.")
+    method=paste0("Unique best full-length ungapped oligo site per direction, IUPAC-compatible concrete reference bases, substitution counts and terminal-five mismatch counts; no indels. Product coordinates are inclusive raw input bases.",
+      if(NROW(source_gaps)) " Sites are searched in represented sequence outside annotated unknown-length assembly gaps. Crossing products retain encoded coordinates and unresolved physical length.",
+      " No PCR probability is inferred."))
 }
 
 # Convert a selected template's measured products to the established COI-style
@@ -578,13 +623,27 @@ primer_mixer_platform_tier <- function(bp) {
   ifelse(is.na(bp),NA_character_,ifelse(bp<=500L,"ILLUMINA",ifelse(bp<=2000L,"PACBIO",ifelse(bp<=3500L,"NANOPORE","BEYOND"))))
 }
 
-primer_mixer_overview_data <- function(result, template_id) {
+primer_mixer_product_length <- function(products) {
+  if ("physical_length_bp" %in% names(products)) return(products$physical_length_bp)
+  # Accept results created by the previous mixer schema.
+  bp <- products$amplicon_bp
+  bp[which(products$length_status %in% "unknown_source_gap")] <- NA_integer_
+  bp
+}
+
+primer_mixer_map_products <- function(products, include_uncertain = FALSE) {
+  if(!isTRUE(include_uncertain) || !"length_status" %in% names(products)) return(products$passes_length_filter)
+  products$passes_length_filter | products$length_status %in% "unknown_source_gap"
+}
+
+primer_mixer_overview_data <- function(result, template_id,
+    include_uncertain = result$settings$show_uncertain_products) {
   ti <- match(template_id,result$templates$template_id)
   if (length(ti)!=1L || is.na(ti)) stop("Choose one template from this mixer result.")
   template <- result$templates[ti,,drop=FALSE]
   sequence <- template$sequence[1L]
   length_bp <- if (is.na(sequence)) 0L else nchar(sequence)
-  rows <- result$products[result$products$template_id==template_id & result$products$passes_length_filter,,drop=FALSE]
+  rows <- result$products[result$products$template_id==template_id & primer_mixer_map_products(result$products, include_uncertain),,drop=FALSE]
   rows$pair_label <- result$pairs$pair_label[match(rows$pair_id,result$pairs$pair_id)]
   rows$pair_start <- rows$forward_start; rows$pair_end <- rows$reverse_end
   rows$aligned_amplicon_bp <- rows$amplicon_bp; rows$targeted_region_bp <- rows$internal_bp
@@ -593,7 +652,11 @@ primer_mixer_overview_data <- function(result, template_id) {
   rows$use_case <- rep("Session mix and match candidate",nrow(rows))
   rows$folmer_overlap_bp <- rep(NA_integer_,nrow(rows))
   rows$length_basis <- rep("Inclusive ungapped raw template bases; internal bp excludes both oligos",nrow(rows))
-  rows$platform_tier <- primer_mixer_platform_tier(rows$amplicon_bp)
+  uncertain <- rows$length_status %in% "unknown_source_gap"
+  rows$length_basis[uncertain] <- "Encoded reference span. Physical length is unknown across an annotated source gap."
+  rows$placement_status[uncertain] <- paste0(rows$placement_status[uncertain],
+    ". Physical length unknown across a source gap")
+  rows$platform_tier <- primer_mixer_platform_tier(primer_mixer_product_length(rows))
   primers <- .primer_mixer_bind(lapply(seq_len(nrow(result$pairs)),function(i) {
     pair <- result$pairs[i,,drop=FALSE]
     cs <- result$components[match(c(pair$forward_id,pair$reverse_id),result$components$primer_id),,drop=FALSE]
@@ -608,4 +671,46 @@ primer_mixer_overview_data <- function(result, template_id) {
     reference_version=if("version" %in% names(template)) .primer_mixer_text(template$version[1L]) else "session_input",stringsAsFactors=FALSE),
     reference_length=length_bp,reference_sequence=sequence,template_id=template_id,
     focus=c(start=1,end=max(2L,length_bp)),domain=c(min=1,max=max(2L,length_bp)))
+}
+
+primer_mixer_published_overview <- function(catalog, template, max_mismatches = 1L) {
+  stopifnot(nrow(template) == 1L, nrow(catalog) > 0L, nzchar(template$accession_version))
+  marker_id <- template$marker_id[[1L]]
+  memberships <- strsplit(catalog$documented_pair_ids, "|", fixed = TRUE)
+  pair_ids <- unique(unlist(memberships, use.names = FALSE))
+  pair_ids <- pair_ids[nzchar(pair_ids)]
+  mapped <- lapply(pair_ids, function(id) {
+    members <- catalog[vapply(memberships, function(ids) id %in% ids, logical(1)), , drop = FALSE]
+    f <- members$primer_id[members$direction == "forward"]
+    r <- members$primer_id[members$direction == "reverse"]
+    stopifnot(length(f) == 1L, length(r) == 1L)
+    result <- primer_mixer_build(members, f, r, template, marker_id, max_mismatches = max_mismatches)
+    result$pairs$pair_id <- result$products$pair_id <- id
+    labels <- unique(members$pair_name[members$pair_id == id & nzchar(members$pair_name)])
+    if (length(labels) == 1L) result$pairs$pair_label <- labels
+    result
+  })
+  stopifnot(length(mapped) > 0L)
+  result <- mapped[[1L]]
+  for (field in c("pairs", "products")) {
+    result[[field]] <- .primer_mixer_bind(lapply(mapped, `[[`, field))
+  }
+  result$components <- catalog
+  data <- primer_mixer_overview_data(result, template$template_id)
+  data$marker$coordinate_reference <- template$accession_version
+  data$rows$reference_accession <- rep(template$accession_version, nrow(data$rows))
+  data$rows$use_case <- rep("Published assay", nrow(data$rows))
+  data$rows$platform_tier <- NULL
+  data$rows$placement_status <- ifelse(data$rows$status == "exact_product", "Exact reference sites",
+    paste0("Reference substitutions (forward / reverse): ", data$rows$forward_mismatches,
+      " / ", data$rows$reverse_mismatches))
+  data$primers$source_key <- catalog$source_key[match(data$primers$primer_id, catalog$primer_id)]
+  data$citations$key <- catalog$source_key[match(data$citations$key, paste0("mixer_", catalog$primer_id))]
+  data$citations <- data$citations[!duplicated(data$citations$key), , drop = FALSE]
+  for (role in c("forward", "reverse")) {
+    data$rows[[paste0(role, "_primer")]] <- result$pairs[[paste0(role, "_primer")]][
+      match(data$rows$pair_id, result$pairs$pair_id)]
+  }
+  data$unmapped <- result$pairs[!result$pairs$pair_id %in% data$rows$pair_id, , drop = FALSE]
+  data
 }

@@ -13,7 +13,8 @@ stopifnot(
   ) %in% env$pair_meta$pair_id)
 )
 stopifnot(
-  setequal(env$marker_rows_for_organism("ALL", released_only = TRUE)$marker_id, c("COI", "ITS_FUNGAL", "18S")),
+  setequal(env$marker_rows_for_organism("ALL", released_only = TRUE)$marker_id,
+    c("COI", "ITS_FUNGAL", "ITS_PLANT", "18S")),
   setequal(env$marker_rows_for_organism("FUNGI", released_only = TRUE)$marker_id, c("ITS_FUNGAL", "18S")),
   identical(env$marker_rows_for_organism("PROTISTS", released_only = TRUE)$marker_id, "18S")
 )
@@ -83,6 +84,8 @@ shiny::testServer(env$server, {
   # and stale COI facets. Capture actual client messages rather than assuming
   # a test-session input changes automatically when update*Input is called.
   sent <- list()
+  shortcuts <- list()
+  session$sendCustomMessage <- function(type, message) shortcuts[[type]] <<- message
   session$sendInputMessage <- function(inputId, message) sent[[inputId]] <<- message
   session$setInputs(
     map_organism = "ARTHROPODS", map_marker = "COI", pair_select = "ANML",
@@ -92,6 +95,7 @@ shiny::testServer(env$server, {
   session$flushReact()
   session$setInputs(go_18s = 1L)
   session$flushReact()
+  stopifnot(identical(shortcuts[["primer-map-shortcut"]], list(marker = "18S", group = "ALL")))
   defaults <- c("PR2_18S_008", "PR2_18S_017", "PR2_18S_027", "PR2_18S_040")
   stopifnot(sent$map_organism$value == "ALL", sent$map_marker$value == "18S",
             grepl('value="18S"', sent$map_marker$options, fixed = TRUE),
@@ -125,8 +129,10 @@ shiny::testServer(env$server, {
 
   # The landing button shares the same route and remains usable when already
   # on the all-group 18S pilot; it cannot leave a pending navigation override.
+  shortcuts <- list()
   session$setInputs(go_18s_start = 1L)
   session$flushReact()
+  stopifnot(identical(shortcuts[["primer-map-shortcut"]], list(marker = "18S", group = "ALL")))
   stopifnot(sent$map_marker$value == "18S", sent$main_nav$value == "find",
             setequal(sent$pair_select_18s$value, defaults), is.null(map_navigation_marker()))
 })

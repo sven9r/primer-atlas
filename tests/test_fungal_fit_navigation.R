@@ -19,6 +19,9 @@ stopifnot(grepl("Taxonomic fit", ui, fixed = TRUE),
           grepl('id="primer_overview_controls"',ui,fixed=TRUE))
 stopifnot(length(regmatches(ui,gregexpr('id="primer_map"',ui,fixed=TRUE))[[1L]])==1L,
           !grepl('<details[^>]*id="primer-evidence-inspector"[^>]* open',ui))
+stopifnot(grepl('id="primer-investigation-nav"',ui,fixed=TRUE),
+          grepl('data-coi-stage="compare"',ui,fixed=TRUE),
+          grepl('data-explore-stage="evidence"',ui,fixed=TRUE))
 for (route in c("start", "find", "fit", "taxa", "regions", "thermal", "sources")) {
   stopifnot(grepl(paste0('data-value="', route, '"'), ui, fixed = TRUE))
 }
@@ -32,6 +35,14 @@ for (id in buttons) {
 for (id in c("fit_marker", "fungal-open_fit", "fungal_fit-open_explorer")) {
   stopifnot(grepl(paste0('id="', id, '"'), ui, fixed = TRUE))
 }
+fit_ui <- xml2::read_html(ui)
+heatmap_heading <- xml2::xml_find_all(fit_ui,
+  '//h2[@id="coi-mismatch-overview" and not(ancestor::details)]')
+stopifnot(length(heatmap_heading) == 1L,
+          length(xml2::xml_find_all(fit_ui, '//button[@id="coi-open-families"]')) == 1L)
+fit_conditions <- xml2::xml_attr(xml2::xml_find_all(xml2::read_html(ui),
+  '//*[@data-display-if and contains(@data-display-if, "input.fit_marker")]'), "data-display-if")
+stopifnot(setequal(fit_conditions, c("input.fit_marker == 'COI'", "input.fit_marker == 'ITS_FUNGAL'")))
 
 versions <- fungal_read_index(remote = FALSE)
 v1_id <- versions$id[startsWith(versions$id, "v1-")][1]
@@ -71,12 +82,14 @@ shiny::testServer(env$server, {
   session$setInputs(go_fungal_fit = 1L)
   session$flushReact()
   stopifnot(sent$main_nav$value == "fit", sent$fit_marker$value == "ITS_FUNGAL",
-      sent$fungal_fit_source$value == "UNITE")
+      sent$fungal_fit_source$value == "UNITE", is.null(sent$map_marker), is.null(sent$map_organism),
+      unite_fit_workspace$pair() %in% unite_fit_workspace$data()$pairs$pair_id)
   session$setInputs(fit_marker = "ITS_FUNGAL")
   session$flushReact()
   session$setInputs(go_fit = 1L)
   session$flushReact()
   stopifnot(sent$main_nav$value == "fit", sent$fit_marker$value == "COI",
+    is.null(sent$map_marker), is.null(sent$map_organism),
     input$detail_order == "Araneae", input$detail_pair == "MCO",
     identical(input$order_pair_select, c("MCO", "ANML")))
 
@@ -97,8 +110,13 @@ shiny::testServer(env$server, {
   session$setInputs(map_marker="ITS_FUNGAL",primer_overview_region="ITS",
       primer_overview_reference="PZ962702.1",primer_overview_platform="ALL")
   session$flushReact()
+  fit_selection_update <- sent$fit_marker
+  session$setInputs(main_nav="fit",fit_marker="COI")
+  session$flushReact()
+  stopifnot(identical(sent$fit_marker,fit_selection_update), input$map_marker=="ITS_FUNGAL")
+  session$setInputs(main_nav="find")
   stopifnot(nrow(fungal_builder_result()$selected_pairs)==0L,nrow(fungal_atlas_data()$rows)>0L)
-  session$setInputs(fungal_builder_examples=1L,fungal_overview_mode="amplicons")
+  session$setInputs(fungal_builder_examples=1L)
   session$flushReact()
   overview <- fungal_overview_data()
   stopifnot(nrow(overview$pair_meta)>=10L,length(unique(overview$pair_meta$accession))==1L,
@@ -111,24 +129,95 @@ shiny::testServer(env$server, {
   stopifnot(overview_selected_pair()==pair,fungal_overview_broad_selection()$available,
       fungal_overview_broad_selection()$pair==pair,unite_explorer_workspace$pair()==pair,
       fungal_workspace$snapshot()$manifest$id==v3_id)
+  session$setInputs(fungal_builder_open_fit=1L)
+  session$flushReact()
+  stopifnot(sent$main_nav$value=="fit",sent$fit_marker$value=="ITS_FUNGAL",sent$fungal_fit_source$value=="UNITE",
+    fungal_unite_fit_context()$request$pair==pair,unite_fit_workspace$pair()==pair)
   request <- fungal_overview_evidence()
   request$forward_sequence <- "AAAA"
   fungal_overview_evidence(request)
   session$flushReact()
   stopifnot(!fungal_overview_broad_selection()$available,
       grepl("not both covered",output$primer_overview_evidence_status$html,fixed=TRUE),
+      identical(unite_fit_workspace$pair(),pair),
       fungal_workspace$snapshot()$manifest$id==v3_id)
   set_fungal_overview_evidence(pair,92L)
-  session$setInputs(map_marker="COI")
+  arthropod_pairs <- env$pair_organisms$pair_id[env$pair_organisms$group_id=="ARTHROPODS"]
+  session$setInputs(map_organism="ARTHROPODS",map_marker="COI",amplicon_range=c(100,750),
+    pair_select=arthropod_pairs,primer_overview_platform="ILLUMINA",primer_map_width=610)
   session$flushReact()
-  stopifnot(grepl('class="primer-map"',output$primer_map$html,fixed=TRUE))
-  before_resize <- overview_rows()[,c("pair_id","pair_start","pair_end","aligned_amplicon_bp","targeted_region_bp")]
-  session$setInputs(primer_map_width=610)
+  coi <- output$primer_map$html
+  stopifnot(nrow(overview_rows())==20L,identical(overview_rows(),overview_visible_rows()),
+      grepl('viewBox="0 0 610 ',coi,fixed=TRUE),
+      !grepl("Start bp",coi,fixed=TRUE),!grepl("Citation(s)",coi,fixed=TRUE),
+      !grepl('<a href=',coi,fixed=TRUE),!grepl('class="primer-overview-length"',coi,fixed=TRUE),
+      grepl("primer-tooltip-target",coi,fixed=TRUE),grepl("Folmer region",coi,fixed=TRUE),
+      grepl("B (BR5)",coi,fixed=TRUE),
+      grepl('data-layout="compact"',coi,fixed=TRUE),
+      !grepl('data-pair-input="primer_overview_pair_click"',coi,fixed=TRUE))
+  folded <- xml2::read_html(coi)
+  toggles <- xml2::xml_find_all(folded,
+    '//svg//g[@role="button" and @tabindex="0" and @data-pair-input="guided_coi_pair_click"]')
+  stopifnot(length(toggles)==20L,
+      all(xml2::xml_attr(toggles,"aria-pressed")=="false"),
+      length(xml2::xml_find_all(toggles,'.//*[@tabindex]'))==0L)
+  session$setInputs(guided_coi_pair_click=list(pair="BF2_BR2",nonce=1L))
   session$flushReact()
-  stopifnot(grepl('data-layout="compact"',output$primer_map$html,fixed=TRUE),
-      grepl('viewBox="0 0 610 ',output$primer_map$html,fixed=TRUE),
-      grepl("Measurements and sources",output$primer_map$html,fixed=TRUE),
-      identical(before_resize,overview_rows()[,names(before_resize)]))
+  stopifnot(identical(guided_coi_focus(),"BF2_BR2"),identical(output$primer_map$html,coi))
+  session$setInputs(coi_overview_details=TRUE)
+  session$flushReact()
+  unfolded <- xml2::read_html(output$primer_map$html)
+  lanes <- xml2::xml_find_all(unfolded,'//svg//g[@data-pair-id]')
+  br5_lane <- xml2::xml_find_first(unfolded,'//svg//g[@data-pair-id="BR5_ARR5"]')
+  stopifnot(length(lanes)==20L,
+      grepl("Start bp",output$primer_map$html,fixed=TRUE),grepl("Citation(s)",output$primer_map$html,fixed=TRUE),
+      grepl("353 bp",xml2::xml_text(br5_lane),fixed=TRUE),
+      grepl("310 bp",xml2::xml_text(br5_lane),fixed=TRUE),
+      grepl("10.1371/journal.pone.0220953",xml2::xml_attr(xml2::xml_find_first(br5_lane,'.//a'),"href"),fixed=TRUE))
+  for(i in c(1L,length(lanes))) {
+    lane <- lanes[[i]]
+    product <- xml2::xml_find_first(lane,'.//line[@stroke-width="5"]')
+    product_bp <- paste(xml2::xml_attr(lane,"data-product-bp"),"bp")
+    length_label <- xml2::xml_find_first(lane,sprintf('.//text[normalize-space(.)="%s"]',product_bp))
+    stopifnot(abs(as.numeric(xml2::xml_attr(product,"y1"))-as.numeric(xml2::xml_attr(length_label,"y")))<=8)
+  }
+  session$setInputs(coi_overview_details=FALSE)
+  session$flushReact()
+  stopifnot(identical(output$primer_map$html,coi))
+  session$setInputs(guided_coi_pair_click=list(pair="BF2_BR2",nonce=2L))
+  session$flushReact()
+  stopifnot(nrow(guided_coi_rows())==0L,length(guided_coi_focus())==0L)
+  session$setInputs(guided_coi_pair_click=list(pair="BF2_BR2",nonce=3L))
+  session$flushReact()
+  stopifnot(identical(guided_coi_focus(),"BF2_BR2"),identical(output$primer_map$html,coi))
+  stopifnot(grepl("Open COI mismatch overview", output[["guided_coi-evidence"]]$html, fixed = TRUE))
+  session$setInputs(`guided_coi-full_fit` = 1L)
+  stopifnot(identical(sent$order_pair_select$value, c("BF2_BR2", "MCO", "ANML")),
+            sent$fit_marker$value == "COI", sent$main_nav$value == "fit",
+            input$detail_pair == "MCO", input$detail_order == "Araneae")
+  session$setInputs(amplicon_range=c(100,300))
+  session$flushReact()
+  stopifnot(nrow(overview_rows())<20L,all(overview_rows()$aligned_amplicon_bp<=300),
+      identical(overview_rows(),overview_visible_rows()),
+      identical(guided_coi_rows()$pair_id,"BF2_BR2"),guided_coi_rows()$outside_overview)
+
+  # The normal shared workspace starts inside the ITS region even when the
+  # preceding COI workspace left "ALL" in the region input.
+  session$setInputs(map_organism="FUNGI",map_marker="ITS_FUNGAL",
+    `explore-region`="ALL",`explore-mismatches`="2",`explore-example`=1L)
+  session$flushReact()
+  candidate <- explore_workspace$result()
+  coordinate_id <- explore_workspace$selected_reference()
+  cohort_fit <- animal_fit_workspace$data()
+  coordinate_products <- candidate$products[candidate$products$template_id==coordinate_id,,drop=FALSE]
+  its2 <- subset(candidate$components,primer_name=="ITS2")
+  stopifnot(nrow(candidate$pairs)==25L,nrow(candidate$templates)==21L,
+    nrow(cohort_fit$details)==25L*21L,
+    any(cohort_fit$summary$taxon=="Agaricomycetes"),
+    any(coordinate_products$amplicon_bp>=452L & coordinate_products$amplicon_bp<=500L,na.rm=TRUE),
+    any(coordinate_products$amplicon_bp>2000L & coordinate_products$amplicon_bp<=3500L,na.rm=TRUE),
+    explore_workspace$domain()[1L]>1L,
+    nrow(its2)==1L,its2$direction=="reverse",its2$source_direction=="forward")
 
   # Explorer→fit transfers exactly one snapshot/pair, not a current catalog
   # selection assembled independently by the destination module.
@@ -225,6 +314,17 @@ shiny::testServer(env$server, {
             sent$lineage_pair$value == "MCO", sent$lineage_target$value == "Araneae",
             input$detail_pair == "MCO", input$detail_order == "Araneae",
             identical(input$order_pair_select, c("MCO", "ANML")))
+
+  # Ignore a cell from a different matrix cohort. A valid cell carries its
+  # exact pair and order and starts at family resolution.
+  sent <- list()
+  session$setInputs(heatmap_cell_click = list(order = "Diptera", pair = "ANML",
+    reference = "stale-reference"))
+  stopifnot(is.null(sent$detail_pair), is.null(sent$detail_order))
+  session$setInputs(heatmap_cell_click = list(order = "Diptera", pair = "ANML",
+    reference = coi_reference_current()$version))
+  stopifnot(sent$detail_pair$value == "ANML", sent$detail_order$value == "Diptera",
+            sent$claimed_taxon_rank$value == "family")
 
   # An empty explorer selection cannot silently open an unrelated prior/default
   # fit pair. Both the exact context and current route remain unchanged.

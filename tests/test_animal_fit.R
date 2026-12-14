@@ -190,4 +190,27 @@ html <- as.character(animalFitUI("testfit"))
 stopifnot(grepl('id="testfit-taxonomy_csv"', html, fixed = TRUE),
   grepl("Headers never assign taxonomy", html, fixed = TRUE),
   grepl('id="testfit-download_details"', html, fixed = TRUE))
+
+# Inline fit follows the exact pair selected in the comparison without
+# discarding other pairs from the complete scientific export.
+compact <- as.character(animalFitUI("inlinefit", compact = TRUE))
+stopifnot(grepl('id="inlinefit-rank"', compact, fixed = TRUE),
+  grepl('id="inlinefit-taxonomy_csv"', compact, fixed = TRUE),
+  !grepl('id="inlinefit-pairs"', compact, fixed = TRUE))
+focused <- shiny::reactiveVal("p3")
+shiny::testServer(animalFitServer, args = list(marker = function() "COI", target_group = function() "METAZOA",
+  result = function() module_result, focused_pair = focused), {
+  session$setInputs(rank = "family", pairs = "p2")
+  stopifnot(identical(selected_pairs(), "p3"), data()$metadata$n_pairs == 6L,
+    grepl('data-pair-id="p3"', output$matrix$html, fixed = TRUE),
+    !grepl('data-pair-id="p2"', output$matrix$html, fixed = TRUE))
+  group <- groups()$taxon_key[groups()$n_panel == 2L][1L]
+  session$setInputs(cell_click = list(group = group, pair = "p3"))
+  stopifnot(nrow(selected_details()) == 2L)
+  focused("p4"); session$flushReact()
+  stopifnot(identical(selected_pairs(), "p4"), nrow(selected_details()) == 0L,
+    all(download_details()$pair_id == "p4"))
+  focused("missing"); session$flushReact()
+  stopifnot(!length(selected_pairs()), nrow(scoped()) == 0L)
+})
 message("Animal fit: hierarchy-scoped partitions, missing evidence, source taxonomy, custom metadata, ceilings and module drill-down passed.")

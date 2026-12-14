@@ -218,7 +218,8 @@ fungal_combination_defaults <- function(snapshot,accession=NULL,region="ITS",n_f
 
 fungal_combination_builder <- function(snapshot,forward_ids,reverse_ids,accession=NULL,accessions=NULL,catalog=NULL,
     platform="ALL",length_range=NULL,max_per_direction=5L,illumina_max=500,pacbio_max=2000,nanopore_max=3500,
-    evidence_filter=NULL,region="ALL",max_pair_template_rows=1000000L,max_new_site_searches=5000L) {
+    evidence_filter=NULL,region="ALL",max_pair_template_rows=1000000L,max_new_site_searches=5000L,
+    source_gaps=NULL,show_uncertain_products=is.null(length_range) && identical(toupper(platform),"ALL")) {
   if (!all(c("manifest","catalog","pairs","sequences") %in% names(snapshot))) stop("A frozen component/pair/sequence snapshot is required.")
   if (!exists(".fungal_exact_site",mode="function") || !exists("fungal_platform_summary",mode="function")) stop("Source R/functions.R and R/fungal_explorer.R before building combinations.")
   forward_ids <- unique(as.character(forward_ids));reverse_ids<-unique(as.character(reverse_ids))
@@ -312,6 +313,23 @@ fungal_combination_builder <- function(snapshot,forward_ids,reverse_ids,accessio
   }
   selected_pairs<-if(length(definitions)) .fungal_combo_bind(definitions) else .fungal_empty_pairs()
   pair_sequences<-if(length(blocks)) do.call(rbind,blocks) else .fungal_empty_pair_sequences()
+  pair_sequences$physical_length_bp <- pair_sequences$amplicon_bp
+  pair_sequences$length_status <- rep("unavailable", nrow(pair_sequences))
+  pair_sequences$length_status[pair_sequences$status == "scorable"] <- "encoded_span"
+  pair_sequences$source_gap_intervals <- pair_sequences$source_gap_url <-
+    pair_sequences$source_gap_archive <- pair_sequences$source_gap_sha256 <-
+      rep(NA_character_, nrow(pair_sequences))
+  if (NROW(source_gaps)) {
+    for (id in intersect(unique(source_gaps$template_id), pair_sequences$accession)) {
+      own <- which(pair_sequences$accession == id & pair_sequences$status == "scorable")
+      span <- fungal_source_gap_span(pair_sequences$forward_start[own], pair_sequences$reverse_end[own],
+        source_gaps[source_gaps$template_id == id, , drop = FALSE])
+      pair_sequences[own, names(span)] <- span
+    }
+  }
+  uncertain <- !is.na(pair_sequences$source_gap_intervals)
+  pair_sequences$physical_length_bp[uncertain] <- NA_integer_
+  pair_sequences$length_status[uncertain] <- "unknown_source_gap"
   taxonomy<-snapshot$taxonomy
   if(!is.data.frame(taxonomy) && is.data.frame(snapshot$metadata)) {
     taxonomy<-snapshot$metadata
@@ -322,24 +340,38 @@ fungal_combination_builder <- function(snapshot,forward_ids,reverse_ids,accessio
   if(is.data.frame(snapshot$metadata) && "record_id" %in% names(snapshot$metadata) && "accession" %in% names(snapshot$metadata)) {
     pair_sequences$source_accession<-snapshot$metadata$accession[match(pair_sequences$accession,snapshot$metadata$record_id)]
   }
-  selected_pairs<-fungal_platform_summary(pair_sequences,selected_pairs,platform,illumina_max,pacbio_max,nanopore_max)
+  # Preserve frozen encoded widths and exact-site denominators. Sequencing
+  # platform evidence uses only products with a resolved physical length.
+  resolved_lengths <- pair_sequences
+  resolved_lengths$amplicon_bp <- resolved_lengths$physical_length_bp
+  selected_pairs<-fungal_platform_summary(resolved_lengths,selected_pairs,platform,illumina_max,pacbio_max,nanopore_max)
+  uncertain_counts <- table(factor(pair_sequences$pair_id[uncertain], levels = selected_pairs$pair_id))
+  selected_pairs$n_unknown_source_gap <- as.integer(uncertain_counts)
   platform<-toupper(platform);ceiling<-switch(platform,ALL=Inf,ILLUMINA=illumina_max,PACBIO=pacbio_max,NANOPORE=nanopore_max)
-  eligible<-pair_sequences$status=="scorable" & is.finite(pair_sequences$amplicon_bp) & pair_sequences$amplicon_bp<=ceiling
-  if (!is.null(length_range)) eligible<-eligible & pair_sequences$amplicon_bp>=length_range[1L] & pair_sequences$amplicon_bp<=length_range[2L]
+  bp <- pair_sequences$physical_length_bp
+  eligible<-pair_sequences$status=="scorable" & is.finite(bp) & bp<=ceiling
+  if (!is.null(length_range)) eligible<-eligible & bp>=length_range[1L] & bp<=length_range[2L]
   counts<-table(pair_sequences$pair_id[eligible]);selected_pairs$n_filtered_products<-as.integer(counts[match(selected_pairs$pair_id,names(counts))]);selected_pairs$n_filtered_products[is.na(selected_pairs$n_filtered_products)]<-0L
   if (is.null(accession) && length(accessions)) {
     counts<-table(pair_sequences$accession[eligible]);accession<-if(length(counts)) names(counts)[order(-as.integer(counts),names(counts))][1L] else accessions[1L]
   }
   current<-if(length(accession)==1L) pair_sequences[pair_sequences$accession==accession,,drop=FALSE] else pair_sequences[FALSE,,drop=FALSE]
-  selected_pairs$reference_status<-if(nrow(current)) current$status[match(selected_pairs$pair_id,current$pair_id)] else rep("no_template_selected",nrow(selected_pairs))
-  selected_pairs$reference_amplicon_bp<-if(nrow(current)) current$amplicon_bp[match(selected_pairs$pair_id,current$pair_id)] else rep(NA_integer_,nrow(selected_pairs))
+  current_index <- match(selected_pairs$pair_id, current$pair_id)
+  selected_pairs$reference_status<-if(nrow(current)) current$status[current_index] else rep("no_template_selected",nrow(selected_pairs))
+  selected_pairs$reference_amplicon_bp<-current$amplicon_bp[current_index]
+  selected_pairs$reference_physical_length_bp <- current$physical_length_bp[current_index]
+  selected_pairs$reference_length_status <- if(nrow(current)) current$length_status[current_index] else
+    rep("unavailable", nrow(selected_pairs))
   reasons<-lapply(seq_len(nrow(selected_pairs)),function(i) {
     row<-selected_pairs[i,,drop=FALSE];codes<-character()
     if(row$reference_status!="scorable") codes<-c(codes,"no_verified_product_on_reference")
     if(!is.null(evidence_filter) && !row$evidence_status %in% evidence_filter) codes<-c(codes,"evidence_filter")
-    if(row$reference_status=="scorable") {
-      if(!is.null(length_range) && (row$reference_amplicon_bp<length_range[1L] || row$reference_amplicon_bp>length_range[2L])) codes<-c(codes,"length_filter")
-      if(row$reference_amplicon_bp>ceiling) codes<-c(codes,"platform_filter")
+    if (row$reference_length_status == "unknown_source_gap") {
+      if (!isTRUE(show_uncertain_products)) codes <- c(codes, "unknown_source_gap")
+    } else if (row$reference_status == "scorable") {
+      bp <- row$reference_physical_length_bp
+      if(!is.null(length_range) && (bp<length_range[1L] || bp>length_range[2L])) codes<-c(codes,"length_filter")
+      if(bp>ceiling) codes<-c(codes,"platform_filter")
     }
     paste(codes,collapse=" | ")
   })

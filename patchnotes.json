@@ -4,6 +4,67 @@
   "entry_order": "newest_first",
   "entries": [
     {
+      "id": "2026-12-14-map-downloads-coverage",
+      "date": "2026-12-14",
+      "category": "reference_and_interface",
+      "status": "application_bundle",
+      "summary": "Export displayed graphics and tables and include dated specimen, aquatic and family coverage views.",
+      "repository_changes": [
+        {
+          "kind": "navigation_and_coverage",
+          "paths": ["app.R", "R/specimen_snapshot.R", "R/atlas_family_gaps.R", "R/aquatic_regions.R", "www/primer-direct-exports.js", "docs/coverage-and-exports.md"],
+          "change": "Keep dated inventory evidence separate from the active release, add downloadable summaries and clarify reference availability."
+        }
+      ]
+    },
+    {
+      "id": "2026-12-14-combined-local-preview",
+      "date": "2026-12-14",
+      "category": "reference_and_interface",
+      "status": "local_preview",
+      "summary": "Combine regional comparisons and the pilot with the November map, evidence exports, heatmap and temperature search.",
+      "repository_changes": [
+        {
+          "kind": "navigation_and_coverage",
+          "paths": ["app.R", "R/primer_detail_ui.R", "R/regional_coi_pilot_ui.R", "scripts/report_coi_coverage.py", ".github/workflows/monthly-release.yml"],
+          "change": "Restore catalog and detail navigation, clarify export availability and regional scope, report coverage gaps and retain failure logs."
+        }
+      ]
+    },
+    {
+      "id": "2026-11-20-madagascar-regional-pilot",
+      "date": "2026-11-20",
+      "category": "reference_and_interface",
+      "status": "local_preview",
+      "summary": "Compare three COI assays across four matched Lepidoptera families from Madagascar and Finland.",
+      "repository_changes": [
+        {
+          "kind": "regional_primer_pilot",
+          "paths": ["app.R", "R/regional_coi_pilot_ui.R", "docs/madagascar-coi-primer-pilot.md"],
+          "change": "Report binding-site availability and common-specimen mismatch scores in Compare regions."
+        }
+      ]
+    },
+    {
+      "id": "2026-11-04-inline-primer-comparison",
+      "date": "2026-11-04",
+      "category": "reference_and_interface",
+      "status": "local_preview",
+      "summary": "Select primers on the annotated map, compare amplicons and inspect taxonomic fit in one workspace.",
+      "repository_changes": [
+        {
+          "kind": "map_first_comparison",
+          "paths": ["app.R", "R/primer_overview.R", "R/primer_guided_coi.R", "R/primer_explore_ui.R", "R/primer_explore_server.R", "www/atlas-workspace.css"],
+          "change": "Open on the published COI or fungal overview and keep length filters beside the map. Plot selected products on one ruler in Compare, with a foldable side table for measurements and linked sources. Identify BR5 and its published oligos. Put Taxonomic fit in the top navigation and retain selected-pair fit in Evidence."
+        },
+        {
+          "kind": "inline_evidence",
+          "paths": ["R/animal_fit_ui.R", "R/primer_explore_broad_fit.R", "R/primer_mixer.R", "R/primer_mixer_exports.R"],
+          "change": "Report selected-pair taxonomic fit on the same cohort and label independent frozen COI and UNITE evidence separately. Carry the fungal orientation correction and platform bounds into the workspace."
+        }
+      ]
+    },
+    {
       "id": "2026-10-31-shared-explorer-animal-fit",
       "date": "2026-10-31",
       "category": "reference_and_interface",

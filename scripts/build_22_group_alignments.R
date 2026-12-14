@@ -74,7 +74,7 @@ count_fasta <- function(path) {
   sum(startsWith(readLines(path, warn = FALSE), ">"))
 }
 
-run_mafft <- function(reference, fragments, output, log_path) {
+run_mafft <- function(reference, fragments, output, log_path, inputs = NULL) {
   temporary <- tempfile(pattern = "coi_alignment_", tmpdir = dirname(output))
   on.exit(unlink(temporary), add = TRUE)
   args <- c(
@@ -103,6 +103,7 @@ run_mafft <- function(reference, fragments, output, log_path) {
   if (!length(aligned) || any(widths != 1536L)) {
     stop("Reference-coordinate alignment is not exactly 1,536 columns: ", output)
   }
+  if (!is.null(inputs)) coi_validate_full_alignment(temporary, fragments, reference, inputs)
   if (!file.rename(temporary, output)) stop("Could not install completed COI alignment")
 }
 
@@ -240,8 +241,8 @@ for (i in seq_len(nrow(orders))) {
       cache_valid <- isTRUE(tryCatch({coi_validate_full_alignment(aligned_path, raw_path, reference_path, cached_inputs); TRUE}, error = function(e) FALSE))
     }
     if (!cache_valid) {
-      run_mafft(reference_path, alignment_input, aligned_path, mafft_log)
-      if (evaluation_mode == "full") coi_validate_full_alignment(aligned_path, raw_path, reference_path, alignment_inputs)
+      run_mafft(reference_path, alignment_input, aligned_path, mafft_log,
+        if (evaluation_mode == "full") alignment_inputs else NULL)
       alignment_inputs$output_sha256 <- atlas_sha256(aligned_path)
       alignment_inputs$built_at_utc <- format(Sys.time(), tz = "UTC", usetz = TRUE)
       alignment_inputs$raw_sequences <- count_fasta(alignment_input)

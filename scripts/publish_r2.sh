@@ -31,6 +31,11 @@ if [ ! -f "$source_dir/manifest.json" ]; then
   echo "Validated release manifest is missing" >&2
   exit 1
 fi
+if [ -n "${VALIDATED_CHECKSUM:-}" ]; then
+  sha256sum --check "$VALIDATED_CHECKSUM"
+fi
+checker="$(dirname "$0")/check_release_files.py"
+python3 "$checker" local
 existing=$(aws s3api list-objects-v2 --bucket "$R2_BUCKET" \
   --prefix "releases/${MARKER_ID}/${RELEASE_ID}/" --max-keys 1 \
   --endpoint-url "$endpoint" --query KeyCount --output text)
@@ -45,27 +50,7 @@ aws s3 sync "$source_dir" "$release" --endpoint-url "$endpoint" --checksum-algor
 
 # Verify the exact published bytes anonymously before updating any pointer.
 # A successful authenticated upload does not establish app-readable hosting.
-python3 - "$source_dir/manifest.json" <<'PY'
-import hashlib, json, subprocess, sys
-from urllib.parse import urlsplit
-manifest_bytes = open(sys.argv[1], 'rb').read()
-manifest = json.loads(manifest_bytes)
-first_url = next(iter(manifest['artifacts'].values()))['url']
-public_base = first_url.split('/releases/', 1)[0]
-manifest_url = public_base + '/releases/' + manifest['marker_id'] + '/' + manifest['release_version'] + '/manifest.json'
-published_manifest = subprocess.check_output(['curl', '-fsS', '--retry', '3', '--retry-delay', '2', '--max-time', '120', manifest_url])
-if hashlib.sha256(published_manifest).digest() != hashlib.sha256(manifest_bytes).digest():
-    raise SystemExit('Public immutable manifest checksum differs')
-for name, artifact in manifest['artifacts'].items():
-    url = artifact['url']
-    parsed = urlsplit(url)
-    if parsed.scheme != 'https' or parsed.username or parsed.password:
-        raise SystemExit('Artifact needs a public HTTPS URL')
-    payload = subprocess.check_output(['curl', '-fsS', '--retry', '3', '--retry-delay', '2', '--max-time', '120', url])
-    if hashlib.sha256(payload).hexdigest() != artifact['sha256']:
-        raise SystemExit('Public artifact checksum differs: ' + name)
-print('Public artifact read-back SHA-256 checks passed for', len(manifest['artifacts']), 'artifacts')
-PY
+python3 "$checker" public
 
 if [ "$PROMOTE_RELEASE" != true ]; then
   echo "Immutable release uploaded and verified; latest.json retained (PROMOTE_RELEASE=false)."
@@ -73,6 +58,9 @@ if [ "$PROMOTE_RELEASE" != true ]; then
 fi
 if [ "$MARKER_ID" = COI ]; then
   Rscript scripts/verify_coi_promotion.R
+fi
+if [ -n "${VALIDATED_CHECKSUM:-}" ]; then
+  sha256sum --check "$VALIDATED_CHECKSUM"
 fi
 aws s3 cp "$source_dir/manifest.json" "s3://${R2_BUCKET}/releases/${MARKER_ID}/latest.json" \
   --endpoint-url "$endpoint" --content-type application/json --cache-control no-cache

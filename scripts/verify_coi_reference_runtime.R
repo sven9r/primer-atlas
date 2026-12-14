@@ -24,6 +24,13 @@ stopifnot(identical(reference$mode, "full_release"),
           length(reference$counts) == 22L,
           all(reference$counts >= 100L))
 
+# Exercise the exact result the application will display. New releases must
+# supply their own origin evidence, even if a local preview exists.
+stopifnot(all(c("coi_geography_manifest", "coi_geography") %in% names(state$manifest$artifacts)))
+if (inherits(reference$geography, "error")) stop(reference$geography)
+stopifnot(is.data.frame(reference$geography),
+          identical(reference$geography$accession, reference$records$accession))
+
 pair_id <- unique(reference$overview$pair_id)[1]
 positions <- coi_reference_pair_positions(reference, pair_id)
 primers <- read.csv(file.path(root, "data/primers.csv"), stringsAsFactors = FALSE)

@@ -35,7 +35,8 @@ shiny::testServer(env$server,{
   atlas_ui <- as.character(fungalPrimerAtlasNavigatorUI())
   atlas <- fungal_atlas_data()
   atlas_html <- output$fungal_primer_atlas$html
-  stopifnot(grepl('value="atlas"[^>]*checked',atlas_ui),
+  stopifnot(grepl('id="fungal_primer_atlas"',atlas_ui,fixed=TRUE),
+    grepl("Load 5 × 5 example",as.character(fungalCombinationBuilderUI()),fixed=TRUE),
     is.data.frame(atlas$rows),nrow(atlas$rows)>0L,
     all(c('catalog_id','direction') %in% names(atlas$rows)),
     grepl('class="fungal-atlas-primer',atlas_html,fixed=TRUE),
@@ -198,14 +199,6 @@ shiny::testServer(env$server,{
   click_primer(chosen_forward,"forward");click_primer(chosen_reverse,"reverse")
   stopifnot(identical(fungal_builder_forward(),retained_forward),identical(fungal_builder_reverse(),retained_reverse))
 
-  pair_ids <- fungal_builder_result()$selected_pairs$pair_id
-  session$setInputs(fungal_overview_mode="amplicons");session$flushReact()
-  stopifnot(identical(fungal_builder_forward(),retained_forward),identical(fungal_builder_reverse(),retained_reverse),
-    identical(fungal_builder_result()$selected_pairs$pair_id,pair_ids))
-  session$setInputs(fungal_overview_mode="atlas");session$flushReact()
-  stopifnot(identical(fungal_builder_forward(),retained_forward),identical(fungal_builder_reverse(),retained_reverse),
-    identical(fungal_builder_result()$selected_pairs$pair_id,pair_ids))
-
   clear_selection(100L)
   stopifnot(nrow(fungal_builder_result()$selected_pairs)==0L,nrow(fungal_atlas_data()$rows)==nrow(atlas$rows),
     grepl('data-primer-input="fungal_atlas_primer_click"',output$fungal_primer_atlas$html,fixed=TRUE))
@@ -216,11 +209,9 @@ shiny::testServer(env$server,{
   stopifnot(length(fungal_builder_forward())==0L,length(fungal_builder_reverse())==2L,
     nrow(fungal_builder_result()$selected_pairs)==0L)
   click_primer(chosen_forward,"forward")
-  session$setInputs(fungal_overview_mode="amplicons");session$flushReact()
-  session$setInputs(fungal_overview_mode="atlas");session$flushReact()
   stopifnot(length(fungal_builder_forward())==0L,length(fungal_builder_reverse())==1L,
     nrow(fungal_builder_result()$selected_pairs)==0L)
-  session$setInputs(fungal_builder_examples=100L,fungal_overview_mode="amplicons",primer_overview_region="ITS")
+  session$setInputs(fungal_builder_examples=100L,primer_overview_region="ITS")
   session$flushReact()
   builder_echo("forward");builder_echo("reverse")
   stopifnot(nrow(fungal_builder_result()$selected_pairs)==25L)

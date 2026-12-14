@@ -75,7 +75,13 @@ stopifnot(nrow(fish_16s)==3L,nrow(arthropod_16s)==1L,nrow(all_16s)==5L,
   all(fish_16s$target_group=="FISH"),all(arthropod_16s$target_group=="ARTHROPODS"),
   arthropod_16s$template_id=="ARTHROPODS_NC_001322.1_16S_MT",arthropod_16s$source_strand=="-",
   arthropod_16s$taxid==7245L,arthropod_16s$family=="Drosophilidae",
-  !any(fish_16s$template_id %in% arthropod_16s$template_id),nrow(primer_mixer_templates(target_group="ALL"))==25L)
+  !any(fish_16s$template_id %in% arthropod_16s$template_id))
+all_starters <- primer_mixer_templates(target_group="ALL")
+plant <- primer_mixer_templates(marker_id="ITS_PLANT",target_group="PLANTS")
+stopifnot(nrow(all_starters)==26L,nrow(plant)==1L,
+  identical(all_starters$template_id[all_starters$target_group=="PLANTS"],plant$template_id),
+  plant$accession_version=="X52320.1",plant$version=="plant-starter-v1",
+  plant$family=="Unresolved",!nzchar(plant$taxonomy_source_sha256))
 
 # User-supplied headers that resemble accessions cannot inherit source-backed
 # taxonomy. They remain explicitly user-provided sequences in the engine.

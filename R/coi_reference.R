@@ -178,10 +178,15 @@ coi_reference_artifact <- function(artifact, root = getwd()) {
   } else data.frame()
   growth <- coi_reference_artifact(artifacts$growth_qa, root)
   .coi_reference_check_growth(growth, groups, counts, minimum_per_group, minimum_total)
+  geography <- tryCatch(.coi_reference_read_geography(
+    root, manifest$release_version, artifacts$records$sha256, records,
+    release_artifacts = manifest$artifacts, ledger_sha256 = artifacts[["ledger"]]$sha256
+  ), error = identity)
   list(mode = "full_release", alignment_mode = "full", state = state,
     version = manifest$release_version, overview = overview, paths = unlist(paths), alignments = alignments,
     counts = setNames(as.integer(counts), groups), n_references = as.integer(sum(counts)),
-    taxonomy = taxonomy, growth_qa = growth, records = records, pair_templates = sequence_scores,
+    taxonomy = taxonomy, taxonomy_sha256 = artifacts$panel_taxonomy$sha256,
+    growth_qa = growth, records = records, pair_templates = sequence_scores, geography = geography,
     n_verified_marker = as.integer(sum(growth$verified_marker_records)),
     policy = retained$policy, cache = new.env(parent = emptyenv()), issue = NULL)
 }
@@ -251,6 +256,7 @@ coi_reference_artifact <- function(artifact, root = getwd()) {
   list(mode = "full_local", alignment_mode = "full", state = local_state,
     version = local_state$manifest$release_version, overview = overview, paths = setNames(inputs$files, groups),
     alignments = alignments, counts = counts, n_references = as.integer(sum(counts)), taxonomy = taxonomy,
+    taxonomy_sha256 = if (nrow(taxonomy)) atlas_sha256(taxonomy_path) else NULL,
     pair_templates = sequence_scores, records = records,
     growth_qa = growth, n_verified_marker = if ("verified_marker_records" %in% names(growth)) as.integer(sum(growth$verified_marker_records)) else NA_integer_,
     policy = list(minimum_per_group = minimum_per_group, minimum_total = minimum_total, monthly_growth = .01),
@@ -331,18 +337,18 @@ coi_reference_status <- function(reference) {
     position_penalty = numeric(), mismatch = logical(), unavailable_reason = character(), stringsAsFactors = FALSE)
 }
 
-coi_reference_pair_sequences <- function(reference, pair_id, root = getwd()) {
+coi_reference_pair_sequences <- function(reference, pair_id, root = getwd(), publication = identical(pair_id, "BEEPRIME")) {
   if (length(pair_id) != 1L || is.na(pair_id) || !nzchar(pair_id)) return(data.frame())
-  name <- if (identical(pair_id, "BEEPRIME")) "exact_beeprime" else paste0("full_order_", tolower(pair_id))
+  name <- if (publication) "exact_beeprime" else paste0("full_order_", tolower(pair_id))
   artifact <- reference$state$manifest$artifacts[[name]]
   if (is.null(artifact)) return(data.frame())
   key <- paste0("scores_", pair_id, "_", artifact$sha256)
-  if (!identical(pair_id, "BEEPRIME") && exists(key, envir = reference$cache, inherits = FALSE)) {
+  if (!publication && exists(key, envir = reference$cache, inherits = FALSE)) {
     return(get(key, envir = reference$cache))
   }
   scores <- coi_reference_artifact(artifact, root)
-  scores <- coi_reference_check_pair_scores(reference, scores, pair_id)
-  if (!identical(pair_id, "BEEPRIME")) {
+  scores <- coi_reference_check_pair_scores(reference, scores, pair_id, publication = publication)
+  if (!publication) {
     scores <- coi_reference_pair_taxonomy(reference, scores)
     previous <- ls(reference$cache, pattern = "^scores_")
     if (length(previous) >= 2L) rm(list = previous[1L], envir = reference$cache)
@@ -396,8 +402,9 @@ coi_reference_pair_taxonomy <- function(reference, scores) {
   taxonomy <- reference$taxonomy
   if (nrow(taxonomy) && all(c("order", "accession") %in% names(scores))) {
     matched <- match(paste(scores$order, scores$accession), paste(taxonomy$target_group, taxonomy$accession))
+    ranks <- c("taxonomic_order", "family")
     for (column in setdiff(names(taxonomy), c("target_group", "accession", "order"))) {
-      if (!column %in% names(scores)) scores[[column]] <- taxonomy[[column]][matched]
+      if (!column %in% names(scores) || column %in% ranks) scores[[column]] <- taxonomy[[column]][matched]
     }
   }
   for (column in c("family", "subfamily", "genus", "species", "organism")) {
@@ -416,12 +423,12 @@ coi_reference_pair_taxonomy <- function(reference, scores) {
   scores
 }
 
-coi_reference_check_pair_scores <- function(reference, scores, pair_id) {
+coi_reference_check_pair_scores <- function(reference, scores, pair_id, publication = identical(pair_id, "BEEPRIME")) {
   if (!all(c("pair_id", "order", "template") %in% names(scores)) ||
       anyNA(scores$pair_id) || any(scores$pair_id != pair_id)) {
     stop("COI sequence partition has the wrong pair identity")
   }
-  if (reference$alignment_mode == "full" && !identical(pair_id, "BEEPRIME")) {
+  if (reference$alignment_mode == "full" && !publication) {
     accession <- coi_accession(scores$template)
     if ("accession" %in% names(scores) && anyNA(scores$accession)) stop("COI sequence partition lacks accession identities")
     if ("accession" %in% names(scores) && any(scores$accession != accession)) stop("COI sequence partition has inconsistent accession identities")
@@ -463,10 +470,111 @@ coi_reference_selected_alignments <- function(reference, accessions) {
   sequences[selected]
 }
 
+reference_origin_coordinates <- function(latitude, longitude) {
+  is.finite(latitude) & abs(latitude) <= 90 & is.finite(longitude) & abs(longitude) <= 180
+}
+
+reference_origin_resolution <- function(rows) {
+  ifelse(reference_origin_coordinates(rows$latitude, rows$longitude), "coordinates",
+    ifelse(!is.na(rows$locality) & nzchar(rows$locality), "locality",
+      ifelse(!is.na(rows$country_or_territory) & nzchar(rows$country_or_territory), "country", "unresolved")))
+}
+
+.coi_reference_read_geography <- function(root, version, records_sha256, records,
+                                          release_artifacts = NULL, ledger_sha256 = NULL) {
+  if (!grepl("^[A-Za-z0-9][A-Za-z0-9._-]*$", version)) stop("Invalid COI geography release ID")
+  # Never substitute preview files for a missing or damaged release artifact.
+  # Use exact keys because R's $ can match coi_geography_manifest by prefix.
+  keys <- c("coi_geography_manifest", "coi_geography")
+  packaged <- any(keys %in% names(release_artifacts))
+  if (packaged) {
+    proof <- release_artifacts[[keys[1]]]
+    payload <- release_artifacts[[keys[2]]]
+    if (sum(names(release_artifacts) %in% keys) != 2L || !is.list(proof) || !is.list(payload) ||
+        length(ledger_sha256) != 1L || !isTRUE(grepl("^[a-f0-9]{64}$", ledger_sha256))) {
+      stop("Incomplete COI release geography descriptors or ledger")
+    }
+    manifest_path <- coi_reference_artifact_path(proof, root)
+    if (!isTRUE(file.size(manifest_path) == proof$bytes)) stop("COI origin manifest size differs")
+  } else {
+    folder <- file.path(root, "data/coi_geography", version)
+    manifest_path <- file.path(folder, "manifest.json")
+    if (!file.exists(manifest_path)) return(NULL)
+  }
+  manifest <- jsonlite::read_json(manifest_path, simplifyVector = TRUE)
+  if (!identical(manifest$schema_version, "1.0.0") || !identical(manifest$marker_id, "COI") ||
+      !identical(manifest$release_version, version) || !identical(manifest$records_sha256, records_sha256)) stop("COI origin manifest does not match the retained release")
+  artifact <- manifest$geography
+  if (!identical(artifact$path, "geography.csv.gz") || length(artifact$sha256) != 1L ||
+      !grepl("^[a-f0-9]{64}$", artifact$sha256) || !isTRUE(artifact$rows == nrow(records))) {
+    stop("COI geography artifact declaration is incomplete")
+  }
+  if (packaged) {
+    if (!identical(manifest$ledger_sha256, ledger_sha256) ||
+        !identical(payload$sha256, artifact$sha256) ||
+        !isTRUE(payload$bytes == artifact$bytes) || !isTRUE(payload$rows == artifact$rows)) {
+      stop("COI geography descriptors disagree with the release or its ledger")
+    }
+    path <- coi_reference_artifact_path(payload, root)
+  } else {
+    path <- file.path(folder, artifact$path)
+  }
+  if (!isTRUE(file.size(path) == artifact$bytes) || !identical(atlas_sha256(path), artifact$sha256)) {
+    stop("COI geography artifact checksum failed")
+  }
+  rows <- as.data.frame(readr::read_csv(path, trim_ws = FALSE, col_types = readr::cols(
+    .default = readr::col_character(), latitude = readr::col_double(), longitude = readr::col_double()
+  ), na = "", show_col_types = FALSE))
+  required <- c("marker_id", "target_group", "accession", "geo_loc_name_raw", "country_raw", "lat_lon_raw",
+    "country_or_territory", "locality", "normalized_location", "geographic_resolution", "latitude", "longitude",
+    "source_status", "source_file", "source_sha256", "source_acquired_at_utc", "source_qualifiers_json")
+  ordered <- match(records$accession, rows$accession)
+  if (!all(required %in% names(rows)) || nrow(rows) != nrow(records) || anyNA(ordered) ||
+      anyDuplicated(rows$accession) || any(!rows$marker_id %in% "COI") ||
+      !identical(rows$target_group[ordered], records$target_group)) {
+    stop("COI origin and retained accession-version membership differ")
+  }
+  valid <- reference_origin_coordinates(rows$latitude, rows$longitude)
+  from_archive <- rows$source_status %in% "verified_archived_genbank"
+  if (any(!valid & (!is.na(rows$latitude) | !is.na(rows$longitude))) ||
+      !identical(rows$geographic_resolution, reference_origin_resolution(rows)) ||
+      any(!rows$source_status %in% c("verified_archived_genbank", "archive_unavailable")) ||
+      any(!from_archive & rows$geographic_resolution != "unresolved") ||
+      any(from_archive & (is.na(rows$source_file) | !grepl("^[a-f0-9]{64}$", rows$source_sha256)))) {
+    stop("COI origin rows contain inconsistent geographic resolution")
+  }
+  rows[ordered, , drop = FALSE]
+}
+
 coi_reference_geography <- function(reference) {
-  accessions <- unique(as.character(reference$taxonomy$accession))
-  data.frame(accession = accessions, country_or_territory = rep(NA_character_, length(accessions)),
-    locality = rep(NA_character_, length(accessions)), normalized_location = rep(NA_character_, length(accessions)),
-    geographic_resolution = rep("unresolved", length(accessions)), latitude = rep(NA_real_, length(accessions)),
-    longitude = rep(NA_real_, length(accessions)), stringsAsFactors = FALSE)
+  if (is.data.frame(reference$geography)) return(reference$geography)
+  accessions <- if (!is.null(reference$records)) reference$records$accession else reference$taxonomy$accession
+  n <- length(accessions)
+  data.frame(accession = as.character(accessions), country_or_territory = rep(NA_character_, n),
+    locality = rep(NA_character_, n), normalized_location = rep(NA_character_, n),
+    geographic_resolution = rep("unresolved", n), latitude = rep(NA_real_, n),
+    longitude = rep(NA_real_, n), stringsAsFactors = FALSE)
+}
+
+coi_reference_geography_notice <- function(reference) {
+  if (inherits(reference$geography, "error")) return("The specimen-origin artifact failed verification for this release.")
+  if (is.null(reference$geography)) return("No verified specimen-origin artifact is available for this release.")
+  NULL
+}
+
+# Use one row per input accession. Keep geography provenance distinct from
+# sequence and taxonomy provenance when the same column names occur in both.
+reference_origin_join <- function(rows, geography) {
+  geography <- geography[, setdiff(names(geography), c("marker_id", "target_group")), drop = FALSE]
+  provenance <- startsWith(names(geography), "source_")
+  names(geography)[provenance] <- paste0("origin_", names(geography)[provenance])
+  joined <- dplyr::left_join(rows, geography, by = "accession", relationship = "many-to-one")
+  joined$geographic_resolution <- reference_origin_resolution(joined)
+  joined
+}
+
+reference_origin_counts <- function(rows) {
+  levels <- c("coordinates", "locality", "country", "unresolved")
+  counts <- tabulate(match(rows$geographic_resolution, levels), nbins = length(levels))
+  stats::setNames(counts, levels)
 }

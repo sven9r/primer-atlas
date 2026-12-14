@@ -22,6 +22,10 @@ Fungal 18S, ITS, 28S and individual mapped D regions share that overview. All co
 
 The inspector carries the selected pair to broad UNITE evidence only when both forward and reverse oligo sequences match. A name-only match cannot substitute a revised primer. NCBI geometry/version and UNITE evidence/version stay independent; unavailable broad evidence retains the mapped selection and reports the mismatch.
 
+## COI mismatch overview
+
+Animal COI opens the order-by-primer heatmap directly in Taxonomic fit. **Open COI mismatch overview** in the COI Evidence view puts the inspected assay first and keeps the other chosen pairs. Select a cell to open its order and pair, then **Inspect families and accessions** to see the available drill-down. The bundled legacy cohort provides consensus-level cells and traces. Its family evidence is limited to separately identified study cohorts where available.
+
 ## Fungal reference support
 
 Fungal evidence has two explicit collections. **Broad ITS / UNITE** is the default in Taxonomic fit and Reference library, and is available in the primer overview's evidence inspector. **Long rDNA / NCBI** supplies the versioned 18S/ITS/28S primer geometry and gene/domain annotations. The two collections do not substitute fragments, coordinates or taxonomy for one another.

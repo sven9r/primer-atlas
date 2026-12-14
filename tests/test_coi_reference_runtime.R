@@ -5,6 +5,7 @@ source("R/data_layer.R")
 source("R/coi_retention.R")
 source("R/coi_scoring.R")
 source("R/coi_reference.R")
+source("R/coi_family_evidence.R")
 
 fixture_root <- tempfile("coi-runtime-")
 dir.create(file.path(fixture_root, "data/reference"), recursive = TRUE)
@@ -193,29 +194,55 @@ eval(app_assignment("pair_sequence_evidence_spec"), runtime_environment)
 eval(app_assignment("read_pair_sequence_evidence"), runtime_environment)
 server_statements <- as.list(app_assignment("server")[[3L]][[3L]])[-1L]
 callback_names <- c("custom_detail_active", "full_general_detail", "full_general_raw_scores", "claimed_pair_overall",
-                    "targeted_zbj_active", "claimed_selected_scope", "claimed_taxon_data", "claimed_selected_orders",
-                    "claimed_taxon_selection", "claimed_taxon_selection_observer", "claimed_selected_taxon",
-                    "claimed_raw_scores", "claimed_selected_sequence_data")
+                    "targeted_zbj_active", "claimed_selected_scope", "claimed_family_evidence", "claimed_taxon_data",
+                    "claimed_taxon_display", "claimed_selected_orders",
+                    "claimed_taxon_selection", "family_provenance_fields",
+                    "claimed_taxon_selection_observer", "claimed_selected_taxon",
+                    "claimed_raw_scores", "claimed_selected_sequence_data", "claimed_sequence_display",
+                    "selected_sequence_filename")
 callbacks <- server_statements[vapply(server_statements, assignment_name, character(1)) %in% callback_names]
+download_names <- c("output$download_claimed_taxa", "output$download_claimed_sequence_evidence",
+  "output$download_claimed_sequences_fasta")
+download_handlers <- Filter(function(statement) is.call(statement) &&
+  identical(statement[[1L]], as.name("<-")) && paste(deparse(statement[[2L]]), collapse = "") %in% download_names,
+  server_statements)
 fixture_server <- function(input, output, session) {
   beeprime_reference_mode <- function() "publication"
-  for (statement in callbacks) eval(statement, environment())
+  for (statement in c(callbacks, download_handlers)) eval(statement, environment())
 }
 environment(fixture_server) <- runtime_environment
 shiny::testServer(fixture_server, {
   session$setInputs(detail_pair = "MCO", detail_order = "Araneae", claimed_taxon_rank = "family", claimed_taxon_sort = "taxon")
   stopifnot(full_general_detail(), !targeted_zbj_active(), claimed_pair_overall()$n_centroids == 4L,
             claimed_selected_scope()$n_centroids == 2L, sum(claimed_taxon_data()$n_centroids) == 2L)
-  unknown_index <- which(claimed_taxon_data()$taxon == "family unresolved")
+  displayed <- claimed_taxon_display()
+  stopifnot(all(displayed$`Pair median` == 0), all(displayed$`Pair penalties (n)` == 1L),
+    all(displayed$`Taxonomic order` == "Araneae"))
+  unknown_index <- which(claimed_taxon_data()$taxon == "Family unresolved")
   session$setInputs(claimed_taxon_table_rows_selected = unknown_index)
   selected <- claimed_selected_sequence_data()
-  stopifnot(nrow(selected) == 1L, selected$accession == unknown_rows$accession,
-            selected$organism_label == "Example organism", is.na(selected$family))
+  stopifnot(identical(claimed_taxon_selection()$provenance$reference_version, loaded$version),
+            identical(claimed_taxon_selection()$provenance$source_sha256, selected$source_sha256),
+            nrow(selected) == 1L, selected$accession == unknown_rows$accession,
+            selected$organism_label == "Example organism", is.na(selected$family),
+            claimed_sequence_display()$`Pair penalty` == 0,
+            grepl("Araneae_Family_unresolved", selected_sequence_filename(), fixed = TRUE))
+  family_csv <- read.csv(output$download_claimed_taxa, na.strings = "")
+  accession_csv <- read.csv(output$download_claimed_sequence_evidence, na.strings = "")
+  fasta <- parse_fasta(output$download_claimed_sequences_fasta)
+  family_row <- family_csv[family_csv$family == "Family unresolved", ]
+  stopifnot(nrow(accession_csv) == family_row$n_retained,
+    sum(accession_csv$pair_scored) == family_row$n_pair_scored,
+    accession_csv$source_sha256 == family_row$source_sha256,
+    accession_csv$taxonomy_sha256 == family_row$taxonomy_sha256,
+    accession_csv$accession == selected$accession,
+    coi_accession(names(fasta)) == selected$accession,
+    identical(fasta, coi_reference_selected_alignments(runtime_environment$coi_reference_panel, selected$accession)))
 })
 
 # Human-readable display projections preserve the exact source row indices;
 # filtered downloads keep all scientific fields and the frozen gapped bases.
-lineage_names <- c("lineage_geography", "lineage_scope", "lineage_summary_table", "lineage_raw_scores",
+lineage_names <- c("lineage_geography", "lineage_eligible_origins", "lineage_scope", "lineage_summary_table", "lineage_raw_scores",
   "lineage_family_selection", "lineage_family_selection_observer", "lineage_selected_family", "lineage_selected_family_order", "lineage_sequence_data", "lineage_summary_display", "lineage_sequence_display",
   "lineage_selected_alignments", "write_lineage_sequence_csv", "write_lineage_alignment_fasta")
 lineage_callbacks <- server_statements[vapply(server_statements, assignment_name, character(1)) %in% lineage_names]

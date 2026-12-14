@@ -41,6 +41,14 @@ for (group_id in c("METAZOA", "ARTHROPODS", "FISH", "BIRDS", "ZOOPLANKTON")) {
   stopifnot(all(c("18S", "28S") %in% rows$marker_id),
     rows$relationship[rows$marker_id == "28S"] == "secondary")
 }
+plants <- atlas_target_marker_options("PLANTS", markers, links, include_planned = FALSE)
+stopifnot(
+  identical(plants$marker_id, "ITS_PLANT"),
+  identical(atlas_target_marker_selection(plants), "ITS_PLANT"),
+  plants$readiness == "catalog_pilot",
+  plants$coordinate_reference == "X52320.1:1-1100",
+  plants$reference_version == "plant-starter-v1"
+)
 birds <- atlas_target_marker_options("BIRDS", markers, links)
 stopifnot(all(c("12S_MT","COI","18S","28S") %in% birds$marker_id))
 stopifnot(all(c("18S", "28S", "16S_MT") %in% arthropods$marker_id),

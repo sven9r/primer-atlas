@@ -5,6 +5,7 @@ source("R/data_layer.R")
 source("R/coi_retention.R")
 source("R/coi_scoring.R")
 source("R/coi_reference.R")
+source("R/coi_family_evidence.R")
 source("R/coi_refresh.R")
 suppressPackageStartupMessages(library(shiny))
 suppressPackageStartupMessages(library(dplyr))
@@ -99,6 +100,10 @@ hosted_pointer <- first_state
 hosted_pointer$source <- "https://example.org/releases/COI/latest.json"
 hosted_coordinator <- coi_reference_refresh_coordinator(first, root, function() hosted_pointer, loader)
 stopifnot(!hosted_coordinator$check()$changed, grepl("latest verified hosted", hosted_coordinator$status()$message))
+pinned_pointer <- first_state
+pinned_pointer$pinned_preview <- TRUE
+pinned_coordinator <- coi_reference_refresh_coordinator(first, root, function() pinned_pointer, loader)
+stopifnot(!pinned_coordinator$check()$changed, grepl("pinned local COI preview", pinned_coordinator$status()$message))
 latest <- second_state
 updated <- coordinator$check()
 stopifnot(updated$changed, updated$reference$version == "refresh-v2", updated$reference$n_references == 6L,
@@ -162,9 +167,10 @@ names_needed <- c("current_order_scores", "current_pair_template_scores", "read_
   "archived_coi_custom_pairs", "custom_cohort_version", "coi_custom_refresh_observer",
   "order_lens_scores", "order_lens_template_scores",
   "custom_detail_active", "full_general_detail", "full_general_raw_scores", "claimed_pair_overall", "targeted_zbj_active",
-  "claimed_selected_scope", "claimed_taxon_data", "claimed_selected_orders", "claimed_taxon_selection",
-  "claimed_taxon_selection_observer", "claimed_selected_taxon", "claimed_raw_scores", "claimed_selected_sequence_data",
-  "lineage_geography", "lineage_scope", "lineage_summary_table", "lineage_raw_scores", "lineage_family_selection",
+  "claimed_selected_scope", "claimed_family_evidence", "claimed_taxon_data", "claimed_selected_orders", "claimed_taxon_selection",
+  "family_provenance_fields", "claimed_taxon_selection_observer", "claimed_selected_taxon",
+  "claimed_raw_scores", "claimed_selected_sequence_data",
+  "lineage_geography", "lineage_eligible_origins", "lineage_scope", "lineage_summary_table", "lineage_raw_scores", "lineage_family_selection",
   "lineage_family_selection_observer", "lineage_selected_family", "lineage_selected_family_order", "lineage_sequence_data", "lineage_selected_alignments",
   "write_lineage_sequence_csv", "write_lineage_alignment_fasta", "lineage_growth_qa", "lineage_growth_data", "write_lineage_growth_qa_csv")
 callbacks <- statements[vapply(statements, assignment_name, character(1)) %in% names_needed]
@@ -192,7 +198,7 @@ shiny::testServer(app_fixture, {
   session$setInputs(detail_pair = "MCO", detail_order = "Araneae", claimed_taxon_rank = "family", claimed_taxon_sort = "taxon",
     lineage_marker = "COI", lineage_pair = "MCO", lineage_target = "Araneae", lineage_country = "All", lineage_locality = "All")
   first_family_index <- which(lineage_summary_table(tibble(), "family")$family == "family unresolved")
-  first_taxon_index <- which(claimed_taxon_data()$taxon == "family unresolved")
+  first_taxon_index <- which(claimed_taxon_data()$taxon == "Family unresolved")
   session$setInputs(lineage_families_rows_selected = first_family_index, claimed_taxon_table_rows_selected = first_taxon_index)
   selected_accession <- lineage_sequence_data()$accession
   stopifnot(length(selected_accession) == 1L, nrow(full_general_raw_scores()) == 4L,
@@ -227,12 +233,13 @@ shiny::testServer(app_fixture, {
     sum(current_order_scores()$n_templates) == 6L, nrow(current_pair_template_scores()) == 6L,
     nrow(read_order_position_scores("MCO")) == 6L, claimed_pair_overall()$n_centroids == 6L,
     claimed_selected_scope()$n_centroids == 3L,
-    first_taxon_index != which(claimed_taxon_data()$taxon == "family unresolved"),
+    first_taxon_index != which(claimed_taxon_data()$taxon == "Family unresolved"),
     first_family_index != which(lineage_summary_table(tibble(), "family")$order == "Araneae" &
       lineage_summary_table(tibble(), "family")$family == "family unresolved"),
     lineage_selected_family() == "family unresolved", identical(lineage_sequence_data()$accession, selected_accession),
     lineage_selected_family_order() == "Araneae",
     identical(claimed_selected_sequence_data()$accession, selected_accession),
+    identical(claimed_selected_sequence_data()$reference_version, "refresh-v2"),
     all(lineage_sequence_data()$reference_version == "refresh-v2"))
   stopifnot(nrow(lineage_growth_data()) == 2L, all(lineage_growth_data()$previous_retained == 2L),
     all(lineage_growth_data()$added_new == 1L), all(lineage_growth_data()$retained_after == 3L),

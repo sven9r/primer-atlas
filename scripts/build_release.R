@@ -5,6 +5,7 @@ root <- normalizePath(getwd(), mustWork = TRUE)
 suppressPackageStartupMessages({library(jsonlite); library(nanoparquet); library(digest)})
 source("R/data_layer.R")
 source("R/coi_retention.R")
+source("R/coi_family_inventory.R")
 
 release_id <- Sys.getenv("RELEASE_ID", format(Sys.time(), tz = "UTC", "%Y%m%dT%H%M%SZ"))
 if (!grepl("^[A-Za-z0-9][A-Za-z0-9._-]*$", release_id)) stop("Invalid release identity")
@@ -34,6 +35,13 @@ write_marker <- function(marker_id) {
   release_dir <- file.path("data", "releases", marker_id, release_id)
   if (dir.exists(release_dir) && length(list.files(release_dir, all.files = FALSE))) {
     stop("Refusing to overwrite an existing immutable release: ", release_id)
+  }
+  if (marker_id == "COI") {
+    family_source <- coi_family_source_dir(root)
+    family_build <- tempfile("coi_family_inventory_", tmpdir = file.path(root, "data/derived"))
+    on.exit(unlink(family_build, recursive = TRUE), add = TRUE)
+    coi_family_inventory_command("build", family_source,
+      file.path(root, "data/derived/coi_reference_panel"), family_build, root)
   }
   dir.create(release_dir, recursive = TRUE, showWarnings = FALSE)
   artifacts <- list()
@@ -87,11 +95,15 @@ write_marker <- function(marker_id) {
   }
   fungal_snapshots <- list()
   coi_retained_state <- NULL
+  coi_family_inventory <- NULL
   if (marker_id == "COI") {
     coi_retained_state <- coi_stage_retained_state(root, release_dir, release_id, data_base)
     for (name in names(coi_retained_state$artifacts)) {
       artifacts[[paste0("coi_state_", name)]] <- coi_retained_state$artifacts[[name]]
     }
+    inventory <- coi_family_stage_release_inventory(family_source, family_build, release_dir, release_id, data_base)
+    artifacts <- c(artifacts, inventory$artifacts)
+    coi_family_inventory <- inventory$descriptor
   }
   if (marker_id == "ITS_FUNGAL") {
     source("R/fungal_versions.R")
@@ -186,9 +198,20 @@ write_marker <- function(marker_id) {
     builder_sha256 = atlas_sha256("scripts/build_release.R"),
     snapshot_builder_sha256 = if (marker_id == "ITS_FUNGAL") atlas_sha256("scripts/build_fungal_snapshots.R") else NULL
   )
+  if (marker_id == "COI") {
+    manifest$coi_family_inventory_required <- TRUE
+    manifest$coi_family_inventory <- coi_family_inventory
+  }
   versioned_manifest <- file.path(release_dir, "manifest.json")
-  write_json(manifest, versioned_manifest, auto_unbox = TRUE, pretty = TRUE, na = "null")
-  message(marker_id, ": ", length(artifacts), " artifacts in ", release_dir)
+  pending <- tempfile("pending-", tmpdir = release_dir)
+  on.exit(unlink(pending), add = TRUE)
+  write_json(manifest, pending, auto_unbox = TRUE, pretty = TRUE, na = "null")
+  if (marker_id == "COI") {
+    args <- c("scripts/coi_release_sidecar.py", "stage", pending, release_id, data_base)
+    if (system2("python3", vapply(args, shQuote, character(1))) != 0L) stop("COI geography staging failed")
+  }
+  if (!file.rename(pending, versioned_manifest)) stop("Could not finalize release manifest")
+  message(marker_id, ": ", length(read_json(versioned_manifest, simplifyVector = FALSE)$artifacts), " artifacts in ", release_dir)
 }
 
 requested <- commandArgs(trailingOnly = TRUE)

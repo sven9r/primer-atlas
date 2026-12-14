@@ -29,7 +29,11 @@
 primer_site_overview <- function(sites, template_id, template_length,
   marker_label = "Reference", click_input = "primer_site_click",
   selected_forward = character(), selected_reverse = character(),
-  viewport_width = NULL, annotations = data.frame(), domain = NULL) {
+  viewport_width = NULL, annotations = data.frame(), domain = NULL,
+  detail_view = NULL, product = NULL, fungal_evidence = FALSE) {
+  detail <- !is.null(detail_view)
+  show_landmark_evidence <- detail || isTRUE(fungal_evidence)
+  show_sites <- !identical(detail_view, "amplicons")
   scalar_text <- function(x) length(x) == 1L && !is.na(x) && nzchar(x)
   if (!scalar_text(template_id) || !scalar_text(marker_label) || !scalar_text(click_input))
     stop("One template identity, marker label and click input are required.")
@@ -112,6 +116,17 @@ primer_site_overview <- function(sites, template_id, template_length,
       genes$boundary_status %in% c("unresolved", "not_detected", "invalid_coordinates", "withheld", "extraction_mismatch") else rep(FALSE, nrow(genes))
     genes <- genes[!withheld & genes$end >= domain[1L] & genes$start <= domain[2L], , drop = FALSE]
   } else genes <- data.frame(label = character(), start = numeric(), end = numeric())
+  domain_rows <- genes[FALSE, , drop = FALSE]
+  if (show_landmark_evidence && "landmark_type" %in% names(genes)) {
+    child <- genes$landmark_type %in% c("domain", "divergent_domain", "barcode", "assembly_gap")
+    domain_rows <- genes[child, , drop = FALSE]
+    genes <- genes[!child, , drop = FALSE]
+  }
+  if (show_landmark_evidence) {
+    partial <- if ("boundary_status" %in% names(genes))
+      grepl("partial", genes$boundary_status, ignore.case = TRUE) else rep(FALSE,nrow(genes))
+    genes$label[partial] <- paste0(genes$label[partial], " (partial)")
+  }
 
   width <- if (is.null(viewport_width)) 960 else viewport_width
   left <- 30; right <- width - 24
@@ -121,25 +136,37 @@ primer_site_overview <- function(sites, template_id, template_length,
   scale <- function(boundary) left +
     (pmax(lower_edge, pmin(upper_edge, boundary)) - lower_edge) /
     (upper_edge - lower_edge) * (right - left)
-  forwards <- rows[rows$direction == "forward", , drop = FALSE]
-  reverses <- rows[rows$direction == "reverse", , drop = FALSE]
+  forwards <- rows[show_sites & rows$direction == "forward", , drop = FALSE]
+  reverses <- rows[show_sites & rows$direction == "reverse", , drop = FALSE]
   fp <- .primer_site_pack(forwards, scale, left, right)
   rp <- .primer_site_pack(reverses, scale, left, right)
   gp <- .primer_site_pack(genes, scale, left, right, label_field = "label", font_size = 12)
+  dp <- .primer_site_pack(domain_rows, scale, left, right, label_field = "label", font_size = 12)
   n_forward <- if (nrow(fp)) max(fp$lane) else 0L
   n_reverse <- if (nrow(rp)) max(rp$lane) else 0L
   n_gene <- if (nrow(gp)) max(gp$lane) else 0L
+  domain_space <- if (nrow(dp)) 29 + 19 * max(dp$lane) else 0
   gene_y <- 36 + n_forward * 46 + n_gene * 25 + 20
-  axis_y <- gene_y + 28 + max(1L, n_reverse) * 46 + 34
+  axis_y <- gene_y + 28 + domain_space + max(1L, n_reverse) * 46 + 34
   height <- axis_y + 44
   tags <- htmltools::tags
   fmt <- function(x) format(x, big.mark = ",", scientific = FALSE, trim = TRUE)
+  landmark_field <- function(row, field) {
+    value <- row[[field]]
+    if (length(value) == 1L && !is.na(value) && nzchar(value)) value
+  }
+  source_note <- function(row) {
+    fields <- if (isTRUE(fungal_evidence)) c("boundary_status", "evidence_status",
+      "source_note", "source_location", "source_reference", "source_url") else "source_note"
+    note <- unique(unlist(lapply(fields, function(field) landmark_field(row, field)), use.names = FALSE))
+    if (length(note)) paste0(" · ", paste(note, collapse = " · "))
+  }
   row_tags <- function(part, packing, role) lapply(seq_len(nrow(part)), function(i) {
     row <- part[i, , drop = FALSE]; packed <- packing[i, , drop = FALSE]
     selected <- isTRUE(row$selected)
     colour <- if (role == "forward") "#087e75" else "#6e4ec2"
     pale <- if (selected) if (role == "forward") "#def4ee" else "#eee7fb" else "#f5f7fa"
-    arrow_y <- if (role == "forward") gene_y - n_gene * 25 - 24 - (packed$lane - 1L) * 46 else gene_y + 28 + 24 + (packed$lane - 1L) * 46
+    arrow_y <- if (role == "forward") gene_y - n_gene * 25 - 24 - (packed$lane - 1L) * 46 else gene_y + 28 + domain_space + 24 + (packed$lane - 1L) * 46
     label_y <- if (role == "forward") arrow_y - 17 else arrow_y + 24
     x1 <- scale(row$start - 1); x2 <- scale(row$end)
     endpoint <- if (role == "forward") row$end else row$start
@@ -151,11 +178,11 @@ primer_site_overview <- function(sites, template_id, template_length,
       fmt(row$start), "–", fmt(row$end), " (", fmt(row$end - row$start + 1),
       " bp) · ", row$match_type,
       if (row$clipped) " · Site extends outside this window" else "",
-      if (selected) " · Selected" else " · Click to select")
+      if (selected) " · Selected" else if (!detail) " · Click to select")
     tags$g(class = paste("primer-site-choice", if (selected) "is-selected" else "",
         if (row$clipped) "is-clipped" else ""),
-      role = "button", tabindex = "0", `aria-label` = full_title,
-      `aria-pressed` = if (selected) "true" else "false",
+      role = if (detail) "img" else "button", tabindex = if (!detail) "0", `aria-label` = full_title,
+      `aria-pressed` = if (!detail) if (selected) "true" else "false",
       `data-primer-id` = row$primer_id, `data-primer-input` = click_input,
       `data-direction` = role, `data-source-direction` = row$source_direction,
       `data-template-id` = template_id, `data-start-bp` = row$start,
@@ -164,7 +191,7 @@ primer_site_overview <- function(sites, template_id, template_length,
       `data-label-right` = packed$label_right,
       `data-clipped` = if (row$clipped) "true" else "false",
       `data-match-type` = row$match_type,
-      style = "cursor:pointer;outline-offset:3px;",
+      style = if (!detail) "cursor:pointer;outline-offset:3px;",
       tags$title(full_title),
       tags$line(class = "primer-site-leader", x1 = packed$label_x,
         y1 = if (role == "forward") label_y + 6 else label_y - 13,
@@ -188,20 +215,63 @@ primer_site_overview <- function(sites, template_id, template_length,
     row <- genes[i, , drop = FALSE]; packed <- gp[i, , drop = FALSE]
     label_y <- gene_y - 12 - (packed$lane - 1L) * 25
     tags$g(class = "primer-site-annotation", `data-label` = row$label,
+      `data-landmark-id` = if (show_landmark_evidence) row$landmark_id,
+      `data-boundary-status` = if (isTRUE(fungal_evidence)) landmark_field(row, "boundary_status"),
+      `data-evidence-status` = if (isTRUE(fungal_evidence)) landmark_field(row, "evidence_status"),
+      `data-source-url` = if (isTRUE(fungal_evidence)) landmark_field(row, "source_url"),
       `data-start-bp` = row$start, `data-end-bp` = row$end,
       `data-label-lane` = packed$lane, `data-label-left` = packed$label_left,
       `data-label-right` = packed$label_right,
-      tags$title(paste0(row$label, " · ", template_id, ":", fmt(row$start), "–", fmt(row$end))),
+      tags$title(paste0(row$label, " · ", template_id, ":", fmt(row$start), "–", fmt(row$end),
+        if (show_landmark_evidence) source_note(row))),
       tags$rect(x = scale(row$start - 1), y = gene_y,
         width = scale(row$end) - scale(row$start - 1), height = 28,
         fill = c("#cddde9", "#d9d7ee", "#cde4de")[(i - 1L) %% 3L + 1L],
-        stroke = "#7b8fa2", `stroke-width` = .8),
+        stroke = "#7b8fa2", `stroke-width` = .8,
+        `stroke-dasharray` = if (show_landmark_evidence && partial[i]) "4 2"),
       tags$line(x1 = packed$label_x, x2 = scale((row$start + row$end - 1) / 2),
         y1 = label_y + 4, y2 = gene_y, stroke = "#8293a4", `stroke-width` = .8),
       tags$text(x = packed$label_x, y = label_y, `text-anchor` = "middle",
         `font-size` = 12, `font-weight` = 600, fill = "#334559",
         textLength = packed$text_width, lengthAdjust = "spacingAndGlyphs", packed$label))
   })
+  domain_tags <- lapply(seq_len(nrow(domain_rows)), function(i) {
+    row <- domain_rows[i, , drop = FALSE]
+    packed <- dp[i, , drop = FALSE]
+    track_y <- gene_y + 36
+    label_y <- track_y + 19 + 19 * packed$lane
+    left_edge <- scale(row$start - 1)
+    right_edge <- scale(row$end)
+    colour <- if (row$landmark_type == "assembly_gap") "#a16723" else "#667b8a"
+    title <- paste0(row$label, " · ", fmt(row$start), "–", fmt(row$end), " bp",
+      source_note(row))
+    tags$g(class = "primer-detail-domain", `data-landmark-id` = row$landmark_id,
+      `data-parent-landmark` = row$parent_landmark,
+      `data-boundary-status` = if (isTRUE(fungal_evidence)) landmark_field(row, "boundary_status"),
+      `data-evidence-status` = if (isTRUE(fungal_evidence)) landmark_field(row, "evidence_status"),
+      `data-source-url` = if (isTRUE(fungal_evidence)) landmark_field(row, "source_url"),
+      tags$title(title),
+      tags$rect(x = left_edge, y = track_y, width = right_edge - left_edge, height = 15,
+        fill = "#e6eaee", stroke = colour,
+        `stroke-dasharray` = if (row$landmark_type == "assembly_gap" ||
+          isTRUE(grepl("partial", row$boundary_status))) "4 2"),
+      tags$line(x1 = (left_edge + right_edge) / 2, x2 = packed$label_x,
+        y1 = track_y + 15, y2 = label_y - 12, stroke = colour),
+      tags$text(x = packed$label_x, y = label_y, `text-anchor` = "middle",
+        `font-size` = 12, fill = "#334559", packed$label))
+  })
+  product_tag <- NULL
+  if (!show_sites && !is.null(product) && product$end >= domain[1L] && product$start <= domain[2L]) {
+    x1 <- scale(product$start - 1)
+    x2 <- scale(product$end)
+    y <- axis_y - 38
+    product_tag <- tags$g(class = "primer-detail-product", `data-start-bp` = product$start,
+      `data-end-bp` = product$end, tags$title(product$label),
+      tags$line(x1 = x1, x2 = x2, y1 = y, y2 = y, stroke = product$colour,
+        `stroke-width` = 8, `stroke-dasharray` = if (isTRUE(product$uncertain)) "6 4"),
+      tags$text(x = (x1+x2)/2, y = y-12, `text-anchor` = "middle",
+        `font-size` = 12, `font-weight` = 600, fill = "#334559", product$label))
+  }
   ticks <- unique(c(domain[1L], pretty(domain, n = max(2, floor((right - left) / 85))), domain[2L]))
   ticks <- sort(ticks[ticks >= domain[1L] & ticks <= domain[2L] & ticks == floor(ticks)])
   # Keep exact edge coordinates without colliding labels near either edge.
@@ -225,18 +295,18 @@ primer_site_overview <- function(sites, template_id, template_length,
         fmt(domain[1L]), "–", fmt(domain[2L]), " bp"))),
     tags$svg(class = "primer-site-overview-svg", xmlns = "http://www.w3.org/2000/svg",
       width = "100%", viewBox = paste(0, 0, width, height), role = "group",
-      `aria-label` = paste(marker_label, "individual primer positions on", template_id),
+      `aria-label` = paste(marker_label, if (show_sites) "individual primer positions on" else "amplicon on", template_id),
       style = "display:block;width:100%;max-width:100%;height:auto;font-family:Arial,sans-serif;",
       tags$rect(x = left, y = gene_y, width = right - left, height = 28,
         rx = 4, fill = "#edf1f5", stroke = "#a6b5c4", `stroke-width` = 1),
-      gene_tags, row_tags(forwards, fp, "forward"), row_tags(reverses, rp, "reverse"),
+      gene_tags, domain_tags, row_tags(forwards, fp, "forward"), row_tags(reverses, rp, "reverse"), product_tag,
       tags$line(x1 = left, x2 = right, y1 = axis_y, y2 = axis_y, stroke = "#c3ced9"),
       axis_tags,
       tags$text(x = (left + right) / 2, y = height - 1, `text-anchor` = "middle",
         `font-size` = 11, fill = "#607083", "Reference position (bp)")),
-    if (!nrow(rows)) tags$p(class = "tiny primer-site-empty",
+    if (!detail && !nrow(rows)) tags$p(class = "tiny primer-site-empty",
       "No positioned primers in this window. Choose another template or add primers below."),
-    if (unavailable_n || outside_n) tags$p(class = "tiny primer-site-omissions",
+    if (show_sites && (unavailable_n || outside_n)) tags$p(class = "tiny primer-site-omissions",
       paste0(if (unavailable_n) paste0(unavailable_n, " site", if (unavailable_n != 1L) "s" else "", " without usable coordinates. ") else "",
         if (outside_n) paste0(outside_n, " site", if (outside_n != 1L) "s" else "", " outside this window.") else "")))
 }

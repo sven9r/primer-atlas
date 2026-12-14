@@ -1,6 +1,13 @@
 # Primer Atlas project status
 
-**Status date:** 2026-10-31
+## 14 December 2026 · Application release
+
+The [coverage and export guide](docs/coverage-and-exports.md) describes the
+downloadable graphics, the November inventory and the December family
+review. The deployed reference version is displayed in the application.
+Code publication does not promote a monthly marker release.
+
+## Historical notes · 31 October 2026
 
 **October 31 working branch:** The shared overview → Mix & match → amplicons →
 taxonomic fit flow now supports target-specific marker choice, source-backed

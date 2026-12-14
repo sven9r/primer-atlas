@@ -2755,10 +2755,13 @@
   },
   "files": {
     "app.R": {
-      "checksum": "1b0711eee2279d719c29232cfcc5ec6a"
+      "checksum": "f887a7e86c7515eec1cc2d9895887fde"
     },
     "data/catalog/animal_assay_primers.csv": {
-      "checksum": "2fa5305e99724631bc4222aa27ab46cc"
+      "checksum": "a46617395d2cfe7e4ff3ece16e4ae81d"
+    },
+    "data/catalog/aquatic_species_20261214.csv": {
+      "checksum": "f9541ce67cb84d16adddaa6e35db7b79"
     },
     "data/catalog/claims.csv": {
       "checksum": "7e287c602b958d2d647bbee4089c0b39"
@@ -2766,29 +2769,38 @@
     "data/catalog/fish_assay_primers.csv": {
       "checksum": "3d201c031497b77b8db7a4f27ebc6cb3"
     },
+    "data/catalog/gbif_species_links_20261214.csv": {
+      "checksum": "60c200d96edbd445cf269d54cfcd0361"
+    },
     "data/catalog/marker_landmarks.csv": {
       "checksum": "9e40e8406910f76a63515abed46dd6c9"
     },
     "data/catalog/marker_organism_groups.csv": {
-      "checksum": "91a157e0c5613df6f465a38bacb32dc6"
+      "checksum": "0dfa6904b5e13cdea70d25037dfd1668"
     },
     "data/catalog/markers.csv": {
-      "checksum": "f0830bdd26d4562add84f5782eda6e46"
+      "checksum": "2a6f591ce82014052d6afbc96821fc84"
     },
     "data/catalog/oligos.csv": {
       "checksum": "9884c8343a5965fa046e49bdf0687ccc"
     },
     "data/catalog/organism_groups.csv": {
-      "checksum": "e07c371e14f2f10b95d472f91eb5aa19"
+      "checksum": "c503ebf1d856f157649839d728e00294"
     },
     "data/catalog/pair_oligos.csv": {
       "checksum": "a6fd947d8ec3f648eeab0113b4dea20a"
+    },
+    "data/catalog/plant_assay_primers.csv": {
+      "checksum": "6056e1ac144c0fbee26b6f380c49f066"
     },
     "data/catalog/pr2_18s_primer_sets.csv": {
       "checksum": "b6a9df56854e29d7fd7fd82ea6689362"
     },
     "data/catalog/pr2_18s_primers.csv": {
       "checksum": "501c3b7675e42ad120f6231edd968954"
+    },
+    "data/catalog/primer_annealing_conditions.csv": {
+      "checksum": "7bf9b9b859b4c194c19bb12a8084fde0"
     },
     "data/catalog/primer_pair_diet_uses.csv": {
       "checksum": "b6d4f0ce70f40060db44748602a0ef14"
@@ -2824,13 +2836,19 @@
       "checksum": "ab38b117f2d31531febe43e47cc4df84"
     },
     "data/catalog/sources.csv": {
-      "checksum": "3605590e6e8b73227a72e9cf8686ecc1"
+      "checksum": "56e8900110e04e52b3d88181bdeeb518"
     },
     "data/catalog/unite_primers.csv": {
       "checksum": "e1262bc293bbdee6bfaa3ab596705641"
     },
     "data/citations.csv": {
-      "checksum": "128762831feb493f9eda6a2c7e17b735"
+      "checksum": "393822b7b761af01d52975b4817b9378"
+    },
+    "data/coi_geography/20261119-coi-family-inventory-qa/geography.csv.gz": {
+      "checksum": "28dc22f78cb4dece2be46f13b2b63a03"
+    },
+    "data/coi_geography/20261119-coi-family-inventory-qa/manifest.json": {
+      "checksum": "3c6a0f7733a91314c062457d659b2078"
     },
     "data/derived/beeprime_bee_family_summary.csv": {
       "checksum": "2289e1e98c81415238437b15d26b9247"
@@ -2963,6 +2981,30 @@
     },
     "data/pinned/COI/2026-08-14/taxonomy.parquet": {
       "checksum": "449fbff5347a1b9564dc2198935f356a"
+    },
+    "data/pinned/COI/aquatic-20261214/taxonomy.csv.gz": {
+      "checksum": "56f64b494af466f1144a8b879790d99e"
+    },
+    "data/pinned/COI/family-review-20261214/families.csv": {
+      "checksum": "829574adb03c7ff15bc5186e1c8605ba"
+    },
+    "data/pinned/COI/family-review-20261214/manifest.json": {
+      "checksum": "acf73440cc5c3f7ba28c4d14b4290c00"
+    },
+    "data/pinned/COI/regional-pilots/2026-11-20-madagascar-finland/family_inventory.csv": {
+      "checksum": "57f6c812275cad2b0b64f0abf7b362d7"
+    },
+    "data/pinned/COI/regional-pilots/2026-11-20-madagascar-finland/manifest.json": {
+      "checksum": "48f1324057b53accbae10b34a2f5cab6"
+    },
+    "data/pinned/COI/regional-pilots/2026-11-20-madagascar-finland/order_summary.csv": {
+      "checksum": "00254a5997ad4fb13a8402bd26b2a0f7"
+    },
+    "data/pinned/COI/regional-pilots/2026-11-20-madagascar-finland/paired_family_summary.csv": {
+      "checksum": "aea3defeb4e4f52c235398a552562c04"
+    },
+    "data/pinned/COI/regional-pilots/2026-11-20-madagascar-finland/paired_order_summary.csv": {
+      "checksum": "58c824db30d4d98721a7207450dad5e9"
     },
     "data/pinned/FISH_STARTER/v1/manifest.json": {
       "checksum": "8ca184b716d360ee5c8f338cdf6bfb90"
@@ -3407,6 +3449,21 @@
     },
     "data/pinned/ITS_FUNGAL/versions/v3-c6fa87f256e1/taxonomy.csv": {
       "checksum": "fe521e844b1acd23b041a4a653071b31"
+    },
+    "data/pinned/PLANT_STARTER/v1/landmarks.csv": {
+      "checksum": "49960ca43ad079c7f720ace729bb324d"
+    },
+    "data/pinned/PLANT_STARTER/v1/manifest.json": {
+      "checksum": "9dca790c1db88df7ad993e82517af656"
+    },
+    "data/pinned/PLANT_STARTER/v1/source/ncbi-X52320.1.xml.gz": {
+      "checksum": "52b4135497c8a07cda72df42401728f8"
+    },
+    "data/pinned/PLANT_STARTER/v1/templates.csv": {
+      "checksum": "272ee2ce9cbece4884156d586eb7acd8"
+    },
+    "data/pinned/PLANT_STARTER/v1/templates.fasta": {
+      "checksum": "446da2bd826323749701835b1d4c9f99"
     },
     "data/pinned/UNITE_ITS/index.json": {
       "checksum": "ac53321070c494eff7749924c0aa2536"
@@ -9678,140 +9735,71 @@
     "data/primerminer/aligned_reference/Acari_COX1_reference_aligned.fasta": {
       "checksum": "4bdd3c080a02d06779796d5c7f8cff1e"
     },
-    "data/primerminer/aligned_reference/Acari_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Amphipoda_COX1_reference_aligned.fasta": {
       "checksum": "a5ae712660a1fbf4f99dd2a445e5c969"
-    },
-    "data/primerminer/aligned_reference/Amphipoda_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Araneae_COX1_reference_aligned.fasta": {
       "checksum": "b66cfcec51c4b731cbc168157b379486"
     },
-    "data/primerminer/aligned_reference/Araneae_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Bivalvia_COX1_reference_aligned.fasta": {
       "checksum": "57e58532008550bfbfbd3214814d478f"
-    },
-    "data/primerminer/aligned_reference/Bivalvia_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Blattodea_COX1_reference_aligned.fasta": {
       "checksum": "385a6a423ceb2aa63029fb3ca68313ee"
     },
-    "data/primerminer/aligned_reference/Blattodea_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Coleoptera_COX1_reference_aligned.fasta": {
       "checksum": "5b8079c5f105cfd1711f2da5d2fb42a9"
-    },
-    "data/primerminer/aligned_reference/Coleoptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Collembola_COX1_reference_aligned.fasta": {
       "checksum": "9c2c006df647669db6d8e5a2bfe1d010"
     },
-    "data/primerminer/aligned_reference/Collembola_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Decapoda_COX1_reference_aligned.fasta": {
       "checksum": "af5ceb96a13649b7c4925454356fde92"
-    },
-    "data/primerminer/aligned_reference/Decapoda_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Diptera_COX1_reference_aligned.fasta": {
       "checksum": "f499d77d1ea55aead8510536e196cf58"
     },
-    "data/primerminer/aligned_reference/Diptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Ephemeroptera_COX1_reference_aligned.fasta": {
       "checksum": "0e8bda61bba714a9e41bd6a5e432c0ad"
-    },
-    "data/primerminer/aligned_reference/Ephemeroptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Hemiptera_COX1_reference_aligned.fasta": {
       "checksum": "6a7a802b502f5f8651905d0a6d1a87c0"
     },
-    "data/primerminer/aligned_reference/Hemiptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Hymenoptera_COX1_reference_aligned.fasta": {
       "checksum": "58ddd0b59921c2cc105e0ae960ec5534"
-    },
-    "data/primerminer/aligned_reference/Hymenoptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Isopoda_COX1_reference_aligned.fasta": {
       "checksum": "61ee2dc02932a4549d3fed908047bbd4"
     },
-    "data/primerminer/aligned_reference/Isopoda_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Lepidoptera_COX1_reference_aligned.fasta": {
       "checksum": "0efe1e3355e77a434195390d97308567"
-    },
-    "data/primerminer/aligned_reference/Lepidoptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Megaloptera_COX1_reference_aligned.fasta": {
       "checksum": "8e6e6813871935e463901e161ce36cff"
     },
-    "data/primerminer/aligned_reference/Megaloptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Neuroptera_COX1_reference_aligned.fasta": {
       "checksum": "9cbc3846e75cee05cf7644b8b0bb5305"
-    },
-    "data/primerminer/aligned_reference/Neuroptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Odonata_COX1_reference_aligned.fasta": {
       "checksum": "485b02023fa9fc12194055e8f3bda37c"
     },
-    "data/primerminer/aligned_reference/Odonata_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Orthoptera_COX1_reference_aligned.fasta": {
       "checksum": "41f82736039f0bfe97f282970f9c4dd0"
-    },
-    "data/primerminer/aligned_reference/Orthoptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Plecoptera_COX1_reference_aligned.fasta": {
       "checksum": "45cef3cfa956f31b7af2f7104cfada7b"
     },
-    "data/primerminer/aligned_reference/Plecoptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Psocodea_COX1_reference_aligned.fasta": {
       "checksum": "0863884db08bed94df06dc45af8c147b"
-    },
-    "data/primerminer/aligned_reference/Psocodea_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primerminer/aligned_reference/Siphonaptera_COX1_reference_aligned.fasta": {
       "checksum": "f09c670609f5b4de1cb039b76e48f082"
     },
-    "data/primerminer/aligned_reference/Siphonaptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Thysanoptera_COX1_reference_aligned.fasta": {
       "checksum": "c966352c45e1483da771aa06b9b0d496"
     },
-    "data/primerminer/aligned_reference/Thysanoptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
-    },
     "data/primerminer/aligned_reference/Trichoptera_COX1_reference_aligned.fasta": {
       "checksum": "5c777797870820e442a0654fc7433d85"
-    },
-    "data/primerminer/aligned_reference/Trichoptera_mafft.log": {
-      "checksum": "d41d8cd98f00b204e9800998ecf8427e"
     },
     "data/primers.csv": {
       "checksum": "42b029dc81a94e68ce6b483332d3a847"
@@ -9829,7 +9817,7 @@
       "checksum": "1890d80605094aa7de14359e173f70be"
     },
     "R/animal_fit_ui.R": {
-      "checksum": "8f7e85a829b5c57f422470d6a9d4b40d"
+      "checksum": "fbfc8923f4ded3793a4cb63197421f62"
     },
     "R/animal_fit.R": {
       "checksum": "2e3250c777368496ab7d60c739c5e3f7"
@@ -9837,14 +9825,35 @@
     "R/app_assets.R": {
       "checksum": "dbcba1d53a7015b191d5c1a69092215f"
     },
+    "R/aquatic_regions.R": {
+      "checksum": "74856e2d8a3d89e5f0c6488604f89674"
+    },
+    "R/atlas_family_gaps.R": {
+      "checksum": "a00c2297dcc1f838b7c724453c752147"
+    },
+    "R/beeprime_empirical_ui.R": {
+      "checksum": "946e29448c5b25fe7b8c9361c10d4457"
+    },
+    "R/coi_family_evidence.R": {
+      "checksum": "aef51127c5ade38805d999fcd32a4c60"
+    },
+    "R/coi_family_inventory.R": {
+      "checksum": "491eeeb9b5244d97d628d274e0fb777f"
+    },
+    "R/coi_heatmap_export.R": {
+      "checksum": "6f03250ed703a143d61bb6458f2d5415"
+    },
     "R/coi_promotion.R": {
       "checksum": "111fc39cfaf05ef2fd5569e5cfdf20ba"
     },
+    "R/coi_reference_family_inventory.R": {
+      "checksum": "f2cc7a0be106533652c5e580da65cc6c"
+    },
     "R/coi_reference.R": {
-      "checksum": "d58f991397fffe82f16565696531f6bb"
+      "checksum": "b6e4983bb1dfdd3f45d218e21cec1e6d"
     },
     "R/coi_refresh.R": {
-      "checksum": "eb9887183cf515d121ffc31ad52c5f15"
+      "checksum": "d75237213793efbe6ef94f1073a0272f"
     },
     "R/coi_retention.R": {
       "checksum": "a50786e9171c4552ec00c33aa4b32f6b"
@@ -9852,11 +9861,14 @@
     "R/coi_scoring.R": {
       "checksum": "8c236d68e924b93867ac57a926770d59"
     },
+    "R/custom_check_receipt.R": {
+      "checksum": "5815fb252fe7291e5965c8ffe6de8243"
+    },
     "R/data_layer.R": {
-      "checksum": "ef3c9e0c4b133e0a79b89f09a90cc063"
+      "checksum": "87aea376655b6a371206a758bcab4d2a"
     },
     "R/functions.R": {
-      "checksum": "bc7ecb8eb2df4ae29bffde148308fb3c"
+      "checksum": "0eb9a1f981d4d8a3431894f7c6616879"
     },
     "R/fungal_alignment_ui.R": {
       "checksum": "9baece4ca746340785be4f45bf8254a8"
@@ -9865,10 +9877,10 @@
       "checksum": "2763ceaab3886056fb60dede0c1084ac"
     },
     "R/fungal_builder_ui.R": {
-      "checksum": "54cec0478341a37345175ae8eb906d3f"
+      "checksum": "7ba2a408f10edfb50c33116bcfbcf8ae"
     },
     "R/fungal_combination_builder.R": {
-      "checksum": "f14beb007b2bb8bd71148dc30e5d94a8"
+      "checksum": "b206bb7a6865ae4de48e46a0010fc588"
     },
     "R/fungal_explorer.R": {
       "checksum": "82db3b79ee091af118b486177645460c"
@@ -9880,13 +9892,13 @@
       "checksum": "77e6441dc909672f779f3ee8ddcf47ce"
     },
     "R/fungal_primer_atlas.R": {
-      "checksum": "ddcabe84df83a8cb9b10335f58798f58"
+      "checksum": "20bc5d1eb0a3ed983f1167be863f2625"
     },
     "R/fungal_primer_orientation.R": {
       "checksum": "97f3f6765a7e2768e86da1646252cdf3"
     },
     "R/fungal_primer_overview.R": {
-      "checksum": "ed2a7c9f197a28bfa0e004a204e458c1"
+      "checksum": "0dde26ae11d94bbc11cfe5e7bef46a92"
     },
     "R/fungal_ui.R": {
       "checksum": "9a4adcc340e6337ca7ca0cd044bc35e6"
@@ -9895,28 +9907,64 @@
       "checksum": "90d16ccaedf4a943c9f95a62dd8ff249"
     },
     "R/marker_targets.R": {
-      "checksum": "5803dc8afce0f8fda74f4e173eae88f5"
+      "checksum": "c46d22836dca7e540d7663751dc6d62f"
+    },
+    "R/primer_alignment_atlas.R": {
+      "checksum": "2cb217b53d2db496115e6d0cfb47ec7b"
+    },
+    "R/primer_alignment_export.R": {
+      "checksum": "962e36b3a0757c6bf29398b2fb2133c0"
+    },
+    "R/primer_alignment_figure.R": {
+      "checksum": "a9f209da270b2afeb8c5339f31e839a1"
+    },
+    "R/primer_alignment_snapshot.R": {
+      "checksum": "8bc694912d36811b127cf6ff123e7ca9"
+    },
+    "R/primer_detail_its.R": {
+      "checksum": "596e1f092cf850033ea2633f9537d49d"
+    },
+    "R/primer_detail_server.R": {
+      "checksum": "83582eefef9074d13cf64215f18c19a0"
+    },
+    "R/primer_detail_ui.R": {
+      "checksum": "6b51f78c69d4e1cbafff89017927f211"
+    },
+    "R/primer_explore_broad_fit.R": {
+      "checksum": "957d11d60b3ef08fac429fcf57eadd57"
     },
     "R/primer_explore_server.R": {
-      "checksum": "919cf3caaaa3d053eea15acd6a446992"
+      "checksum": "aa26e5ade30b5be9a1cee861d3786bec"
     },
     "R/primer_explore_ui.R": {
-      "checksum": "bf525ee8d0f108091911ac074a147b13"
+      "checksum": "1b54ef81a7c056e90a6c52616706c3a0"
+    },
+    "R/primer_guided_coi.R": {
+      "checksum": "0e8cd49d3f3ec60ac6a2572ab17ce63e"
     },
     "R/primer_mixer_exports.R": {
-      "checksum": "98017f620206c08f505317f00c70300e"
+      "checksum": "c3d9acf712c336d4adc0801c7da72001"
     },
     "R/primer_mixer.R": {
-      "checksum": "753ae16e1ab048aba1595ffb148f460e"
+      "checksum": "da14048549e3aaac823933620cf45736"
     },
     "R/primer_overview.R": {
-      "checksum": "d37f1970f6cda3f93dd539fa81baad4a"
+      "checksum": "1a499ace888c9390f917fdb53b2e93fc"
     },
     "R/primer_publication_export.R": {
-      "checksum": "ab27ced8fff78f24ed1aa675b755617b"
+      "checksum": "461c9d77eb55c6f96e5d3fb5b68d3bd0"
+    },
+    "R/primer_search_lookup.R": {
+      "checksum": "d2e85099841f38083c519695ad477e8e"
     },
     "R/primer_site_overview.R": {
-      "checksum": "32e9abe0ac8cc9ce996e24120b551630"
+      "checksum": "b4e429b626d29b666ebf3e7576893701"
+    },
+    "R/primer_thermal_search.R": {
+      "checksum": "9256f67fe40f4807f5075a85a33fa0d3"
+    },
+    "R/primer_thermal.R": {
+      "checksum": "75c007ff4cd9616ac1e8acd23c3e8b83"
     },
     "R/primerminer_runtime.R": {
       "checksum": "7544e593f3fc8aa3bbd50882ad87b480"
@@ -9936,8 +9984,26 @@
     "R/primerminer_runtime/Type_v1.csv": {
       "checksum": "16f380370c754cb5712a08227746196c"
     },
+    "R/reference_lineage_comparison.R": {
+      "checksum": "bd453b8ef2f4300f375f3477815733a1"
+    },
+    "R/reference_origin_map.R": {
+      "checksum": "6b427f828fd79a6f97d8a0a596d35839"
+    },
     "R/reference_panels.R": {
       "checksum": "fc935cd571e18642b94b10d6811ed7fc"
+    },
+    "R/reference_region_selection.R": {
+      "checksum": "6d653950175ad29de3b659a3e6bc7856"
+    },
+    "R/regional_coi_pilot_ui.R": {
+      "checksum": "3b6f5766d407c0fbc05e4c61e2b83dfb"
+    },
+    "R/specimen_snapshot.R": {
+      "checksum": "7b2e45e2c5487fea6848dde68fcc1ab2"
+    },
+    "R/temperature_filters.R": {
+      "checksum": "56667a4068bf13906177bcec781a1ec4"
     },
     "R/unite_candidate_pairs.R": {
       "checksum": "0d6453359aeeb71ff9062c163e6c1fdc"
@@ -9952,7 +10018,7 @@
       "checksum": "6931b31b4d88e1fefb43ffeeb80014ef"
     },
     "www/atlas-workspace.css": {
-      "checksum": "0b3e567fef11da12760002e16b5736b8"
+      "checksum": "049680839739b65221408081685987fa"
     },
     "www/evolab-berkeley.png": {
       "checksum": "d954558e15002f445db3995d94e4ae0c"
@@ -9960,11 +10026,17 @@
     "www/fulbright.png": {
       "checksum": "28d0d316660af217d52fb2f6c5d0a26e"
     },
+    "www/primer-direct-exports.js": {
+      "checksum": "13b363553ac1bee12a1047b9101a2fac"
+    },
     "www/uc-berkeley.png": {
       "checksum": "e58a7ddfa726039f8119d4e6e63824df"
     },
     "www/walter-benjamin-dfg.png": {
       "checksum": "4783c55414c0a001da0429209c6bf49a"
+    },
+    "www/world-origin-basemap.svg": {
+      "checksum": "13873c12d2d1fbe61a474f30ed0fe677"
     }
   },
   "users": null

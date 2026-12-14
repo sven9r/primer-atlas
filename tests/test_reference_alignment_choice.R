@@ -59,8 +59,23 @@ shiny::testServer(app$serverFuncSource(), {
     lineage_target = "All", lineage_country = "All", lineage_locality = "All",
     region_pair = "BEEPRIME", region_marker = "COI", detail_pair = "BEEPRIME",
     detail_order = "Hymenoptera", claimed_taxon_rank = "family")
-  stopifnot(sum(beeprime_taxon_data()$n_centroids) == 590L)
+  stopifnot(sum(beeprime_taxon_data()$n_centroids) == 590L,
+            sum(beeprime_taxon_data()$n_pair_scored) == 541L)
+  session$setInputs(beeprime_taxon_scope = "hymenoptera_family")
+  families <- beeprime_taxon_data()
+  stopifnot(sum(families$n_centroids) == 6797L)
+  session$setInputs(beeprime_taxon_table_rows_selected = which(families$family == "Apidae" &
+    families$lineage_group == "Bee"))
+  selected <- beeprime_selected_taxon()
+  accessions <- beeprime_selected_sequence_data()
+  stopifnot(nrow(accessions) == selected$n_centroids, all(accessions$lineage_group == "Bee"),
+            sum(is.finite(accessions$pair_penalty)) == selected$n_pair_scored)
+  session$setInputs(beeprime_taxon_scope = "bee_family")
   session$setInputs(lineage_reference_mode = "expanded")
+  # A zero-row tibble must stop before any display columns are accessed.
+  empty_table <- tryCatch(output$beeprime_taxon_table, error = identity)
+  stopifnot(inherits(empty_table, "validation"),
+            grepl("No rows are available", conditionMessage(empty_table), fixed = TRUE))
   stopifnot(beeprime_reference_mode() == "expanded", !beeprime_reference()$available,
             nrow(beeprime_taxon_data()) == 0L, nrow(lineage_raw_scores()) == 0L,
             nrow(region_pair_scores()) == 0L, nrow(claimed_taxon_data()) == 0L,
@@ -87,8 +102,13 @@ shiny::testServer(app$serverFuncSource(), {
             sum(claimed_taxon_data()$n_centroids) == 591L)
   # General primers cannot inherit a selected bee alignment.
   session$setInputs(lineage_pair = "MCO", region_pair = "MCO")
-  stopifnot(!"ATLAS_TEST_NEW_BEE.1" %in% lineage_raw_scores()$accession,
-            !"ATLAS_TEST_NEW_BEE.1" %in% region_pair_scores()$accession,
+  # A fallback release can have no MCO partition and therefore no columns.
+  general <- list(lineage_raw_scores(), region_pair_scores())
+  for (rows in general) {
+    if (nrow(rows)) stopifnot("accession" %in% names(rows),
+      !"ATLAS_TEST_NEW_BEE.1" %in% rows$accession)
+  }
+  stopifnot(
             pair_sequence_evidence_spec("MCO")$evidence_class == "full_order_reference_alignment")
   session$setInputs(beeprime_reference_mode = "publication")
   stopifnot(sum(beeprime_taxon_data()$n_centroids) == 590L)

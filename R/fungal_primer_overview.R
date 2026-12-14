@@ -2,6 +2,22 @@
 # are physical encoded bases, inclusive of primers, and never alignment-column
 # distances or pooled/median coordinates from other references.
 
+# Only version-matched source features can mark a product's physical span
+# unknown. Alignment gap columns and ambiguous IUPAC bases are not features.
+fungal_source_gap_span <- function(start, end, gaps) {
+  intervals <- urls <- archives <- hashes <- rep(NA_character_, length(start))
+  if (nrow(gaps)) for (i in which(is.finite(start) & is.finite(end))) {
+    hits <- gaps$start <= end[i] & gaps$end >= start[i]
+    if (!any(hits)) next
+    intervals[i] <- paste(unique(gaps$source_location[hits]), collapse = " | ")
+    urls[i] <- paste(unique(gaps$source_url[hits]), collapse = " | ")
+    archives[i] <- paste(unique(gaps$source_archive[hits]), collapse = " | ")
+    hashes[i] <- paste(unique(gaps$source_sha256[hits]), collapse = " | ")
+  }
+  data.frame(source_gap_intervals = intervals, source_gap_url = urls,
+    source_gap_archive = archives, source_gap_sha256 = hashes)
+}
+
 .fungal_overview_text <- function(row, column, default = "") {
   if (!column %in% names(row) || !length(row[[column]]) || is.na(row[[column]][1L])) return(default)
   as.character(row[[column]][1L])
@@ -18,6 +34,8 @@
     marker_id=character(), target=character(), use_case=character(), placement_status=character(),
     folmer_overlap_bp=numeric(), n_panel=numeric(), n_scorable=numeric(), evidence_status=character(),
     source_citation=character(), source_url=character(), accession=character(), version_id=character(),
+    physical_length_bp=integer(), length_status=character(), source_gap_intervals=character(),
+    source_gap_url=character(), source_gap_archive=character(), source_gap_sha256=character(),
     length_basis=character(), region_match_basis=character(), stringsAsFactors=FALSE)
 }
 
@@ -232,12 +250,19 @@ fungal_primer_overview_data <- function(snapshot,pair_rows=NULL,accession=NULL,r
       row$reverse_start <- record$rs$start
       row$aligned_amplicon_bp <- record$rs$end-record$fs$start+1L
       row$targeted_region_bp <- record$rs$start-record$fs$end-1L
+      row$length_status <- .fungal_overview_text(record$evidence, "length_status", "encoded_span")
+      uncertain <- identical(row$length_status, "unknown_source_gap")
+      row$physical_length_bp <- if (uncertain) NA_integer_ else row$aligned_amplicon_bp
+      for (field in c("source_gap_intervals", "source_gap_url", "source_gap_archive", "source_gap_sha256")) {
+        row[[field]] <- .fungal_overview_text(record$evidence, field, NA_character_)
+      }
       row$marker_id <- "ITS_FUNGAL"
       row$use_case <- .fungal_overview_text(pair,"use_case","Fungal rDNA primer combination")
       row$placement_status <- "exact_template_sites"
       row$folmer_overlap_bp <- NA_real_
       row$accession <- accession; row$version_id <- version
-      row$length_basis <- "raw_template_encoded_span_inclusive_primers"
+      row$length_basis <- if (uncertain) "Encoded reference span. Physical length is unknown across an annotated source gap." else
+        "raw_template_encoded_span_inclusive_primers"
       row$region_match_basis <- record$region$basis
       # Preserve every supplied metadata field without forcing empty output
       # schema columns to change type or losing candidate support counts.

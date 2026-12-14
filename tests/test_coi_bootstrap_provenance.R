@@ -50,7 +50,7 @@ def sequence_response(accessions):
 response('efetch', dict(db='nuccore', id='AB123456.1,AB123457.1', rettype='gb', retmode='xml'),
          sequence_response(['AB123456.1','AB123457.1']))
 response('efetch', dict(db='taxonomy', id='1', retmode='xml'),
-         '<TaxaSet><Taxon><TaxId>1</TaxId><ScientificName>Fixture species</ScientificName><Rank>species</Rank><LineageEx><Taxon><TaxId>2</TaxId><ScientificName>Amphipoda</ScientificName><Rank>order</Rank></Taxon></LineageEx></Taxon></TaxaSet>')
+         '<TaxaSet><Taxon><TaxId>1</TaxId><ScientificName>Fixture species</ScientificName><Rank>species</Rank><LineageEx><Taxon><TaxId>6821</TaxId><ScientificName>Amphipoda</ScientificName><Rank>order</Rank></Taxon></LineageEx></Taxon></TaxaSet>')
 response('esearch', dict(db='nuccore', term='Amphipoda' + coi.QUERY_SUFFIX, retmode='json', retmax=2000, idtype='acc'),
          json.dumps(dict(esearchresult=dict(count='3', idlist=['AB123456.1','AB123457.1','AB123458.1']))))
 response('efetch', dict(db='nuccore', id='AB123458.1', rettype='gb', retmode='xml'),

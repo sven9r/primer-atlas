@@ -46,6 +46,59 @@ stopifnot(nrow(filtered$selected_pairs)==25L,
   all(filtered$map_pair_rows$reference_amplicon_bp>=300 & filtered$map_pair_rows$reference_amplicon_bp<=400),
   all(filtered$map_pair_rows$included_in_map),all(nzchar(filtered$filtered_out_pairs$filter_reason)),
   nrow(filtered$map_pair_rows)+nrow(filtered$filtered_out_pairs)+nrow(filtered$unmapped_pairs)==25L)
+
+# Preserve exact encoded spans, but exclude annotated unknown-length gaps
+# from physical length and platform evidence in the default fungal atlas.
+source("R/primer_detail_its.R")
+source("R/primer_publication_export.R")
+gap_id <- "FJ430740.1"
+gap_pair <- "FUNGAL_GITS7_LF340"
+known_pair <- "FUNGAL_NS7A_FR1"
+for (version in c("v3-c6fa87f256e1","v2-2b629f0f2fe8")) {
+  frozen <- if (version == snapshot$manifest$id) snapshot else fungal_read_snapshot(version, remote=FALSE)
+  previous <- serialize(frozen, NULL)
+  records <- primer_detail_its_source_records(frozen, snapshot)
+  gaps <- primer_detail_its_source_gaps(frozen,
+    data.frame(template_id=gap_id, sequence=frozen$sequences[[gap_id]], version=version), records)
+  chosen <- frozen$pairs[match(c(gap_pair, known_pair), frozen$pairs$pair_id), ]
+  own_catalog <- fungal_combination_catalog(frozen)
+  f_ids <- own_catalog$catalog_id[match(chosen$forward_primer, own_catalog$primer_name)]
+  r_ids <- own_catalog$catalog_id[match(chosen$reverse_primer, own_catalog$primer_name)]
+
+  atlas <- fungal_combination_builder(frozen, f_ids, r_ids, gap_id, accessions=gap_id, source_gaps=gaps)
+  products <- atlas$pair_sequences[match(c(gap_pair, known_pair), atlas$pair_sequences$pair_id), ]
+  summaries <- atlas$selected_pairs[match(c(gap_pair, known_pair), atlas$selected_pairs$pair_id), ]
+  stopifnot(nrow(gaps)==2L, all(products$status=="scorable"),
+    identical(unname(products$amplicon_bp),c(677L,248L)),
+    identical(unname(products$physical_length_bp),c(NA_integer_,248L)),
+    identical(unname(products$length_status),c("unknown_source_gap","encoded_span")),
+    identical(summaries$reference_amplicon_bp,c(677L,248L)),
+    identical(summaries$reference_physical_length_bp,c(NA_integer_,248L)),
+    all(summaries$n_scorable==1L),
+    identical(summaries$n_filtered_products,c(0L,1L)),
+    identical(summaries$n_illumina_eligible,c(0L,1L)),
+    identical(summaries$n_pacbio_eligible,c(0L,1L)),
+    identical(summaries$n_unknown_source_gap,c(1L,0L)),
+    all(summaries$included_in_map))
+  map <- fungal_primer_overview_data(atlas$working_snapshot, atlas$map_pair_rows, gap_id)
+  plotted <- map$pair_meta[match(c(gap_pair,known_pair), map$pair_meta$pair_id), ]
+  stopifnot(identical(plotted$aligned_amplicon_bp,c(677L,248L)),
+    identical(plotted$physical_length_bp,c(NA_integer_,248L)),
+    identical(plotted$length_status,products$length_status),
+    plotted$source_gap_intervals[1]=="2403..2502",
+    plotted$source_gap_sha256[1] %in% gaps$source_sha256)
+  paper <- primer_publication_context(map, c(gap_pair, known_pair),
+    reference_sequence = frozen$sequences[[gap_id]])$geometry_table
+  stopifnot(identical(as.integer(paper$product_including_primers_bp), c(677L, 248L)),
+    identical(as.integer(paper$physical_product_bp), c(NA_integer_, 248L)),
+    identical(paper$length_status, products$length_status))
+  screened <- fungal_combination_builder(frozen, f_ids, r_ids, gap_id, accessions=gap_id,
+    platform="PACBIO", length_range=c(100L,2000L), source_gaps=gaps)
+  stopifnot(!gap_pair %in% screened$map_pair_rows$pair_id, known_pair %in% screened$map_pair_rows$pair_id,
+    screened$filtered_out_pairs$filter_reason[screened$filtered_out_pairs$pair_id==gap_pair]=="unknown_source_gap",
+    identical(serialize(frozen,NULL),previous))
+}
+
 doc<-fungal_combination_builder(snapshot,f,r,"PZ962702.1",evidence_filter="documented_pair")
 stopifnot(nrow(doc$selected_pairs)==25L,all(doc$map_pair_rows$evidence_status=="documented_pair"),
   any(grepl("evidence_filter",doc$selected_pairs$filter_reason)))

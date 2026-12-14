@@ -45,15 +45,14 @@ reference_binding_profile <- function(
     stop("Reference binding profile is missing: ", paste(setdiff(required, names(rows)), collapse = ", "))
   }
   primer_sequence <- clean_sequence(primer_sequence)
-  values <- as.character(rows[[binding_column]][rows[[country_column]] == country])
-  values <- values[!is.na(values)]
+  values <- as.character(rows[[binding_column]][rows[[country_column]] %in% country])
   empty <- data.frame(
     direction = character(), primer_position_5_to_3 = integer(),
     primer_base = character(), n_total = integer(), n_available = integer(),
     consensus = character(), consensus_support = numeric(),
     incompatible_fraction = numeric(), stringsAsFactors = FALSE
   )
-  if (!length(values) || !nchar(primer_sequence)) return(empty)
+  if (!nchar(primer_sequence)) return(empty)
   do.call(rbind, lapply(seq_len(nchar(primer_sequence)), function(position) {
     bases <- toupper(substring(values, position, position))
     available <- bases %in% setdiff(iupac_codes, "-")
@@ -195,15 +194,29 @@ gc_bounds <- function(x) {
   c(min = min_gc, max = max_gc)
 }
 
+tm_oligo_issue <- function(x) {
+  if (length(x) != 1L || is.na(x) || !nzchar(x)) return("Sequence unavailable")
+  if (grepl("[^ACGTURYSWKMBDHVNI]", x)) return("Requires an ungapped IUPAC oligo")
+  if (grepl("I", x, fixed = TRUE)) return("Inosine is outside the DNA GC model")
+  if (grepl("U", x, fixed = TRUE)) return("Uracil is outside the DNA GC model")
+  if (nchar(x) < 8L) return("The GC model requires at least 8 bases")
+  ""
+}
+
 tm_range <- function(x, sodium_mM = 50) {
-  x <- clean_sequence(x)
+  x <- normalize_primer_input(x)
+  if (nzchar(tm_oligo_issue(x)) || length(sodium_mM) != 1L ||
+      !is.finite(sodium_mM) || sodium_mM <= 0) return(rep(NA_real_, 2L))
   n <- nchar(x)
   bounds <- gc_bounds(x)
-  sodium_M <- max(sodium_mM, 0.1) / 1000
-  estimate <- function(gc) {
-    81.5 + 16.6 * log10(sodium_M) + 0.41 * (100 * gc / n) - 600 / n
-  }
-  sort(unname(vapply(bounds, estimate, numeric(1))))
+  sodium_M <- sodium_mM / 1000
+  unname(81.5 + 16.6 * log10(sodium_M) + 41 * bounds / n - 600 / n)
+}
+
+thermal_range_label <- function(low, high) {
+  if (!all(is.finite(c(low, high)))) return("Unavailable")
+  if (round(low, 1L) == round(high, 1L)) return(sprintf("%.1f °C", low))
+  sprintf("%.1f–%.1f °C", low, high)
 }
 
 bases_match <- function(a, b) {
@@ -765,7 +778,7 @@ locate_primer_pair <- function(
 
   describe_candidate <- function(direction, candidate, sequence, assessment) {
     paste0(
-      tools::toTitleCase(direction), " best accidental site ",
+      tools::toTitleCase(direction), " best candidate site ",
       candidate$start, "–", candidate$end, ": ",
       candidate$mismatch_count, "/", nchar(normalize_primer_input(sequence)),
       " incompatible bases (", round(candidate$compatible_identity * 100, 1),
@@ -995,6 +1008,26 @@ locate_primer_pair <- function(
     expected_amplicon_supplied = expected_supplied,
     alignment_minimum_identity = alignment_minimum_identity
   )
+}
+
+primer_pair_orientation_hint <- function(reference_sequence, forward_sequence,
+  reverse_sequence, expected_amplicon_bp=NA_real_, alignment_templates=NULL) {
+  original <- c(forward=normalize_primer_input(forward_sequence),
+    reverse=normalize_primer_input(reverse_sequence))
+  for (role in c("reverse","forward")) {
+    candidate <- original
+    candidate[[role]] <- reverse_complement(original[[role]])
+    sites <- primer_candidate_table(reference_sequence,candidate[[role]],role)
+    credible <- vapply(seq_len(nrow(sites)),function(i)
+      assess_primer_binding(candidate[[role]],sites[i,,drop=FALSE])$credible,logical(1))
+    if (!any(credible)) next
+    located <- tryCatch(locate_primer_pair(reference_sequence,candidate[["forward"]],
+      candidate[["reverse"]],expected_amplicon_bp=expected_amplicon_bp,
+      alignment_templates=alignment_templates),error=function(e) NULL)
+    if (!is.null(located)) return(list(role=role,original=original,
+      converted=candidate,best=located$best))
+  }
+  NULL
 }
 
 parse_fasta <- function(path) {
@@ -1718,26 +1751,40 @@ alignment_consensus <- function(sequences) {
 }
 
 pair_thermal_summary <- function(primers, sodium_mM = 50, offset = 4) {
-  rows <- lapply(seq_len(nrow(primers)), function(i) {
-    tm <- tm_range(primers$sequence[i], sodium_mM)
-    data.frame(
-      pair_id = primers$pair_id[i],
-      pair_label = primers$pair_label[i],
-      primer_name = primers$primer_name[i],
-      direction = primers$direction[i],
-      sequence = primers$sequence[i],
-      length = nchar(clean_sequence(primers$sequence[i])),
-      degeneracy = degeneracy(primers$sequence[i]),
-      tm_min = tm[1],
-      tm_max = tm[2],
-      reported_ta_c = primers$reported_ta_c[i],
-      source_key = primers$source_key[i],
-      stringsAsFactors = FALSE
-    )
-  })
-  table <- do.call(rbind, rows)
-  lower_tm <- aggregate(tm_min ~ pair_id, table, min)
-  lower_tm$ta_low <- lower_tm$tm_min - offset - 1
-  lower_tm$ta_high <- lower_tm$tm_min - offset + 1
-  merge(table, lower_tm[, c("pair_id", "ta_low", "ta_high")], by = "pair_id")
+  primers <- as.data.frame(primers, stringsAsFactors = FALSE)
+  if (!"sequence" %in% names(primers)) primers$sequence <- rep(NA_character_, nrow(primers))
+  sequence <- normalize_primer_input(primers$sequence)
+  primers$length <- nchar(sequence)
+  primers$tm_issue <- vapply(sequence, tm_oligo_issue, character(1))
+  primers$degeneracy <- vapply(sequence, function(oligo) {
+    if (is.na(oligo) || !grepl("^[ACGTURYSWKMBDHVNI]+$", oligo)) return(NA_real_)
+    # I and U are fixed bases in the oligo, independent of template compatibility.
+    degeneracy(chartr("I", "A", oligo))
+  }, numeric(1))
+  estimates <- vapply(sequence, tm_range, numeric(2), sodium_mM = sodium_mM)
+  primers$tm_min <- estimates[1L, ]
+  primers$tm_max <- estimates[2L, ]
+  primers$ta_low <- primers$ta_high <- rep(NA_real_, nrow(primers))
+  primers$limiting <- primers$limiting_may_vary <- rep(FALSE, nrow(primers))
+  if (!nrow(primers)) return(primers)
+
+  for (indices in split(seq_len(nrow(primers)), primers$pair_id)) {
+    if (length(indices) != 2L ||
+        !setequal(primers$direction[indices], c("forward", "reverse")) ||
+        !all(is.finite(primers$tm_min[indices]))) next
+    lower <- primers$tm_min[indices]
+    upper <- primers$tm_max[indices]
+    limiting <- abs(lower - min(lower)) < 1e-8
+    primers$limiting[indices] <- limiting
+    primers$limiting_may_vary[indices] <- if (all(limiting)) {
+      any(upper - lower > 1e-8)
+    } else {
+      upper[limiting] - lower[!limiting] > 1e-8
+    }
+    if (length(offset) == 1L && is.finite(offset) && offset >= 0) {
+      primers$ta_low[indices] <- min(lower) - offset - 1
+      primers$ta_high[indices] <- min(lower) - offset + 1
+    }
+  }
+  primers
 }

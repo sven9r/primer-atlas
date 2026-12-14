@@ -7,7 +7,7 @@ atlas_target_marker_default <- function(group_id = "ALL", available_ids = NULL) 
     as.character(group_id) else "ALL"
   preferred <- switch(group_id,
     ARTHROPODS = "COI", FISH = "12S_MT", BIRDS = "12S_MT",
-    FUNGI = "ITS_FUNGAL", BACTERIA = "16S_PROK", ARCHAEA = "16S_PROK",
+    FUNGI = "ITS_FUNGAL", PLANTS = "ITS_PLANT", BACTERIA = "16S_PROK", ARCHAEA = "16S_PROK",
     PLANT_MICROBIOME = "16S_PROK", PROTISTS = "18S",
     PHYTOPLANKTON = "18S", ZOOPLANKTON = "18S", "COI")
   if (is.null(available_ids)) return(preferred)
@@ -49,7 +49,7 @@ atlas_target_marker_options <- function(group_id = "ALL", markers, links,
   rows <- rows[order(match(rows$marker_id, priority), rows$display_name,
                      na.last = TRUE), , drop = FALSE]
   rownames(rows) <- NULL
-  labels <- c(COI = "COI", `12S_MT` = "12S · mitochondrial",
+  labels <- c(COI = "COI", `12S_MT` = "12S · mitochondrial", ITS_PLANT = "Plant ITS · ITS1 / ITS2",
     `18S` = "18S · nuclear SSU", ITS_FUNGAL = "Fungal rDNA · ITS / SSU / LSU",
     `16S_PROK` = "16S · bacterial / archaeal", `16S_MT` = "16S · mitochondrial",
     `28S` = "28S · nuclear LSU")

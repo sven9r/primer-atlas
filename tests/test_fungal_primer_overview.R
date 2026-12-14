@@ -6,6 +6,7 @@ source("R/fungal_explorer.R")
 source("R/fungal_versions.R")
 source("R/fungal_ui.R")
 source("R/fungal_primer_overview.R")
+source("R/primer_detail_its.R")
 
 snapshot <- fungal_read_snapshot("v3-c6fa87f256e1",remote=FALSE)
 starters <- fungal_starter_examples(fungal_platform_summary(snapshot$pair_sequences,snapshot$pairs))
@@ -92,6 +93,41 @@ stopifnot(nrow(d1$domains)==9L,nrow(d1$landmarks)==5L,
 absent_domain <- fungal_primer_overview_data(snapshot,starters,"FN812768.2","landmark:28S_D1")
 stopifnot(nrow(absent_domain$pair_meta)==0L,length(absent_domain$domain)==0L,
           absent_domain$focus$basis=="region_coordinates_unavailable")
+
+# Detailed views keep the raw window fixed and distinguish source gaps from
+# ambiguous bases or alignment columns. The archive also supplies partial spacers.
+detailed <- primer_detail_its_reference(snapshot,"PZ962702.1","domains:28S")
+stopifnot(identical(unname(detailed$focus),c(2543,3085)), identical(detailed$domain,c(1543,5085)),
+          nrow(detailed$domains)==9L, detailed$landmarks$boundary_status[detailed$landmarks$label=="18S"]=="partial",
+          identical(detailed$focus_intervals$label,c("D1","D2")))
+gap_reference <- primer_detail_its_reference(snapshot,"FJ430740.1")
+stopifnot(identical(gap_reference$gaps$start,c(1729L,2403L)),
+          identical(gap_reference$gaps$end,c(1828L,2502L)), gap_reference$clipped,
+          all(c("ITS1","ITS2") %in% gap_reference$landmarks$label[gap_reference$landmarks$boundary_status=="partial"]),
+          nrow(gap_reference$gap_landmarks)==2L, all(gap_reference$gap_landmarks$landmark_type=="assembly_gap"))
+gap_rows <- fungal_primer_overview_data(snapshot,accession="FJ430740.1",max_rows=884L)$pair_meta
+gap_rows$platform_tier <- rep("PACBIO",nrow(gap_rows))
+gap_products <- primer_detail_its_products(gap_rows,gap_reference)
+uncertain <- gap_products$length_status=="unknown_source_gap"
+stopifnot(any(uncertain),any(!uncertain),identical(gap_products$aligned_amplicon_bp,gap_rows$aligned_amplicon_bp),
+          all(is.na(gap_products$platform_tier[uncertain])), all(gap_products$platform_tier[!uncertain]=="PACBIO"),
+          all(grepl("Physical length is unknown",gap_products$length_basis[uncertain],fixed=TRUE)))
+# V2 has the same accession and pins the same GenBank response. Reuse
+# archived original bytes only under its own declared digest.
+v2 <- fungal_read_snapshot("v2-2b629f0f2fe8", remote=FALSE)
+v2_records <- primer_detail_its_source_records(v2, snapshot)
+v2_gap <- primer_detail_its_reference(v2, "FJ430740.1", records=v2_records)
+v2_ssu <- primer_detail_its_reference(v2, "PZ276773.1", "SSU", records=v2_records)
+stopifnot(identical(v2_gap$gaps, gap_reference$gaps), v2_gap$version_id==v2$manifest$id,
+          length(v2_gap$domain)==2L, all(v2_gap$domain==c(829L, 3201L)), !grepl("-", v2_gap$sequence, fixed=TRUE),
+          identical(substr(v2_gap$sequence, 2403L, 2502L), strrep("N", 100L)),
+          all(v2_ssu$domain==c(4767L,9569L)), all(v2_ssu$focus_intervals$boundary_status=="complete"),
+          !nrow(v2_ssu$domains))
+wrong_source <- v2
+wrong_source$manifest$source_manifest$raw_responses[[basename(v2_gap$source_archive)]] <- strrep("0", 64L)
+stopifnot(is.null(primer_detail_its_source_records(wrong_source, snapshot)[["FJ430740.1"]]))
+unannotated <- primer_detail_its_reference(snapshot,"FN812768.2")
+stopifnot(length(unannotated$domain)==0L,identical(unname(unannotated$region_choices),"RDNA_ALL"))
 
 # Preserve the caller's selected row order and actual limit. Missing products
 # are counted within that same limited selection, not replaced with other pairs.

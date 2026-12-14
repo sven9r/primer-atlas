@@ -4,6 +4,7 @@ primerGuidedCoiUI <- function(id, stage) {
   stage <- match.arg(stage, c("compare", "evidence"))
   if (stage == "evidence") return(shiny::uiOutput(ns(stage)))
   shiny::div(id = ns("compare_workspace"),
+    shiny::uiOutput(ns("manage")),
     primer_comparison_layout(shiny::uiOutput(ns("compare")),
       shiny::uiOutput(ns("measurements"))),
     shiny::tags$script(shiny::HTML(paste0(
@@ -11,6 +12,15 @@ primerGuidedCoiUI <- function(id, stage) {
         var workspace = document.getElementById(id);
         if (!workspace) return;
         workspace.addEventListener('click', function(event) {
+          var add = event.target.closest('[data-compare-add]');
+          var remove = event.target.closest('[data-compare-remove]');
+          if ((add || remove) && window.Shiny) {
+            var pick = workspace.querySelector('[data-compare-candidate]');
+            var pair = remove ? remove.dataset.compareRemove : pick && pick.value;
+            if (pair) Shiny.setInputValue(input, {pair:pair,
+              action:remove ? 'remove' : 'add'}, {priority:'event'});
+            return;
+          }
           var choice = event.target.closest('[data-coi-guided-pair]');
           if (choice && window.Shiny) {
             Shiny.setInputValue(input, {pair:choice.dataset.coiGuidedPair,
@@ -25,7 +35,7 @@ primerGuidedCoiServer <- function(id, rows, components, citations, focus,
     select_pair, open_evidence, fit, marker, folmer_region = NULL,
     active = NULL, evidence_rows = rows,
     remove_pair = NULL, open_full_fit = NULL, alignment_study = NULL,
-    has_coi_alignment = function(pair_id) FALSE) {
+    has_coi_alignment = function(pair_id) FALSE, available = NULL, add_pair = NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
     is_active <- function() is.null(active) || isTRUE(active())
@@ -73,10 +83,43 @@ primerGuidedCoiServer <- function(id, rows, components, citations, focus,
       fit(pair)
     })
 
+    # Offer only rows on this map. Filter changes can hide a chosen pair
+    # without removing it from the comparison or its downloads.
+    output$manage <- shiny::renderUI({
+      shiny::req(is_active(), !is.null(available), !is.null(add_pair))
+      picked <- rows()
+      candidates <- available()
+      candidates <- candidates[!candidates$pair_id %in% picked$pair_id, , drop = FALSE]
+      candidates <- candidates[order(candidates$pair_label), , drop = FALSE]
+      shiny::div(class = "guided-pair-editor",
+        if (nrow(candidates)) shiny::div(class = "guided-add-row",
+          shiny::tags$select(class = "form-select", `data-compare-candidate` = "",
+            `aria-label` = "Available pairs from the map",
+            lapply(seq_len(nrow(candidates)), function(i)
+              shiny::tags$option(value = candidates$pair_id[i], candidates$pair_label[i]))),
+          shiny::tags$button(type = "button", class = "btn btn-primary",
+            `data-compare-add` = "", "Add pair"))
+        else shiny::p(class = "atlas-context-line",
+          "No other pairs are visible. Change the filters in Overview to see more."),
+        if (nrow(picked) && !is.null(remove_pair))
+          shiny::div(class = "guided-picked", role = "group", `aria-label` = "Pairs in this comparison",
+            lapply(seq_len(nrow(picked)), function(i) {
+              label <- picked$pair_label[i]
+              shiny::tags$button(type = "button", `data-compare-remove` = picked$pair_id[i],
+                `aria-label` = paste("Remove", label, "from comparison"),
+                label, shiny::span(`aria-hidden` = "true", "×"))
+            })))
+    })
     shiny::observeEvent(input$pair, {
       event <- input$pair
-      shiny::req(is_active(), is.list(event), is.character(event$pair), length(event$pair) == 1L,
-        event$pair %in% rows()$pair_id)
+      shiny::req(is_active(), is.list(event), is.character(event$pair), length(event$pair) == 1L)
+      if (identical(event$action, "add")) {
+        shiny::req(!is.null(available), !is.null(add_pair),
+          event$pair %in% available()$pair_id, !event$pair %in% rows()$pair_id)
+        add_pair(event$pair)
+        return()
+      }
+      shiny::req(event$pair %in% rows()$pair_id)
       if (identical(event$action, "inspect")) {
         select_pair(event$pair)
         open_evidence()
@@ -106,7 +149,7 @@ primerGuidedCoiServer <- function(id, rows, components, citations, focus,
       reference <- coordinate_marker()
       if (!nrow(compare)) return(shiny::tagList(
         shiny::p(class = "atlas-context-line",
-          "Open Overview and click an assay bar to add that pair here. Choose more than one pair to compare their positions and lengths."),
+          "Add a pair here or select a bar in Overview. Choose two or more pairs to compare their positions and lengths."),
         shiny::tags$button(type = "button", class = "btn btn-outline-primary btn-sm",
           `data-investigation-stage` = "overview", "Choose pairs in Overview")))
       selected <- focus()

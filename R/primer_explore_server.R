@@ -4,7 +4,7 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
     ns <- session$ns
     base_catalog <- primer_mixer_catalog(root,fungal_components)
     state <- shiny::reactiveValues(key=NULL, forward=character(), reverse=character(),
-      custom=data.frame(), supplied=NULL, cache=list(), message="")
+      custom=data.frame(), supplied=NULL, cache=list(), message="", message_error=FALSE)
     defaults <- list(reference=NULL, region=NULL, mismatches="2", platform="ALL",
       min_bp=0, max_bp=10000, eligible_only=FALSE, all_sites=FALSE)
     settings <- do.call(shiny::reactiveValues,defaults)
@@ -472,16 +472,27 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
       tryCatch({
         row <- primer_mixer_custom(input$custom_name,input$custom_sequence,input$custom_direction,active_marker())
         role <- row$direction
+        if(row$primer_id %in% state[[role]]) stop("This primer is already selected.")
         if(length(shiny::isolate(state[[role]]))>=5L) stop("Remove one selected primer in this direction before adding another.")
         custom <- shiny::isolate(state$custom)
         if(nrow(custom)) custom <- custom[custom$primer_id!=row$primer_id,,drop=FALSE]
         state$custom <- .primer_mixer_bind(list(custom,row))
         state[[role]] <- unique(c(shiny::isolate(state[[role]]),row$primer_id))
-        state$message <- paste(row$primer_name,"added as a session candidate.",row$normalization_note)
         sync()
-      },error=function(e) shiny::showNotification(conditionMessage(e),type="error",duration=8))
+        state$message_error <- FALSE
+        state$message <- paste(row$primer_name,"added to the selection.",row$normalization_note)
+      },error=function(e) {
+        state$message_error <- TRUE
+        state$message <- conditionMessage(e)
+      })
     })
-    output$custom_status <- shiny::renderUI(shiny::p(class="atlas-context-line",state$message))
+    shiny::observeEvent(list(input$custom_name,input$custom_sequence,input$custom_direction,
+      input$clear,input$example),state$message <- "",ignoreInit=TRUE,priority=10)
+    output$custom_status <- shiny::renderUI({
+      if(!nzchar(state$message)) return(NULL)
+      if(state$message_error) shiny::div(class="callout mt-2",shiny::strong("Not added. "),state$message)
+      else shiny::p(class="atlas-context-line",state$message)
+    })
     shiny::observeEvent(input$primer_click, {
       id <- input$primer_click$id
       rows <- catalog(); own <- rows[rows$primer_id %in% id,,drop=FALSE]
@@ -541,8 +552,21 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
         rows <- rows[match(plotted_ids,rows$pair_id),,drop=FALSE]
         if(!length(pair_ids)) return(shiny::div(class="callout",
           "No selected pair has a product in this range. Adjust the length or platform filters in Overview."))
-        if(!nrow(rows)) return(shiny::div(class="callout", "No selected pair has an unambiguous product in range on ",
-          shiny::strong(data$template_id), ". Open Measurements and sources for results across the evaluation templates."))
+        # Keep a selectable entry even where the chart has no drawable bar.
+        missing_ids <- setdiff(pair_ids,plotted_ids)
+        unplotted <- if(length(missing_ids)) {
+          summary <- comparison_rows()
+          selected <- inspect_pair()
+          shiny::div(class="explore-unplotted atlas-context-line",
+            shiny::strong("In comparison, off this map"),
+            lapply(missing_ids,function(id) shiny::tags$button(
+              type="button", class="explore-pair-choice", `data-explore-pair`=id,
+              `aria-pressed`=if(identical(id,selected)) "true" else "false",
+              summary$pair_label[match(id,summary$pair_id)])))
+        }
+        if(!nrow(rows)) return(shiny::tagList(shiny::div(class="callout",
+          "No selected pair has an unambiguous product in range on ",shiny::strong(data$template_id),
+          ". Open Measurements and sources for results across the evaluation templates."),unplotted))
         if(is.null(snapshot()) || !is.null(state$supplied))
           ruler <- range(c(ruler,rows$pair_start,rows$pair_end))
         absent <- length(pair_ids) - nrow(rows)
@@ -559,7 +583,7 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
       chart <- primer_overview_map(rows,data$primers,data$marker,landmarks=annotation,
         focus=data$domain %||% ruler,domain=ruler,citations=data$citations,
         active_pair_id=inspect_pair(),pair_click_input=ns("pair_click"),viewport_width=width,comparison=compare)
-      if(compare) shiny::tagList(comparison_note,chart,
+      if(compare) shiny::tagList(comparison_note,unplotted,chart,
         if(frozen_fungal_rDNA()) primer_detail_its_source_ui(fungal_reference())) else chart
     }
     comparison_chart <- shiny::reactive(make_map(input$comparison_width %||% input$width %||% 650,compare=guided))

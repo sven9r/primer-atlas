@@ -1,5 +1,5 @@
 primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, root=".", on_evidence=NULL, on_version=NULL, taxonomic_report=NULL, broad_fit=NULL, fungal_components=NULL, detailed_map=FALSE, guided=FALSE,
-  alignment_provider=NULL, alignment_citations=NULL) {
+  alignment_provider=NULL, alignment_citations=NULL, fungal_opening_reference=NULL) {
   shiny::moduleServer(id, function(input, output, session) {
     ns <- session$ns
     base_catalog <- primer_mixer_catalog(root,fungal_components)
@@ -142,7 +142,9 @@ primerExploreServer <- function(id, marker, target_group, fungal_snapshot=NULL, 
       value <- settings$reference
       if(length(value)==1L && value %in% rows$template_id) return(value)
       if(active_marker()=="ITS_FUNGAL" && is.null(state$supplied) && !is.null(snapshot())) {
-        preferred <- fungal_primer_overview_default_accession(snapshot())
+        preferred <- if (is.null(fungal_opening_reference)) {
+          fungal_primer_overview_default_accession(snapshot())
+        } else fungal_opening_reference()
         if(preferred %in% rows$template_id) return(preferred)
       }
       if(target_group()=="FUNGI" && active_marker() %in% c("18S","28S") && is.null(state$supplied) && "partial" %in% names(rows))

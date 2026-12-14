@@ -48,6 +48,13 @@ async function check(page) {
   await navigate('start');
   await click('#go_fungal_explore');
   await visible('#fungal_primer_atlas svg');
+  const atlas = page.locator('#fungal_primer_atlas .fungal-primer-atlas').first();
+  const openingReference = await atlas.getAttribute('data-accession');
+  assert.ok(openingReference);
+  assert.equal(await page.locator('#primer_overview_reference').inputValue(), openingReference);
+  if (await atlas.getAttribute('data-version-id') === 'v3-c6fa87f256e1') {
+    assert.equal(openingReference, 'PZ276773.1');
+  }
   await step('evidence');
   await visible('#fungal-publication-export summary');
   await click('#primer-workflow-toggle');

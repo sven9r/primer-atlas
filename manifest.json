@@ -2755,7 +2755,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "f887a7e86c7515eec1cc2d9895887fde"
+      "checksum": "05ab92b88a45a351d814a9cf5f97d527"
     },
     "data/catalog/animal_assay_primers.csv": {
       "checksum": "a46617395d2cfe7e4ff3ece16e4ae81d"
@@ -9934,7 +9934,7 @@
       "checksum": "957d11d60b3ef08fac429fcf57eadd57"
     },
     "R/primer_explore_server.R": {
-      "checksum": "aa26e5ade30b5be9a1cee861d3786bec"
+      "checksum": "33eb00a61af5450aaef5a3ec2b0253cf"
     },
     "R/primer_explore_ui.R": {
       "checksum": "1b54ef81a7c056e90a6c52616706c3a0"

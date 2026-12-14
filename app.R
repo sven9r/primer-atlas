@@ -2787,6 +2787,12 @@ server <- function(input, output, session) {
   fungal_builder_ack <- reactiveValues(forward=NULL,reverse=NULL)
   fungal_workspace <- fungalExplorerServer("fungal", selection = fungal_explorer_context,
     active=reactive(identical(session$clientData[["output_fungal-alignment_overview_hidden"]],FALSE)))
+  # Both views use the same expensive opening choice. Only the immutable
+  # public snapshot determines it. User selections remain session-local.
+  fungal_opening_reference <- reactive({
+    fungal_primer_overview_default_accession(fungal_workspace$snapshot())
+  }) |> bindCache(fungal_workspace$snapshot()$manifest$id,
+                  fungal_workspace$snapshot()$manifest$input_sha256, cache = "app")
   explore_target <- reactive(input$map_organism %||% "ARTHROPODS")
   explore_marker <- reactive({
     available <- explorer_marker_rows(explore_target())$marker_id
@@ -2811,6 +2817,7 @@ server <- function(input, output, session) {
   })
   explore_workspace <- primerExploreServer("explore",marker=explore_marker,
     target_group=explore_target,fungal_snapshot=fungal_workspace$snapshot,
+    fungal_opening_reference=fungal_opening_reference,
     taxonomic_report=function() animal_fit_workspace$data(),
     fungal_components=fungal_catalog(),
     guided=TRUE,
@@ -2904,7 +2911,7 @@ server <- function(input, output, session) {
     if(length(selected)==1L && selected %in% names(data$sequences)) return(selected)
     pinned <- data$manifest$reference_accession
     if(length(pinned)==1L && pinned %in% names(data$sequences)) return(pinned)
-    fungal_primer_overview_default_accession(data)
+    fungal_opening_reference()
   })
   fungal_builder_defaults <- reactive({
     snapshot <- fungal_workspace$snapshot()

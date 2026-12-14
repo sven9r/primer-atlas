@@ -2755,7 +2755,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "05ab92b88a45a351d814a9cf5f97d527"
+      "checksum": "0780f70b4fecfb6b967be92e229aa8d2"
     },
     "data/catalog/animal_assay_primers.csv": {
       "checksum": "a46617395d2cfe7e4ff3ece16e4ae81d"
@@ -9853,7 +9853,7 @@
       "checksum": "b6e4983bb1dfdd3f45d218e21cec1e6d"
     },
     "R/coi_refresh.R": {
-      "checksum": "d75237213793efbe6ef94f1073a0272f"
+      "checksum": "eb430b6d75ddaaf62631fe6cc53b605f"
     },
     "R/coi_retention.R": {
       "checksum": "a50786e9171c4552ec00c33aa4b32f6b"

@@ -11,8 +11,25 @@ suppressPackageStartupMessages(library(shiny))
 suppressPackageStartupMessages(library(dplyr))
 suppressPackageStartupMessages(library(DT))
 
+stopifnot(
+  identical(coi_app_manifest_base(NA_character_, "connect_cloud"),
+            "https://pub-f0382349aff94e77a952e7d562ded123.r2.dev/releases"),
+  identical(coi_app_manifest_base(NA_character_, ""), ""),
+  identical(coi_app_manifest_base(NA_character_, "local"), ""),
+  identical(coi_app_manifest_base("", "connect_cloud"), ""),
+  identical(coi_app_manifest_base("https://example.org/releases", "connect_cloud"),
+            "https://example.org/releases"),
+  identical(coi_app_manifest(base = ""), atlas_read_manifest("COI", remote_base = ""))
+)
+
 root <- tempfile("coi-refresh-fixture-")
 dir.create(file.path(root, "data/reference"), recursive = TRUE)
+dir.create(file.path(root, "data/releases/COI/test-preview"), recursive = TRUE)
+writeLines('{"marker_id":"COI","release_version":"test-preview"}',
+           file.path(root, "data/releases/COI/test-preview/manifest.json"))
+preview <- coi_app_manifest("test-preview", root, base = "http://127.0.0.1:9/unavailable")
+stopifnot(isTRUE(preview$pinned_preview), !preview$stale,
+          identical(preview$manifest$release_version, "test-preview"))
 reference_file <- file.path(root, "data/reference/coi_reference_NC_001322.1.fasta")
 stopifnot(file.copy("data/reference/coi_reference_NC_001322.1.fasta", reference_file))
 reference <- parse_fasta(reference_file)

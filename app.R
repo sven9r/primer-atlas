@@ -71,20 +71,22 @@ source("R/animal_fit_ui.R")
 primer_publication_citations <- read.csv("data/catalog/primer_publication_citations.csv",stringsAsFactors=FALSE)
 
 coi_preview_release <- Sys.getenv("ATLAS_PREVIEW_COI_RELEASE", "")
-coi_release_reader <- function() {
-  if (!nzchar(coi_preview_release)) return(atlas_read_manifest("COI"))
-  state <- atlas_read_manifest("COI", release_id = coi_preview_release, remote_base = "")
-  state$pinned_preview <- TRUE
-  state
-}
+coi_release_reader <- function() coi_app_manifest(coi_preview_release)
 if (nzchar(coi_preview_release)) {
   coi_release_state <- coi_release_reader()
   coi_reference_panel <- .coi_reference_full_release(coi_release_state, getwd(), 100L, 10000L)
   if (!identical(coi_reference_panel$version, coi_preview_release))
     stop("The pinned COI preview must contain a complete matching frozen reference.")
 } else {
-  coi_release_state <- tryCatch(coi_release_reader(), error = function(e) NULL)
-  coi_reference_panel <- coi_reference_load(coi_release_state)
+  # A valid pointer can still have an unavailable or corrupt overview.
+  # Only on cold start can we fall back to the entire bundled release.
+  coi_reference_panel <- tryCatch(coi_reference_load(coi_release_reader()), error = function(e) {
+    if (!nzchar(coi_app_manifest_base())) stop(e)
+    bundled <- atlas_read_manifest("COI", remote_base = "")
+    bundled$stale <- TRUE
+    bundled$remote_error <- conditionMessage(e)
+    coi_reference_load(bundled)
+  })
 }
 coi_release_state <- coi_reference_panel$state
 # These two dated, metadata-only reviews retain independent identity checks.

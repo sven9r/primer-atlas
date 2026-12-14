@@ -1,3 +1,23 @@
+# Only the deployed COI app opts into the public feed by default. Keep
+# local launches, build scripts and the fungal reader independent of it.
+coi_app_manifest_base <- function(
+    configured = Sys.getenv("ATLAS_MANIFEST_BASE_URL", unset = NA_character_),
+    profile = Sys.getenv("R_CONFIG_ACTIVE", "")) {
+  if (!is.na(configured)) return(configured)
+  if (identical(profile, "connect_cloud")) {
+    return("https://pub-f0382349aff94e77a952e7d562ded123.r2.dev/releases")
+  }
+  ""
+}
+
+# Read the same pointer at startup, at the periodic check and on demand.
+coi_app_manifest <- function(preview = "", root = getwd(), base = coi_app_manifest_base()) {
+  if (!nzchar(preview)) return(atlas_read_manifest("COI", root, remote_base = base))
+  state <- atlas_read_manifest("COI", root, release_id = preview, remote_base = "")
+  state$pinned_preview <- TRUE
+  state
+}
+
 # A refresh verifies a complete candidate before replacing one session's
 # reference. Failed or incomplete latest pointers never select a fallback.
 coi_reference_release_identity <- function(reference_or_state) {

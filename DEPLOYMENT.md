@@ -10,12 +10,22 @@ and the Madagascar spider family filter after publication. The hosted
 marker release can have different membership and alignment availability.
 
 Connect this public GitHub repository in Connect Cloud and deploy `app.R` from
-`main`. Set `ATLAS_MANIFEST_BASE_URL` to the public R2 URL ending in `/releases`.
+`main`. In the [Connect Cloud runtime](https://docs.posit.co/connect-cloud/user/platform/system.html#default-environment-variables)
+(`R_CONFIG_ACTIVE=connect_cloud`), the app reads the [public COI pointer](https://pub-f0382349aff94e77a952e7d562ded123.r2.dev/releases/COI/latest.json)
+by default. A configured `ATLAS_MANIFEST_BASE_URL` still takes precedence.
+Use a URL ending in `/releases` for an alternative source, or set it to an
+empty string to keep the bundle offline. Local launches without that variable
+use the bundled reference. The COI default leaves the fungal data source alone.
 Runtime writes are caches only and may disappear when a worker stops.
 The app checks this hosted pointer when a session opens, every ten minutes,
 and through **Check for COI updates**. It verifies a complete candidate before
 swapping that session's reference; a failed check preserves the current cohort.
-Without the environment variable, it can only inspect the bundled pointer.
+After a new deployment, open **Sources & methods → Reference updates and
+application status** and compare the reported version with the public pointer.
+Use **Check for COI updates** and check the timestamp. A heatmap CSV should
+report the same version in every row. Count each group once per pair when
+checking the denominator. The older hosted overview has preview alignments
+only. The separate November metadata inventory does not supply these scores.
 The Connect bundle includes the unchanged pinned PrimerMiner evaluator and
 tables, so custom COI scoring does not require the installed build-only package.
 

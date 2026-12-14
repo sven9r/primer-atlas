@@ -841,6 +841,13 @@ a.shiny-download-link.btn.disabled, a.shiny-download-link.btn[aria-disabled='tru
   color:var(--green);
 }
 .primer-hover-tooltip.inspector-preview::after { content:'Click the row to inspect evidence'; }
+.primer-hover-tooltip.compare-preview::after { content:'Select to add to Compare'; }
+.primer-hover-tooltip.compare-preview.picked::after { content:'Select to remove from Compare'; }
+.primer-hover-tooltip.compact-preview {
+  width:fit-content; max-width:min(275px,calc(100vw - 28px)); padding:8px 11px;
+  font-size:.82rem; line-height:1.35; border-width:1px; border-radius:8px;
+}
+.primer-hover-tooltip.compact-preview::after { margin-top:5px; padding-top:5px; }
 .map-legend { display:flex; flex-wrap:wrap; gap:14px; align-items:center;
   padding:2px 2px 10px; font-size:.75rem; color:#475569; }
 .legend-line { display:inline-block; width:28px; height:5px; border-radius:999px;
@@ -1245,8 +1252,21 @@ app_js <- "
     document.addEventListener('DOMContentLoaded', labelSidebarToggles, {once:true});
   } else labelSidebarToggles();
   document.addEventListener('shiny:connected', labelSidebarToggles);
-  // Return the screen to the selected view after using the phone menu.
+  // Shiny can activate a nested tab without a real menu click. Bootstrap
+  // then leaves the dropdown open without setting aria-expanded on the toggle.
   $(document).on('shown.bs.tab', '#main_nav a', function() {
+    var parent = this.closest('.dropdown');
+    if (parent) window.requestAnimationFrame(function() {
+      var trigger = parent.querySelector('.dropdown-toggle');
+      var choices = parent.querySelector('.dropdown-menu.show');
+      if (!trigger || !choices) return;
+      var dropdown = window.bootstrap && bootstrap.Dropdown && bootstrap.Dropdown.getInstance(trigger);
+      if (dropdown) dropdown.hide();
+      choices.classList.remove('show');
+      trigger.classList.remove('show');
+      trigger.setAttribute('aria-expanded', 'false');
+    });
+    // Return the screen to the selected view after using the phone menu.
     var toggle = document.querySelector('.navbar-header .navbar-toggle');
     var menu = this.closest('.navbar-collapse');
     if (!toggle || !menu || !toggle.getClientRects().length) return;
@@ -1427,11 +1447,6 @@ app_js <- "
       guide.querySelector('summary').focus();
       if (question.id !== 'question_pr2' && question.id !== 'question_fungi') {
         $(document).one('shown.bs.tab', '#main_nav a', function() {
-          var submenu = this.closest('.dropdown');
-          if (submenu) {
-            var trigger = submenu.querySelector('.dropdown-toggle');
-            if (trigger && trigger.getAttribute('aria-expanded') === 'true') trigger.click();
-          }
           var pane = document.querySelector(this.getAttribute('href'));
           var target = pane && pane.querySelector('#thermal_primer_query, h1, h2');
           if (!target) return;
@@ -1466,7 +1481,45 @@ app_js <- "
     else toggle.textContent = label;
     watchPrimerPanels();
   });
+  // COI bulk actions operate on the same checkboxes as individual clicks.
+  // A delayed server response must never undo a newer manual change.
+  $(document).on('shiny:inputchanged', function(event) {
+    if ((event.name !== 'select_all' && event.name !== 'clear_all') || !event.value) return;
+    if (document.getElementById('map_marker')?.value !== 'COI') return;
+    var group = document.getElementById('pair_select');
+    if (!group) return;
+    event.preventDefault();
+    var checked = event.name === 'select_all';
+    var changed = false;
+    group.querySelectorAll('input[type=checkbox]').forEach(function(box) {
+      if (box.checked !== checked) {
+        box.checked = checked;
+        changed = true;
+      }
+    });
+    if (changed) $(group).trigger('change');
+  });
   $(function() {
+    // Update labels in place so row numbering cannot change the selection,
+    // keyboard focus or scroll position of a user who is still picking rows.
+    Shiny.addCustomMessageHandler('primer-map-labels', function(message) {
+      var element = document.getElementById(message.id);
+      if (!element || !message.labels) return;
+      var control = element.selectize;
+      if (control) {
+        Object.keys(message.labels).forEach(function(value) {
+          var option = control.options[value];
+          if (option && option.label !== message.labels[value])
+            control.updateOption(value, Object.assign({}, option, {label:message.labels[value]}));
+        });
+        return;
+      }
+      element.querySelectorAll('input[type=checkbox]').forEach(function(box) {
+        var label = box.nextElementSibling;
+        var text = message.labels[box.value];
+        if (label && typeof text === 'string' && label.textContent !== text) label.textContent = text;
+      });
+    });
     Shiny.addCustomMessageHandler('primer-map-shortcut', function(target) {
       showMarkerOverview(target.marker, target.group, true);
     });
@@ -1538,7 +1591,14 @@ app_js <- "
     var message = target && target.getAttribute('data-tooltip');
     if (!message) return;
     var tooltip = ensurePrimerTooltip();
-    tooltip.textContent = message;
+    var row = target.closest('.primer-overview-row[data-pair-input=guided_coi_pair_click]');
+    // The row number retains the full hover detail. Keep the drawing visible
+    // when moving across the bars and labels.
+    var compact = !!row && target !== row.querySelector('circle') && target !== row.querySelector('text');
+    tooltip.classList.toggle('compare-preview', !!row);
+    tooltip.classList.toggle('picked', !!row && row.getAttribute('aria-pressed') === 'true');
+    tooltip.classList.toggle('compact-preview', compact);
+    tooltip.textContent = compact ? message.split(String.fromCharCode(10))[0] : message;
     tooltip.classList.add('visible');
     tooltip.classList.toggle('pinned', !!pinned);
     tooltip.classList.toggle('inspector-preview', !!target.closest('.primer-overview-row[data-pair-input]'));
@@ -1725,6 +1785,16 @@ app_js <- "
       var toggle = fitLink.closest('.navbar').querySelector('[data-bs-toggle=collapse][aria-expanded=true]');
       if (toggle && toggle.getClientRects().length) toggle.click();
     }
+    if (event.target.closest('#order_add_pair')) {
+      // A touch on an existing chip selects the chip. Provide a stable
+      // target that opens the choices even if the chips fill the field.
+      var control = document.getElementById('order_pair_select').selectize;
+      if (control) {
+        control.focus();
+        control.open();
+      }
+      return;
+    }
     if (event.target.closest('#coi-open-families')) {
       focusCoiFitTarget('coi-family-inspector');
       return;
@@ -1853,6 +1923,34 @@ workspace_heading <- function(title, description) {
   div(class = "workspace-heading", h1(title), p(description))
 }
 
+# Geographical comparisons require origins from the same reference. A
+# published overview alone cannot support filtering its scores by country.
+region_has_scored_origins <- function(reference) {
+  identical(reference$alignment_mode, "full") && is.data.frame(reference$geography) &&
+    any(!is.na(reference$geography$country_or_territory))
+}
+region_sources <- function(reference) {
+  inventory <- if (!is.null(origin_review)) c("Specimen origins · Nov 2026" = "INVENTORY")
+  pairs <- c("BeePrime · study" = "BEEPRIME")
+  if (region_has_scored_origins(reference)) {
+    ids <- pair_meta$pair_id[pair_meta$marker_id == "COI"]
+    artifacts <- names(reference$state$manifest$artifacts)
+    available <- ids[paste0("full_order_", tolower(ids)) %in% artifacts]
+    if (length(available)) {
+      pairs <- setNames(available, pair_meta$pair_label[match(available, pair_meta$pair_id)])
+      if (!"BEEPRIME" %in% available) pairs <- c(pairs, "BeePrime · study" = "BEEPRIME")
+      if ("ANML" %in% available) return(c(pairs[pairs == "ANML"], inventory, pairs[pairs != "ANML"]))
+      return(c(pairs, inventory))
+    }
+  }
+  c(inventory, pairs)
+}
+region_ranks <- function(inventory) {
+  c("Target group" = "order", "Family" = "family",
+    if (!inventory) c("Subfamily" = "subfamily", "Genus" = "genus", "Species" = "species"))
+}
+initial_region_sources <- region_sources(coi_reference_panel)
+
 ui <- page_navbar(
   id = "main_nav",
   selected = "find",
@@ -1877,7 +1975,7 @@ ui <- page_navbar(
           tags$button(id="question_custom", type="button", `aria-controls`="custom-entry",
             strong("Can I check my own primer pair?"), span("Review COI or fungal ITS evidence")),
           if (!is.null(gap_review)) actionButton("question_gaps", tagList(strong("Which families are missing?"), span("Check records, origins and candidates"))),
-          actionButton("question_regions", tagList(strong("Does fit vary by region?"), span("Compare COI lineages by specimen origin"))),
+          actionButton("question_regions", tagList(strong("Which lineages occur in each region?"), span("Compare reported COI specimen origins"))),
           if (!is.null(origin_review)) actionButton("question_origins", tagList(strong("Where were specimens collected?"), span("November COI specimen map and source coverage"))),
           if (!is.null(origin_review)) actionButton("question_aquatic", tagList(strong("Which aquatic families overlap?"), span("Compare habitats and regional gaps"))),
           actionButton("question_pilot", tagList(strong("What did the pilot find?"), span("Madagascar and Finland · fixed studies"))),
@@ -1965,7 +2063,7 @@ ui <- page_navbar(
           h4(class = "primer-filter-title", "Filters"),
           conditionalPanel(condition = "input.map_organism == 'BIRDS' && input.map_marker == '12S_MT'",
             sliderInput("bird_amplicon_range", "Amplicon + primers (bp)",
-              min = 0, max = 976, value = c(0, 976), step = 1),
+              min = 0, max = 976, value = c(0, 976), step = 1, ticks = FALSE),
             selectInput("bird_map_sort", "Order rows by",
               c("Binding site (5′→3′)" = "binding_site", "Assay name (A–Z)" = "alphabetical",
                 "Amplicon length (shortest first)" = "amplicon_length"))),
@@ -1973,7 +2071,7 @@ ui <- page_navbar(
             condition = "input.map_marker != 'ITS_FUNGAL' && !(input.map_organism == 'BIRDS' && input.map_marker == '12S_MT')",
             sliderInput(
               "amplicon_range", "Amplicon + primers (bp)",
-              min = 100, max = 750, value = c(100, 750), step = 10
+              min = 100, max = 750, value = c(100, 750), step = 10, ticks = FALSE
             ),
             selectInput(
               "map_sort", "Order rows by",
@@ -1985,20 +2083,14 @@ ui <- page_navbar(
               ),
               selected = "folmer_overlap"
             ),
-            fluidRow(
-              column(
-                6,
-                actionButton(
-                  "select_all", "Show all assays",
-                  class = "btn-primary btn-sm w-100"
-                )
+            div(class = "map-assay-actions",
+              actionButton(
+                "select_all", "Show all assays",
+                class = "btn-primary btn-sm w-100"
               ),
-              column(
-                6,
-                actionButton(
-                  "clear_all", "Hide all assays",
-                  class = "map-clear-btn btn-sm w-100"
-                )
+              actionButton(
+                "clear_all", "Hide all assays",
+                class = "map-clear-btn btn-sm w-100"
               )
             ),
             uiOutput("pair_selector_ui"),
@@ -2060,7 +2152,7 @@ ui <- page_navbar(
           div(class="published-map-layout",
             conditionalPanel(condition="input.map_marker == 'COI' || (input.map_organism == 'BIRDS' && input.map_marker == '12S_MT')",
               div(class="coi-map-instructions",
-                p(class="atlas-context-line","Select an assay row to add or remove it."),
+                p(class="atlas-context-line","Select a row to add it to Compare. Select it again to remove it."),
                 div(class="map-legend",
                   span(span(class="legend-line legend-forward"),"Forward"),
                   span(span(class="legend-line legend-informative"),"Between primers"),
@@ -2280,7 +2372,9 @@ ui <- page_navbar(
               placeholder = "Select one or more primer pairs"
             )
           ),
-          div(class = "d-flex gap-2",
+          div(class = "d-flex flex-wrap gap-2",
+            tags$button(id = "order_add_pair", type = "button", class = "btn btn-sm btn-primary",
+              `aria-controls` = "order_pair_select", "Add pair"),
             actionButton("order_select_all", "Select all", class = "btn-sm btn-success"),
             actionButton("order_clear", "Clear", class = "btn-sm btn-outline-success map-clear-btn"))
         ),
@@ -2561,7 +2655,7 @@ ui <- page_navbar(
     "Compare regions · COI", value = "regions",
     div(
       class = "container-fluid",
-      workspace_heading("Compare reference regions", "Compare COI primer fit across geographic subsets, from target groups down to individual lineages."),
+      workspace_heading("Compare reference regions", "Choose two subsets by country or locality. Compare their reported lineages and map specimen origins."),
       layout_sidebar(
         sidebar = sidebar(
           width = 355,
@@ -2581,25 +2675,21 @@ ui <- page_navbar(
             h4("Habitat review"),
             p("Choose two regions and a habitat in the comparison. The other tabs keep their own filters.")),
           conditionalPanel(condition = "!['Primer pilot', 'Aquatic', 'Family gaps', 'Specimen map'].includes(input.region_tabs)",
-          selectInput("region_marker", "Marker", choices = c("Animal COI" = "COI"), selected = "COI"),
-          selectizeInput(
-            "region_pair", "Primer pair",
-            choices = setNames(pair_meta$pair_id[pair_meta$marker_id == "COI"], pair_meta$pair_label[pair_meta$marker_id == "COI"]),
-            selected = if (identical(coi_reference_panel$alignment_mode, "full") &&
-              !is.null(coi_release_state$manifest$artifacts$full_order_anml)) "ANML" else "BEEPRIME"
-          ),
+          selectizeInput("region_pair", "Comparison source", choices = initial_region_sources,
+                         selected = unname(initial_region_sources[1L])),
           conditionalPanel(
             condition = "input.region_pair == 'BEEPRIME'",
             uiOutput("region_reference_choice"),
-            conditionalPanel(condition = "input.region_beeprime_cohort !== 'retained'",
-              radioButtons("region_reference_mode", "Study alignment",
-                choices = beeprime_reference_choices, selected = "publication")),
+            conditionalPanel(condition = "input.region_beeprime_cohort !== 'retained' && (output.region_expanded || input.region_reference_mode === 'expanded')",
+              radioButtons("region_reference_mode", "Study data",
+                choices = c("Published study" = "publication", "Expanded study" = "expanded"), selected = "publication")),
             uiOutput("region_reference_status")
           ),
           selectizeInput("region_order", "Target group", choices = "All", selected = "All"),
           tags$fieldset(class = "mt-3",
             tags$legend(class = "h5", "Subset A"),
-            checkboxInput("region_hawaii_a", "Use the reported Hawaiʻi subset", FALSE),
+            conditionalPanel(condition = "output.region_has_hawaii || input.region_hawaii_a",
+              checkboxInput("region_hawaii_a", "Use the reported Hawaiʻi subset", FALSE)),
             conditionalPanel(condition = "!input.region_hawaii_a",
               selectizeInput("region_a", "Countries or territories in A", choices = NULL, multiple = TRUE,
                 options = list(placeholder = "Choose countries or territories", plugins = list("remove_button"))),
@@ -2609,7 +2699,8 @@ ui <- page_navbar(
                   options = list(plugins = list("remove_button")))))),
           tags$fieldset(class = "mt-3",
             tags$legend(class = "h5", "Subset B"),
-            checkboxInput("region_hawaii_b", "Use the reported Hawaiʻi subset", FALSE),
+            conditionalPanel(condition = "output.region_has_hawaii || input.region_hawaii_b",
+              checkboxInput("region_hawaii_b", "Use the reported Hawaiʻi subset", FALSE)),
             conditionalPanel(condition = "!input.region_hawaii_b",
               selectizeInput("region_b", "Countries or territories in B", choices = NULL, multiple = TRUE,
                 options = list(placeholder = "Choose countries or territories", plugins = list("remove_button"))),
@@ -2621,12 +2712,17 @@ ui <- page_navbar(
         ),
         navset_card_tab(
           id = "region_tabs",
+          header = card_body(fill = FALSE, fillable = FALSE, padding = 0,
+            conditionalPanel(
+              condition = "!['Primer pilot', 'Aquatic', 'Family gaps', 'Specimen map', 'Method & limits'].includes(input.region_tabs)",
+              div(class = "pt-3 px-3", div(id = "region_source_note", class = "shiny-html-output", role = "status",
+                span("Loading regional sources and country filters…"))))),
           nav_panel(
             "Lineages",
             div(class = "reference-origin-panel",
               layout_columns(col_widths = c(4, 8),
-                selectInput("region_rank", "Compare at rank", choices = c("Target group" = "order",
-                  "Family" = "family", "Subfamily" = "subfamily", "Genus" = "genus", "Species" = "species"), selected = "family"),
+                selectInput("region_rank", "Compare at rank",
+                  choices = region_ranks(initial_region_sources[[1L]] == "INVENTORY"), selected = "family"),
                 selectizeInput("region_lineage", "Inspect one lineage", choices = c("All lineages" = "all"),
                   selected = "all", width = "100%")),
               uiOutput("region_interpretation"),
@@ -2658,7 +2754,7 @@ ui <- page_navbar(
             DTOutput("region_alignment_differences")
           ),
           nav_panel(
-            "Sequences",
+            "Records", value = "Sequences",
             uiOutput("region_sequence_scope"),
             uiOutput("region_sequence_download"),
             DTOutput("region_sequences")
@@ -2673,7 +2769,8 @@ ui <- page_navbar(
             p("Choose several countries within a subset, refine by reported locality, or choose the Hawaiʻi preset. A record can enter one subset. Records with overlapping membership require a narrower selection."),
             p("Rank summaries use reported taxonomy and group a genus or species with its available parent labels. A shared genus can contain different species in each subset. The evidence follows the available records and reflects differences in taxonomy, collection effort and sequence coverage."),
             h4("Primer fit"),
-            p("Each lineage reports retained reference counts, the number scorable at both binding sites, and PrimerMiner penalties for scorable references. Differences are descriptive. PCR success requires empirical evidence."),
+            p("The November inventory includes specimen metadata only. Scored comparisons require a source with matched origins. The COI alignment tab requires matching frozen alignments."),
+            p("For scored comparisons, each lineage reports retained reference counts, the number scorable at both binding sites, and PrimerMiner penalties for scorable references. Differences are descriptive. PCR success requires empirical evidence."),
             p("Inspect one lineage to view its reported origins, binding-site profiles and exact accession evidence. Provisional species labels are grouped under unresolved species.")
           )
         )
@@ -3285,13 +3382,20 @@ server <- function(input, output, session) {
     picks <- guided_coi_picks()
     update_guided_coi_picks(setdiff(picks$ids,pair),picks$focus)
   }
+  add_guided_coi_pair <- function(pair) {
+    # Adding from Compare is idempotent. Only a deliberate map toggle
+    # or a Remove button should ever drop an existing selection.
+    if (length(pair) != 1L || !pair %in% overview_rows()$pair_id) return()
+    picks <- guided_coi_picks()
+    update_guided_coi_picks(union(picks$ids, pair), pair)
+  }
   observeEvent(input$guided_coi_pair_click, {
     req(guided_coi_active())
     pair <- input$guided_coi_pair_click$pair
     if(length(pair)==1L && pair %in% overview_rows()$pair_id) {
       picks <- guided_coi_picks()
       if(pair %in% picks$ids) remove_guided_coi_pair(pair)
-      else update_guided_coi_picks(union(picks$ids,pair),pair)
+      else add_guided_coi_pair(pair)
     }
   })
   output$guided_coi_selection <- renderUI({
@@ -3311,6 +3415,7 @@ server <- function(input, output, session) {
     session$sendCustomMessage("atlas-coi-fit-focus", list(id = "coi-mismatch-overview"))
   }
   primerGuidedCoiServer("guided_coi",rows=guided_coi_rows,
+    available=overview_rows, add_pair=add_guided_coi_pair,
     components=function() if(bird_12s_active()) bird_12s_data()$primers else order_lens_primers(),
     citations=citations,focus=guided_coi_focus,select_pair=select_guided_coi_pair,
     marker=function() if(bird_12s_active()) bird_12s_data()$marker else
@@ -3932,8 +4037,10 @@ server <- function(input, output, session) {
       updateCheckboxGroupInput(session, "its_combo_reverse", selected = its_all_reverse)
       return()
     }
-    choices <- pair_choices_for_marker(input$map_marker)
-    update_pair_selector(input$map_marker, choices, unname(choices))
+    # Bulk actions change the value only. Rebuilding the options here would
+    # reset the sorted labels and scroll position, even on a no-op click.
+    choices <- sorted_pair_choices()$pair_id
+    update_pair_selector(input$map_marker, NULL, choices)
   })
   observeEvent(input$clear_all, {
     if (identical(input$map_marker, "ITS_FUNGAL")) {
@@ -3941,11 +4048,7 @@ server <- function(input, output, session) {
       updateCheckboxGroupInput(session, "its_combo_reverse", selected = character())
       return()
     }
-    update_pair_selector(
-      input$map_marker,
-      pair_choices_for_marker(input$map_marker),
-      character()
-    )
+    update_pair_selector(input$map_marker, NULL, character())
   })
   observeEvent(input$reset_map_facets, {
     updateSelectInput(session, "application_filter", selected = character())
@@ -4769,15 +4872,24 @@ server <- function(input, output, session) {
       sorted_pair_choices(),
       sorted_filtered_pairs()
     )
-    signature <- paste(names(choices), choices, sep = "=", collapse = "|")
-    if (identical(signature, pair_choice_label_signature())) return()
     marker_id <- input$map_marker
-    input_id <- if (identical(marker_id, "18S")) "pair_select_18s" else "pair_select"
-    current <- isolate(selected_map_pairs())
-    if (is.null(current)) current <- character()
     group_key <- paste(marker_id, input$map_organism, sep = "|")
+    signature <- list(scope = group_key, choices = choices)
+    if (identical(signature, pair_choice_label_signature())) return()
+    pair_choice_label_signature(signature)
+    input_id <- if (identical(marker_id, "18S")) "pair_select_18s" else "pair_select"
     group_changed <- !identical(group_key, pair_choice_group())
     previous_available <- isolate(pair_choice_available())
+    if (!group_changed && identical(unname(choices), previous_available)) {
+      # Selection changes renumber rows. Echoing the observed selection via
+      # update*Input here can replay an older click forever over a slow socket.
+      session$sendCustomMessage("primer-map-labels", list(
+        id = input_id, labels = as.list(setNames(names(choices), unname(choices)))
+      ))
+      return()
+    }
+    current <- isolate(selected_map_pairs())
+    if (is.null(current)) current <- character()
     selected <- if (group_changed && marker_id %in% c("COI", "18S") &&
                     !is.null(input$map_organism) && input$map_organism != "ALL") {
       unname(choices)
@@ -4786,11 +4898,8 @@ server <- function(input, output, session) {
     } else {
       union(intersect(current, unname(choices)), setdiff(unname(choices), previous_available))
     }
-    pair_choice_label_signature(signature)
     pair_choice_group(group_key)
     pair_choice_available(unname(choices))
-    # Label-only updates do not send a new selected value back from the
-    # browser. Keep the map's input readable in that flush.
     if (!setequal(current, selected)) freezeReactiveValue(input, input_id)
     update_pair_selector(marker_id, choices, selected)
   })
@@ -5153,6 +5262,8 @@ server <- function(input, output, session) {
     if(!nrow(rows) && identical(input$map_marker,"ITS_FUNGAL") && !nrow(fungal_builder_result()$selected_pairs))
       return(div(class="callout","Choose at least one forward and one reverse primer. The map will compare all their combinations."))
     if(!nrow(rows) && coi) return(div(class="callout","No primer pairs match the current filters. ",
+        if(!length(input$pair_select) && nrow(sorted_pair_choices()))
+          tags$p("All assays are hidden. Open Filters and choose Show all assays to restore them."),
         if(length(input$application_filter) || length(input$environment_filter) || length(input$intent_filter))
           actionButton("reset_map_facets","Clear these filters",class="btn-outline-secondary btn-sm")))
     if(!nrow(rows)) return(div(class="callout",
@@ -5888,7 +5999,7 @@ server <- function(input, output, session) {
   })
   region_retained_beeprime_available <- reactive({
     reference <- coi_reference_current()
-    identical(reference$alignment_mode, "full") && !is.null(reference$state$manifest$artifacts$full_order_beeprime)
+    region_has_scored_origins(reference) && !is.null(reference$state$manifest$artifacts$full_order_beeprime)
   })
   region_study <- reactive({
     identical(input$region_pair, "BEEPRIME") &&
@@ -5904,7 +6015,7 @@ server <- function(input, output, session) {
     if (!region_study()) return(div(class = "callout tiny", coi_reference_status(coi_reference_current())))
     panel <- beeprime_reference()
     if (!panel$available) return(beeprime_reference_status_ui())
-    div(class = "callout tiny", strong(panel$label, ". "), "Version ", panel$version,
+    div(class = "callout tiny", strong("BeePrime study · "), panel$version,
       " · ", format(nrow(region_pair_scores()), trim = TRUE, big.mark = ","), " accessions with exact score rows.")
   })
 
@@ -8220,6 +8331,63 @@ server <- function(input, output, session) {
     )
   })
 
+  region_inventory <- reactive(!is.null(origin_review) && identical(input$region_pair, "INVENTORY"))
+  output$region_expanded <- reactive({
+    !is.null(coi_reference_current()$state$manifest$reference_panels$beeprime_expanded)
+  })
+  outputOptions(output, "region_expanded", suspendWhenHidden = FALSE)
+  output$region_has_hawaii <- reactive({
+    rows <- region_scope()
+    nrow(rows) > 0L && any(reference_region_hawaii(rows))
+  })
+  outputOptions(output, "region_has_hawaii", suspendWhenHidden = FALSE)
+  region_has_alignment <- reactive(!region_inventory() && !region_study() &&
+    identical(coi_reference_current()$alignment_mode, "full"))
+  observeEvent(coi_reference_current(), {
+    choices <- region_sources(coi_reference_current())
+    current <- isolate(input$region_pair)
+    updateSelectizeInput(session, "region_pair", choices = choices,
+      selected = if (isTRUE(current %in% choices)) current else unname(choices[1L]))
+  }, ignoreInit = TRUE)
+  observeEvent(region_inventory(), {
+    ranks <- region_ranks(region_inventory())
+    current <- isolate(input$region_rank)
+    updateSelectInput(session, "region_rank", choices = ranks,
+      selected = if (isTRUE(current %in% ranks)) current else "family")
+  })
+  observe({
+    req(input$region_pair)
+    controls <- c("Binding-site differences" = !region_inventory() && nrow(region_all_rows()) > 0L,
+                  "COI alignment" = region_has_alignment())
+    current <- isolate(input$region_tabs)
+    if (isTRUE(current %in% names(controls)[!controls])) {
+      bslib::nav_select("region_tabs", selected = "Lineages", session = session)
+    }
+    for (tab in names(controls)) {
+      if (controls[[tab]]) bslib::nav_show("region_tabs", tab, session = session)
+      else bslib::nav_hide("region_tabs", tab, session = session)
+    }
+  })
+  output$region_source_note <- renderUI({
+    req(input$region_pair)
+    if (region_inventory()) {
+      return(div(class = "small", strong("19 Nov 2026 · ", format_origin_count(nrow(origin_review$rows)),
+        " specimens · ", length(reference_region_values(origin_review$rows$country_or_territory)),
+        " country or territory labels. "),
+        "Counts only. This inventory has no primer scores or alignments. ",
+        if (!region_has_scored_origins(coi_reference_current()))
+          "The active COI scores lack matching origins. Choose BeePrime for separate study scores."))
+    }
+    if (region_study()) {
+      rows <- region_all_rows()
+      return(div(class = "small", strong("BeePrime study. "),
+        if (nrow(rows)) paste0(format_origin_count(sum(!is.na(rows$country_or_territory))),
+          " of ", format_origin_count(nrow(rows)), " records report a country or territory. "),
+        "This study has no full COI alignment here. ",
+        if (!is.null(origin_review)) "Choose Specimen origins for broader coverage."))
+    }
+  })
+
   region_geography <- reactive({
     if (!region_study()) return(as_tibble(coi_reference_geography(coi_reference_current())))
     if (beeprime_reference_mode() == "expanded") {
@@ -8243,7 +8411,7 @@ server <- function(input, output, session) {
   }) |> bindCache(input$region_pair, region_study(), beeprime_reference_mode(), coi_reference_current()$version, cache = "session")
 
   observe({
-    scores <- region_pair_scores()
+    scores <- region_all_rows()
     orders <- sort(unique(na.omit(scores[["order"]])))
     choices <- c("All", orders[nzchar(orders)])
     current <- isolate(input$region_order)
@@ -8252,6 +8420,9 @@ server <- function(input, output, session) {
   })
 
   region_all_rows <- reactive({
+    if (region_inventory()) return(as_tibble(origin_review$rows) |>
+      transmute(accession, order = target_group, family, species, organism_label = organism,
+        country_or_territory, locality, normalized_location, geographic_resolution, latitude, longitude))
     scores <- region_pair_scores()
     if (!nrow(scores)) return(tibble())
     reference_origin_join(scores, region_geography())
@@ -8259,14 +8430,14 @@ server <- function(input, output, session) {
 
   region_scope <- reactive({
     rows <- region_all_rows()
-    if (nrow(rows) && !is.null(input$region_order) && input$region_order != "All") {
+    if (nrow(rows) && isTruthy(input$region_order) && input$region_order != "All") {
       rows <- rows |> filter(order == input$region_order)
     }
     rows
   })
 
   observe({
-    countries <- sort(unique(na.omit(region_all_rows()[["country_or_territory"]])))
+    countries <- sort(reference_region_values(region_scope()[["country_or_territory"]]))
     weights <- table(factor(region_scope()[["country_or_territory"]], levels = countries))
     choices <- countries
     if (length(countries)) names(choices) <- paste0(countries, " · ", format_origin_count(as.integer(weights)))
@@ -8280,7 +8451,7 @@ server <- function(input, output, session) {
     country_id <- paste0("region_", side)
     locality_id <- paste0("region_locality_", side)
     observe({
-      choices <- reference_region_localities(region_all_rows(), countries = input[[country_id]])
+      choices <- reference_region_localities(region_scope(), countries = input[[country_id]])
       current <- isolate(input[[locality_id]])
       updateSelectizeInput(session, locality_id, choices = choices,
         selected = intersect(reference_region_values(current), choices), server = TRUE)
@@ -8318,12 +8489,12 @@ server <- function(input, output, session) {
   })
 
   region_rank <- reactive({
-    if (is.null(input$region_rank)) "family" else input$region_rank
+    if (isTRUE(input$region_rank %in% region_ranks(region_inventory()))) input$region_rank else "family"
   })
   region_lineage_table <- reactive({
     rows <- region_joined()
     if (!nrow(rows)) return(tibble())
-    as_tibble(reference_lineage_comparison(rows, region_rank()))
+    as_tibble(reference_lineage_comparison(rows, region_rank(), include_scores = !region_inventory()))
   })
   observe({
     table <- region_lineage_table()
@@ -8348,7 +8519,7 @@ server <- function(input, output, session) {
   region_scope_note <- reactive({
     labels <- region_labels()
     if (length(region_membership()$overlap)) return(div(class = "callout tiny", "Refine the geographic subsets to remove overlap."))
-    if (!any(nzchar(labels))) return(NULL)
+    if (!any(nzchar(labels))) return(div(class = "callout tiny", "Use Filters to choose a country or locality in each subset."))
     lineage <- region_active_lineage()
     counts <- table(factor(region_selected_rows()$region_subset, levels = c("A", "B")))
     div(class = "callout tiny",
@@ -8362,7 +8533,7 @@ server <- function(input, output, session) {
   output$region_alignment_scope <- renderUI(region_scope_note())
 
   output$region_origin_map <- renderUI({
-    if (!is.null(origin_review) && !any(region_all_rows()[["geographic_resolution"]] %in% "coordinates"))
+    if (!is.null(origin_review) && !region_inventory() && !any(region_all_rows()[["geographic_resolution"]] %in% "coordinates"))
       return(div(class = "callout tiny",
         "No coordinate evidence for this active reference. Open Specimen map to explore the separate November inventory."))
     labels <- region_labels()
@@ -8389,7 +8560,7 @@ server <- function(input, output, session) {
     membership <- region_membership()
     counts <- membership$selected_counts
     country_reports <- sum(!is.na(rows$country_or_territory))
-    notice <- if (!region_study()) coi_reference_geography_notice(coi_reference_current())
+    notice <- if (!region_inventory() && !region_study()) coi_reference_geography_notice(coi_reference_current())
     div(class = "callout tiny",
       strong(paste0(format_origin_count(country_reports), " / ", format_origin_count(nrow(rows)), " eligible references report a country or territory.")),
       br(), origin_breakdown(rows),
@@ -8404,6 +8575,8 @@ server <- function(input, output, session) {
     if (!any(nzchar(labels)) || length(region_membership()$overlap)) return(NULL)
     div(class = "metric-row", lapply(names(labels)[nzchar(labels)], function(side) {
       subset <- rows[rows$region_subset == side, , drop = FALSE]
+      if (region_inventory()) return(div(class = "metric",
+        tags$b(format_origin_count(nrow(subset))), span(paste(labels[[side]], "records"))))
       scored <- sum(subset$pair_scorable %in% TRUE)
       div(class = "metric", tags$b(paste0(format_origin_count(scored), " / ", format_origin_count(nrow(subset)))),
         span(paste(labels[[side]], "with both sites scorable")))
@@ -8416,7 +8589,11 @@ server <- function(input, output, session) {
     if (length(membership$overlap)) return(div(class = "callout taxon-alert",
       strong(format_origin_count(length(membership$overlap)), " accessions match both subsets. "),
       "Refine the country or locality selections to compare disjoint subsets."))
-    if (!nrow(region_scope())) return(NULL)
+    if (!nrow(region_scope())) return(div(class = "callout tiny",
+      "No records for this source and target group. Change the comparison source or select All groups."))
+    if (any(nzchar(labels) & membership$selected_counts == 0L)) return(div(class = "callout tiny",
+      "No records for subset ", paste(names(labels)[nzchar(labels) & membership$selected_counts == 0L], collapse = " or "),
+      ". Check the target group, country and locality in Filters."))
     if (any(!nzchar(labels))) return(div(class = "callout tiny", "Use Filters to choose a country or locality for each subset, A and B."))
     comparison <- region_lineage_table()
     if (!nrow(comparison)) return(div(class = "callout", "No reported origins match these subsets in the selected target group."))
@@ -8425,19 +8602,25 @@ server <- function(input, output, session) {
       "No resolved assignments at this rank in the selected references."))
     div(class = "callout tiny",
       strong(paste(format_origin_count(n), if (n == 1L) "shared lineage." else "shared lineages.")),
-      " A shared lineage can contain different species. Use the species counts to check overlap, then inspect individual binding sites.")
+      " A shared lineage can contain different species. Inspect one lineage to filter the map and records.")
   })
 
   output$region_lineage_comparison <- renderDT({
     table <- region_lineage_table()
-    display <- if (nrow(table)) table |> transmute(
+    if (!nrow(table)) return(NULL)
+    display <- if (region_inventory()) table |> transmute(
+      Lineage = lineage, Coverage = coverage,
+      `A records` = a_n_references, `B records` = b_n_references,
+      `Named species A / B` = paste(a_n_named_species, b_n_named_species, sep = " / "),
+      `Shared named species` = n_shared_named_species
+    ) else table |> transmute(
       Lineage = lineage, Coverage = coverage,
       `A scorable / total` = paste(a_n_pair_scorable, a_n_references, sep = " / "),
       `B scorable / total` = paste(b_n_pair_scorable, b_n_references, sep = " / "),
       `Named species A / B` = paste(a_n_named_species, b_n_named_species, sep = " / "),
       `Shared named species` = n_shared_named_species,
       `A median penalty` = round(a_pair_median_penalty, 2), `B median penalty` = round(b_pair_median_penalty, 2),
-      `Median B − A` = round(median_penalty_difference_b_minus_a, 2)) else data.frame(Lineage = character())
+      `Median B − A` = round(median_penalty_difference_b_minus_a, 2))
     datatable(display, filter = "top", rownames = FALSE, selection = "none",
       options = list(pageLength = 10, scrollX = TRUE, order = list()))
   }, server = TRUE)
@@ -8445,8 +8628,9 @@ server <- function(input, output, session) {
   region_export_context <- function(rows) {
     labels <- region_labels()
     settings <- region_settings()
-    reference_version <- if (region_study()) beeprime_reference()$version else coi_reference_current()$version
-    rows |> mutate(reference_version = reference_version, rank = region_rank(), pair_id = input$region_pair,
+    version <- if (region_inventory()) aquatic_release else if (region_study()) beeprime_reference()$version else coi_reference_current()$version
+    rows |> mutate(reference_version = .env$version, rank = region_rank(),
+      pair_id = if (region_inventory()) NA_character_ else input$region_pair,
       region_a = labels[["A"]], region_b = labels[["B"]],
       region_a_definition = as.character(jsonlite::toJSON(settings$A, auto_unbox = FALSE)),
       region_b_definition = as.character(jsonlite::toJSON(settings$B, auto_unbox = FALSE)))
@@ -8465,6 +8649,7 @@ server <- function(input, output, session) {
   )
 
   region_position_table <- reactive({
+    if (region_inventory()) return(tibble())
     rows <- region_selected_rows()
     if (!nrow(rows) || any(!nzchar(region_labels()))) return(tibble())
     pair_primers <- primers |> filter(pair_id == input$region_pair)
@@ -8483,12 +8668,14 @@ server <- function(input, output, session) {
   })
 
   output$region_position_differences <- renderDT({
-    datatable(region_position_table(), filter = "top", rownames = FALSE,
+    rows <- region_position_table()
+    if (!nrow(rows)) return(NULL)
+    datatable(rows, filter = "top", rownames = FALSE,
       class = "compact stripe region-position-diff", options = list(pageLength = 25, scrollX = TRUE))
   }, server = TRUE)
 
   region_alignment_ready <- reactive({
-    if (region_study() || !identical(coi_reference_current()$alignment_mode, "full")) return(FALSE)
+    if (!region_has_alignment()) return(FALSE)
     lineage <- region_active_lineage()
     nrow(lineage) == 1L && identical(lineage$coverage, "shared")
   })
@@ -8499,8 +8686,8 @@ server <- function(input, output, session) {
     reference_lineage_alignment_profile(aligned, rows$region_subset)
   })
   output$region_alignment_note <- renderUI({
-    if (region_study() || !identical(coi_reference_current()$alignment_mode, "full")) {
-      return(div(class = "callout tiny", "This view requires the frozen retained COI alignment."))
+    if (!region_has_alignment()) {
+      return(div(class = "callout tiny", "This source has no full COI alignment. Return to Lineages to compare origins."))
     }
     if (!region_alignment_ready()) return(div(class = "callout tiny", "Select a resolved shared lineage in Lineages to compare its aligned COI bases."))
     rows <- region_alignment_table()
@@ -8532,19 +8719,22 @@ server <- function(input, output, session) {
   )
 
   output$region_sequence_download <- renderUI({
-    if (nrow(region_selected_rows())) downloadButton("download_region_sequences", "Regional sequence evidence CSV", class = "btn-sm mb-2")
+    if (nrow(region_selected_rows())) downloadButton("download_region_sequences",
+      if (region_inventory()) "Specimen records CSV" else "Regional sequence evidence CSV", class = "btn-sm mb-2")
   })
   output$download_region_sequences <- downloadHandler(
-    filename = function() paste0(input$region_pair, "_regional_sequence_evidence.csv"),
+    filename = function() if (region_inventory()) "COI_20261119_specimen_origins.csv" else paste0(input$region_pair, "_regional_sequence_evidence.csv"),
     content = function(file) {
       rows <- region_selected_rows()
       req(nrow(rows) > 0L)
+      if (region_inventory()) rows <- region_export_context(rows)
       write.csv(rows, file, row.names = FALSE, na = "")
     }
   )
 
   output$region_sequences <- renderDT({
     rows <- region_selected_rows()
+    if (!nrow(rows)) return(NULL)
     keep <- intersect(c("region_subset", "accession", "organism_label", "scientific_name_ncbi", "order",
       "family", "subfamily", "genus", "species", "country_or_territory", "locality",
       "geographic_resolution", "latitude", "longitude", "pair_scorable", "pair_penalty",

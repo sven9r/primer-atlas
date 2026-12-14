@@ -2755,7 +2755,7 @@
   },
   "files": {
     "app.R": {
-      "checksum": "05ab92b88a45a351d814a9cf5f97d527"
+      "checksum": "4f4120e70ca3cf649205747007a7d53c"
     },
     "data/catalog/animal_assay_primers.csv": {
       "checksum": "a46617395d2cfe7e4ff3ece16e4ae81d"
@@ -9934,13 +9934,13 @@
       "checksum": "957d11d60b3ef08fac429fcf57eadd57"
     },
     "R/primer_explore_server.R": {
-      "checksum": "33eb00a61af5450aaef5a3ec2b0253cf"
+      "checksum": "b8ccc4b4f739df4a6f826b918fc2467e"
     },
     "R/primer_explore_ui.R": {
-      "checksum": "1b54ef81a7c056e90a6c52616706c3a0"
+      "checksum": "69612c70f196335f4869ef78e55480d7"
     },
     "R/primer_guided_coi.R": {
-      "checksum": "0e8cd49d3f3ec60ac6a2572ab17ce63e"
+      "checksum": "c3d0125a93759381bc83af14cc094da7"
     },
     "R/primer_mixer_exports.R": {
       "checksum": "c3d9acf712c336d4adc0801c7da72001"
@@ -9985,7 +9985,7 @@
       "checksum": "16f380370c754cb5712a08227746196c"
     },
     "R/reference_lineage_comparison.R": {
-      "checksum": "bd453b8ef2f4300f375f3477815733a1"
+      "checksum": "108f61248e920c537765346127aab35a"
     },
     "R/reference_origin_map.R": {
       "checksum": "6b427f828fd79a6f97d8a0a596d35839"
@@ -10018,7 +10018,7 @@
       "checksum": "6931b31b4d88e1fefb43ffeeb80014ef"
     },
     "www/atlas-workspace.css": {
-      "checksum": "049680839739b65221408081685987fa"
+      "checksum": "9e8b4b96a3474910d70d5cc9123bedc2"
     },
     "www/evolab-berkeley.png": {
       "checksum": "d954558e15002f445db3995d94e4ae0c"

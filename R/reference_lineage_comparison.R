@@ -47,7 +47,7 @@ reference_lineage_keys <- function(rows, rank) {
   .reference_lineage_taxon_keys(.reference_lineage_taxa(rows, rank))
 }
 
-reference_lineage_comparison <- function(rows, rank, region_col = "region_subset") {
+reference_lineage_comparison <- function(rows, rank, region_col = "region_subset", include_scores = TRUE) {
   taxa <- .reference_lineage_taxa(rows, rank)
   keys <- .reference_lineage_taxon_keys(taxa)
   first <- !duplicated(keys)
@@ -61,7 +61,7 @@ reference_lineage_comparison <- function(rows, rank, region_col = "region_subset
   })
   out$lineage <- do.call(paste, c(labels, sep = " / "))
 
-  required <- c("accession", region_col, "pair_scorable", "pair_penalty")
+  required <- c("accession", region_col, if (include_scores) c("pair_scorable", "pair_penalty"))
   if (nrow(rows) && !all(required %in% names(rows))) {
     stop("Reference lineage comparison is missing accession, region or pair-score columns")
   }
@@ -72,15 +72,19 @@ reference_lineage_comparison <- function(rows, rank, region_col = "region_subset
   }
   groups <- split(seq_along(keys), factor(keys, levels = out$lineage_key))
   species <- .reference_lineage_names(rows, "species")
-  scorable <- rows$pair_scorable %in% TRUE
-  penalty <- as.numeric(rows$pair_penalty)
+  if (include_scores) {
+    scorable <- rows$pair_scorable %in% TRUE
+    penalty <- as.numeric(rows$pair_penalty)
+  }
 
   summarize <- function(indices) {
+    counts <- c(n_references = length(indices),
+                n_named_species = length(unique(species[indices][!is.na(species[indices])])))
+    if (!include_scores) return(counts)
     scores <- penalty[indices[scorable[indices] & is.finite(penalty[indices])]]
     iqr <- if (length(scores) >= 2L) stats::quantile(scores, c(.25, .75), names = FALSE) else c(NA_real_, NA_real_)
     c(
-      n_references = length(indices),
-      n_named_species = length(unique(species[indices][!is.na(species[indices])])),
+      counts,
       n_pair_scorable = sum(scorable[indices]),
       pair_scorable_fraction = if (length(indices)) mean(scorable[indices]) else NA_real_,
       n_penalty = length(scores),
@@ -104,10 +108,12 @@ reference_lineage_comparison <- function(rows, rank, region_col = "region_subset
   out$coverage[known & shared] <- "shared"
   out$coverage[known & !shared & out$a_n_references > 0L] <- "only A"
   out$coverage[known & !shared & out$b_n_references > 0L] <- "only B"
-  out$median_penalty_difference_b_minus_a <- out$b_pair_median_penalty - out$a_pair_median_penalty
-  out$scorable_fraction_difference_b_minus_a <- out$b_pair_scorable_fraction - out$a_pair_scorable_fraction
-  out$median_penalty_difference_b_minus_a[!(shared & known)] <- NA_real_
-  out$scorable_fraction_difference_b_minus_a[!(shared & known)] <- NA_real_
+  if (include_scores) {
+    out$median_penalty_difference_b_minus_a <- out$b_pair_median_penalty - out$a_pair_median_penalty
+    out$scorable_fraction_difference_b_minus_a <- out$b_pair_scorable_fraction - out$a_pair_scorable_fraction
+    out$median_penalty_difference_b_minus_a[!(shared & known)] <- NA_real_
+    out$scorable_fraction_difference_b_minus_a[!(shared & known)] <- NA_real_
+  }
   out <- out[order(match(out$coverage, c("shared", "only A", "only B", "unresolved")),
                    -(out$a_n_references + out$b_n_references), out$lineage), , drop = FALSE]
   rownames(out) <- NULL

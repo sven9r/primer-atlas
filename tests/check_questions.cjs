@@ -53,8 +53,8 @@ async function check(browser, width) {
   await capture('pilot');
   await back();
   await click('#question_regions');
-  await visible('#region_lineage_comparison tbody tr');
   await visible('#region_interpretation:has-text("Filters")');
+  assert.equal(await page.locator('#region_lineage_comparison table:visible').count(), 0);
   const toggle = '.tab-pane[data-value=regions] .collapse-toggle';
   if (width < 768) await click(toggle);
   for (const [side, country] of [['a','Canada'], ['b','Germany']]) {
@@ -66,6 +66,7 @@ async function check(browser, width) {
   }
   if (width < 768) await click(toggle);
   await visible('#region_interpretation strong');
+  await visible('#region_lineage_comparison tbody tr');
   await capture('regions');
   await click('#region_tabs a[data-value=Overview]');
   await visible('#region_origin_map svg');

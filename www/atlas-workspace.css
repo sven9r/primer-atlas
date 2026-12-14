@@ -132,6 +132,19 @@
 }
 @media(prefers-reduced-motion:reduce) { .atlas-workspace * { scroll-behavior:auto!important; } }
 
+/* Both the map and this editor share the active comparison. */
+.guided-pair-editor { margin-bottom:12px; }
+.guided-add-row { display:flex; gap:8px; max-width:32rem; align-items:stretch; }
+.guided-add-row select { flex:1 1 0; min-width:0; text-overflow:ellipsis; }
+.guided-add-row button { flex:none; white-space:nowrap; }
+.guided-picked { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.guided-picked button {
+  max-width:100%; overflow-wrap:anywhere; display:flex; gap:9px; align-items:center;
+  border:1px solid #c7d2fe; background:var(--atlas-selected); color:var(--atlas-ink);
+  font-size:.875rem; border-radius:6px; padding:4px 9px; min-height:34px;
+}
+.guided-picked button span { color:var(--atlas-accent); font-size:1.15rem; line-height:1; }
+.guided-picked button:is(:hover,:focus-visible) { border-color:var(--atlas-accent); background:white; }
 /* Keep the target and stage controls above the active investigation. */
 .tab-pane > .primer-map-page { padding:8px clamp(0px,1.4vw,22px) 24px; }
 .primer-map-toolbar {
@@ -182,6 +195,7 @@
 #primer-workspaces[data-workflow=fungal]:is([data-stage=overview],[data-stage=compare]) > #legacy-primer-workspace,
 #primer-workspaces[data-route=mixer][data-stage=evidence] > #legacy-primer-workspace,
 #primer-workspaces[data-workflow=mixer] > #explore-candidate-workspace,
+#primer-workspaces:is([data-stage=overview],[data-stage=compare]) [data-explore-stage=selection],
 #primer-workspaces[data-stage=overview] [data-explore-stage=overview],
 #primer-workspaces[data-stage=compare] [data-explore-stage=compare],
 #primer-workspaces[data-stage=evidence] [data-explore-stage=evidence],
@@ -257,7 +271,12 @@
 .explore-selection { min-width:0; padding:14px; background:var(--atlas-soft);
   border:1px solid var(--atlas-line); border-radius:10px; }
 .explore-selection-actions { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:5px; }
+.explore-edit-hint,
+#primer-workspaces[data-stage=compare] .explore-selection [data-investigation-stage=compare] { display:none; }
+#primer-workspaces[data-stage=compare] .explore-edit-hint { display:block; margin:0 0 8px; }
 .explore-comparison { min-width:0; }
+.explore-unplotted { display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; margin:6px 0; }
+.explore-unplotted button { max-width:100%; overflow-wrap:anywhere; }
 .explore-comparison-table .explore-table-wrap table { min-width:420px; }
 .explore-comparison-table thead th { font-weight:650; color:var(--atlas-muted); }
 .explore-comparison-table :is(td,th) { vertical-align:middle; }
@@ -297,6 +316,24 @@
 #primer-workspaces[data-workflow=fungal] #legacy-primer-workspace > .bslib-sidebar-layout > :is(.sidebar,.collapse-toggle) { display:none; }
 .primer-filter-title { margin:0; font-size:1rem; font-weight:750; }
 #primer_map_filters .shiny-input-container { margin-bottom:8px; }
+#primer_map_filters .map-assay-actions {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; margin-bottom:14px;
+}
+#primer_map_filters .map-assay-actions .btn { padding:6px 3px; font-size:.8rem; }
+#primer_map .primer-overview-row[role=button] { cursor:pointer; }
+#primer_map .primer-overview-row[role=button]:not(.is-in-comparison):hover > rect:first-child {
+  stroke:#9baae3; stroke-width:1;
+}
+#primer_map .primer-map-wrap[data-inline-measurements=true] > .primer-direct-exports {
+  position:sticky; left:0; z-index:1;
+}
+#primer_map .primer-map-wrap[data-inline-measurements=true] { container-type:inline-size; }
+@container (max-width:560px) {
+  #primer_map .primer-map-wrap[data-inline-measurements=true] > .primer-direct-exports::after {
+    content:'Scroll sideways for measurements and sources →';
+    color:#475569; font-size:.79rem; flex-basis:100%;
+  }
+}
 #primer_map_filters #pair_select .shiny-options-group {
   max-height:13rem; overflow:auto; overscroll-behavior:contain;
 }

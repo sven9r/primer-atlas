@@ -26,6 +26,8 @@ shiny::testServer(primerGuidedCoiServer, args = list(
   folmer_region = read.csv("data/derived/folmer_region.csv"),
   open_evidence = function() route("evidence"),
   remove_pair = function(id) shortlist(setdiff(shortlist(), id)),
+  available = function() assays,
+  add_pair = function(id) shortlist(c(shortlist(), id)),
   open_full_fit = drilldown,
   has_coi_alignment = function(pair_id) identical(pair_id, "BF2_BR2"),
   fit = function(pair) primer_explore_broad_fit(pair, "COI", "ARTHROPODS",
@@ -70,5 +72,13 @@ shiny::testServer(primerGuidedCoiServer, args = list(
   session$setInputs(pair = list(pair = "FOLMER", action = "remove"))
   stopifnot(identical(shortlist(), "BF2_BR2"), !grepl("FOLMER", output$compare$html, fixed = TRUE),
     !grepl("FOLMER", output$measurements$html, fixed = TRUE))
+  stopifnot(grepl('value="FOLMER"', output$manage$html, fixed = TRUE))
+  session$setInputs(pair = list(pair = "FOLMER", action = "add"))
+  stopifnot(identical(shortlist(), ids), !grepl("data-compare-candidate", output$manage$html),
+    grepl("FOLMER", output$compare$html, fixed = TRUE))
+  # A duplicate click or a delayed event from a different map is harmless.
+  session$setInputs(pair = list(pair = "FOLMER", action = "add", nonce = 2))
+  session$setInputs(pair = list(pair = "OUT_OF_SCOPE", action = "add", nonce = 3))
+  stopifnot(identical(shortlist(), ids))
 })
 message("Guided COI selection, comparison, evidence, and download checks passed.")

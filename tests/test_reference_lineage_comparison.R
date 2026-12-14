@@ -34,6 +34,14 @@ stopifnot(nrow(group) == 1L, group$coverage == "shared",
   sum(family$a_n_references) == sum(scores$region_subset == "A"),
   sum(family$b_n_references) == sum(scores$region_subset == "B"))
 
+# The dated origin inventory carries no assay scores. Its tables and exports
+# report counts only, without turning missing evidence into a zero.
+metadata <- scores[, setdiff(names(scores), c("pair_scorable", "pair_penalty"))]
+inventory <- reference_lineage_comparison(metadata, "family", include_scores = FALSE)
+stopifnot(isTRUE(all.equal(inventory, family[, names(inventory)])),
+          !any(grepl("penalty|scorable", names(inventory))),
+          inherits(try(reference_lineage_comparison(metadata, "family"), silent = TRUE), "try-error"))
+
 # A name shared by different parent groups cannot create an apparent overlap.
 genus <- reference_lineage_comparison(scores, "genus")
 stopifnot(nrow(genus[which(genus$genus == "Drosophila"), ]) == 2L,

@@ -6,10 +6,10 @@ const {chromium} = require('playwright');
 
 async function check(browser, width) {
   const page = await browser.newPage({viewport:{width, height:915}});
-  page.setDefaultTimeout(60000);
+  page.setDefaultTimeout(process.env.ATLAS_URL ? 105000 : 60000);
   const errors = [];
   page.on('pageerror', e => errors.push(e.message));
-  const origin = 'http://127.0.0.1:' + (process.env.PORT || 3860);
+  const origin = new URL(process.env.ATLAS_URL || 'http://127.0.0.1:' + (process.env.PORT || 3860)).origin;
   await page.route('**/*', route => new URL(route.request().url()).origin === origin
     ? route.continue() : route.abort());
   const chart = page.locator('#order_matrix .heatmap-scroll-shell');
@@ -67,6 +67,17 @@ async function check(browser, width) {
     await page.click('#atlas-questions summary');
     await page.click('#question_fit');
     await cells.first().waitFor();
+    // A filled field can leave no empty area to touch. Add via the visible
+    // control, with the current selections intact, before the export checks.
+    await page.click('#order_clear');
+    await chart.waitFor({state:'detached'});
+    for (const id of ['MCO', 'ANML', 'BF2_BR2']) {
+      await page.click('#order_add_pair');
+      await page.click('.selectize-dropdown:visible [data-value="' + id + '"]');
+      await page.keyboard.press('Escape');
+      await chart.locator('.heat-cell[data-pair="' + id + '"]').first().waitFor();
+    }
+    assert.equal(await page.locator('#order_pair_select + .selectize-control .item').count(), 3);
     await verify(['BF2_BR2','MCO']);
     await verify(['MCO']);
     await page.click('#order_clear');
